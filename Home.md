@@ -21,4 +21,7 @@ Resources:
 
 ## Security
 
-* A [payment method manifest](https://w3c.github.io/payment-method-manifest/) enables a payment method owner to indicate to the browser which payment handlers are authorized for that payment method. Browsers do not show unauthorized payment handlers to the user, helping to increase security for the payment method. There are pros and cons to leveraging a payment method manifest for SRC:
+* We could take multiple approaches to limiting the risk of "bad actor" SRC payment handlers. 
+** Whitelist: We could use a [payment method manifest](https://w3c.github.io/payment-method-manifest/) so that the browser only shows the user Digital Card Facilitators (payment handlers) that have been certified through various SRC systems. This approach has some appeal because it leverages the existing infrastructure. However, there might be a significant cost to maintaining a payment method manifest over a long period of time.
+** Blacklist: Browsers can help to blacklist malicious payment handlers (e.g., via the [safe browsing database](https://safebrowsing.google.com/)). 
+* At the current time, the preference is to rely on the blacklist approach. 
