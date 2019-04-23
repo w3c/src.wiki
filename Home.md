@@ -24,6 +24,7 @@ Resources:
 ## Security 
 
 * We seek to reduce the likelihood of "bad actors" claiming to be SRC payment handlers.
+* We want merchants to be able to express a variety of preferences regarding 3-D Secure.
 
 # Design Considerations
 
