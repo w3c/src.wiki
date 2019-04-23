@@ -159,7 +159,7 @@ Note: This data is defined in EMVCo specifications.
 * panLastFour
 * panExpirationMonth
 * panExpirationYear
-* countryCoude
+* countryCode
 
 ### masked Consumer
 
