@@ -58,3 +58,7 @@ We could take multiple approaches to limiting the risk of "bad actor" SRC paymen
 # Data Model
 
 **STATUS**:  This is a VERY EARLY DRAFT of a data model for an SRC payment method. It represents no consensus and is likely to change.
+
+## Request Data
+
+## Response Data
