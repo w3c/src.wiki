@@ -59,6 +59,17 @@ We could take multiple approaches to limiting the risk of "bad actor" SRC paymen
 
 **STATUS**:  This is a VERY EARLY DRAFT of a data model for an SRC payment method. It represents no consensus and is likely to change.
 
-## Request Data
+## Request Data for Matching
+
+* supportedNetworks
+   * See the [basic card definition](https://www.w3.org/TR/payment-method-basic-card/#dom-basiccardrequest-supportednetworks)
+
+## Request Data for Payment Handlers
+
+Note: This data is defined in EMVCo specifications.
+
+* srciTransactionId
+   * What is the relationship to [payment request id](https://w3c.github.io/payment-request/#id-attribute), which may be usable for this purpose?
+
 
 ## Response Data
