@@ -44,3 +44,7 @@ We could take multiple approaches to limiting the risk of "bad actor" SRC paymen
    * For a single SRC payment method, it is not clear which entity would manage and host the single payment method manifest.
    * There might be a significant cost to maintaining a dedicated payment method manifest over a long period of     time.
    * Even if there were a payment method manifest, it would not likely specify default payment handlers, so it would not help address (through just-in-time registration) the user experience goal.
+
+# Compliance Considerations
+
+* Any browser that supports the SRC payment method MUST make available to the user a "default" payment handler when there is not yet a registered SRC payment handler. Specification note: We anticipate including this requirement in the SRC payment method specification.
