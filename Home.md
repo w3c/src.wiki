@@ -27,6 +27,12 @@ Resources:
 
 # Design Considerations
 
+## Payment Method Identifier
+
+* We have not yet established whether we prefer a short string identifier or a URL. We expect other design considerations to drive the choice.
+* While a short string would be easier for developers, Chrome has indicated that they have made certain assumptions for standardized payment methods. We need to review those assumptions and the cost of making changes to accommodate new functionality for this (and any other payment methods). 
+* Another idea that was mentioned is to define a short string identifier (such as 'src') that browsers map internally to a URL. 
+
 ## User experience
 
 * Our expectation in the Payment Request ecosystem is that browsers will display matching registered payment handlers. When there are no registered payment handlers, the brwoser may display candidate payment handlers. Chrome today leverages the payment method manifest to display candidate payment handlers identified by the owner of a payment method. In order to fulfill the goal of there always being a payment handler for a payment method with no owner or where the owner has not specified a default, a desired capability is that the browser offer one or more candidates to the user. This can be viewed as a "browser-internal payment method manifest." 
