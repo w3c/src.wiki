@@ -130,3 +130,11 @@ Note: This data is defined in EMVCo specifications.
 * dynamicDataType: Enum (for token or PAN)
 
 ## Response Data
+
+### srcCorrelationId
+
+* String
+
+### encryptedPayload
+
+* Question: How is encrypted specified? See the [early draft of encryption](https://rawgit.com/w3c/webpayments-crypto/gh-pages/)
