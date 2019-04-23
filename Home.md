@@ -21,6 +21,12 @@ Resources:
 
 * We want to create a single SRC payment method that works across multiple SRC systems (e.g., card brand). Because a merchant may not accept payments through all SRC systems, the merchant must be able to indicate which SRC systems it accepts so that the browser can show corresponding payment handlers. (This is also the model we adopted for [Basic Card](https://w3c.github.io/payment-method-basic-card/).)
 
+## Security 
+
+* We seek to reduce the likelihood of "bad actors" claiming to be SRC payment handlers.
+
+# Design Considerations
+
 ## Security
 
 We could take multiple approaches to limiting the risk of "bad actor" SRC payment handlers. 
