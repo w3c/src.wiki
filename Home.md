@@ -129,6 +129,7 @@ Note: This data is defined in EMVCo specifications.
 
 ### paymentOptions
 
+* @@Add an option here to indicate whether the merchant wants a token or a tokenreferenceid
 * dynamicDataType: Enum (for token or PAN)
 
 ## Response Data
