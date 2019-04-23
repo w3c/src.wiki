@@ -61,15 +61,65 @@ We could take multiple approaches to limiting the risk of "bad actor" SRC paymen
 
 ## Request Data for Matching
 
-* supportedNetworks
-   * See the [basic card definition](https://www.w3.org/TR/payment-method-basic-card/#dom-basiccardrequest-supportednetworks)
+### supportedNetworks
+
+* See the [basic card definition](https://www.w3.org/TR/payment-method-basic-card/#dom-basiccardrequest-supportednetworks)
 
 ## Request Data for Payment Handlers
 
 Note: This data is defined in EMVCo specifications.
 
-* srciTransactionId
-   * What is the relationship to [payment request id](https://w3c.github.io/payment-request/#id-attribute), which may be usable for this purpose?
+### srciTransactionId
 
+* What is the relationship to [payment request id](https://w3c.github.io/payment-request/#id-attribute), which may be usable for this purpose?
+
+### srciDpald
+
+### srcInitiatorId
+
+### dpaData
+
+### dpaShippingPreference
+
+* Enum
+
+### dpaAcceptedShippingCountries
+
+* List of country codes
+
+### merchantCategoryCode
+
+* EMVCo-defined category code
+
+### merchantCountryCode
+
+* Country code
+
+### consumerEmailAddressRequested
+
+* Boolean
+
+### consumerNameRequested
+
+* Boolean
+
+### consumerPhoneNumberRequested
+
+* Boolean
+
+### threeDsPreference
+
+* Enum whose values may be:
+  * @@
+
+### threeDsINputData
+
+* requestorId
+* acquirerId
+* acquirerMid
+
+### paymentOptions
+
+* dynamicDataType: Enum (for token or PAN)
 
 ## Response Data
