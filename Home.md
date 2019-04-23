@@ -14,6 +14,8 @@ Resources:
 ## User experience
 
 * At transaction time, if the merchant accepts the SRC payment method and the browser implements it, the user will be able to pay with an issued card. The user would either select a card previously enrolled in the SRC system or have the option to enroll one.
+* The experience of accessing registered or default payment handlers should be seamless.
+* The experience of selecting a previously enrolled card or enrolling a new one should be seamless.
 
 ## Interoperability
 
