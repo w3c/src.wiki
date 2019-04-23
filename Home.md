@@ -54,3 +54,7 @@ We could take multiple approaches to limiting the risk of "bad actor" SRC paymen
 # Compliance Considerations
 
 * Any browser that supports the SRC payment method MUST make available to the user a "default" payment handler when there is not yet a registered SRC payment handler. Specification note: We anticipate including this requirement in the SRC payment method specification.
+
+# Data Model
+
+**STATUS**:  This is a VERY EARLY DRAFT of a data model for an SRC payment method. It represents no consensus and is likely to change.
