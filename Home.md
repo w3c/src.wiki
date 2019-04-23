@@ -30,6 +30,7 @@ Resources:
 ## User experience
 
 * Our expectation in the Payment Request ecosystem is that browsers will display matching registered payment handlers and may display candidate payment handlers that are not yet registered. Chrome today leverages the payment method manifest to display candidate payment handlers identified by the owner of a payment method. In order to fulfill the goal of there always being a payment handler for a payment method with no owner or where the owner has not specified a default, a desired capability is that the browser offer one or more candidates to the user. This can be viewed as a "browser-internal payment method manifest."
+* Chrome today supports a 'skip-the-sheet' functionality under some considerations. This contributes to a streamlined payment experience. However, if the merchant requests shipping address or contact information, Chrome does not enable 'skip-the-sheet'. Although it is not directly related to SRC, it is worth drawing attention to our [issue 337](https://github.com/w3c/payment-handler/issues/337), which proposes that some data collection can be delegated to a payment handler, enabling more opportunities to 'skip-the-sheet'.
 
 ## Security
 
