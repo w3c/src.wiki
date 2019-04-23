@@ -27,6 +27,10 @@ Resources:
 
 # Design Considerations
 
+## User experience
+
+* Our expectation in the Payment Request ecosystem is that browsers will display matching registered payment handlers and may display candidate payment handlers that are not yet registered. Chrome today leverages the payment method manifest to display candidate payment handlers identified by the owner of a payment method. In order to fulfill the goal of there always being a payment handler for a payment method with no owner or where the owner has not specified a default, a desired capability is that the browser offer one or more candidates to the user. This can be viewed as a "browser-internal payment method manifest."
+
 ## Security
 
 We could take multiple approaches to limiting the risk of "bad actor" SRC payment handlers. 
