@@ -26,7 +26,7 @@ Resources:
 * We seek to reduce the likelihood of "bad actors" claiming to be SRC payment handlers.
 * We want merchants to be able to express a variety of preferences regarding 3-D Secure (3DS).
 * We want to enable a flow where the payment handler initiates the 3DS flow on behalf of the merchant. 
-  * Note that there may be other 3DS flows where the merchant collects data through Payment Request API (or other means) and the merchant then initiates 3DS. This payment method definition does not address this flow.
+  * Note that there may be other 3DS flows where the merchant collects data through Payment Request API (or other means) and the merchant then initiates 3DS. This payment method definition does not intend to address this flow.
 
 # Design Considerations
 
