@@ -61,6 +61,8 @@ We could take multiple approaches to limiting the risk of "bad actor" SRC paymen
 
 ## Request Data for Matching
 
+This is request data that the user agent uses to determine whether a payment handler matches.
+
 ### supportedNetworks
 
 * See the [basic card definition](https://www.w3.org/TR/payment-method-basic-card/#dom-basiccardrequest-supportednetworks)
