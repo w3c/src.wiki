@@ -137,4 +137,34 @@ Note: This data is defined in EMVCo specifications.
 
 ### encryptedPayload
 
-* Question: How is encrypted specified? See the [early draft of encryption](https://rawgit.com/w3c/webpayments-crypto/gh-pages/)
+* Question: How is encrypted specified? Are keys exchanged? If so, through PR API? See the [early draft of encryption](https://rawgit.com/w3c/webpayments-crypto/gh-pages/).
+* The decrypted payload will include (at least)
+   * card: primaryAccountNumber, panExpirationMonth, panExpirationYear
+   * shippingAddress: name, line1, zip, countryCode
+   * consumerEmailAddress
+   * consumerFirstName. Question: this term may not internationalize well.
+   * consumerLastName. Question: this term may not internationalize well.
+   * consumerPhoneNumber
+   * dynamicData: dynamicDataType, dynamicDataValue
+
+### maskedCard
+
+* panBIN
+* panLastFour
+* panExpirationMonth
+* panExpirationYear
+* countryCoude
+
+### masked Consumer
+
+* maskedEmailAddress
+* maskedPhoneNumber
+* countryCode
+
+### shippingAddressZip
+
+### shippingCountryCode
+
+### threeDsOutputData
+
+* Custom 3DS key-value pairs
