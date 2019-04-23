@@ -21,11 +21,12 @@ Resources:
 
 ## Security
 
-* We could take multiple approaches to limiting the risk of "bad actor" SRC payment handlers. 
-** Whitelist: We could use a [payment method manifest](https://w3c.github.io/payment-method-manifest/) so that the browser only shows the user Digital Card Facilitators (payment handlers) that have been certified through various SRC systems. This approach has some appeal because it leverages the existing infrastructure. 
-** Blacklist: Browsers can help to blacklist malicious payment handlers (e.g., via the [safe browsing database](https://safebrowsing.google.com/)). 
+We could take multiple approaches to limiting the risk of "bad actor" SRC payment handlers. 
+
+* Whitelist: We could use a [payment method manifest](https://w3c.github.io/payment-method-manifest/) so that the browser only shows the user Digital Card Facilitators (payment handlers) that have been certified through various SRC systems. This approach has some appeal because it leverages the existing infrastructure. 
+* Blacklist: Browsers can help to blacklist malicious payment handlers (e.g., via the [safe browsing database](https://safebrowsing.google.com/)). 
 * At the current time, there seems to be a preference for relying more on the blacklist for several reasons:
-** There is not yet definitive information on DCF certification processes
-** For a single SRC payment method, it is not clear which entity would manage and host the single payment method manifest.
-** There might be a significant cost to maintaining a dedicated payment method manifest over a long period of time.
-** Even if there were a payment method manifest, it would not likely specify default payment handlers, so it would not help address (through just-in-time registration) the user experience goal.
+   * There is not yet definitive information on DCF certification processes
+   * For a single SRC payment method, it is not clear which entity would manage and host the single payment method manifest.
+   * There might be a significant cost to maintaining a dedicated payment method manifest over a long period of     time.
+   * Even if there were a payment method manifest, it would not likely specify default payment handlers, so it would not help address (through just-in-time registration) the user experience goal.
