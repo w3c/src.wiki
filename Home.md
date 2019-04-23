@@ -71,13 +71,20 @@ Note: This data is defined in EMVCo specifications.
 
 ### srciTransactionId
 
+* SRC system specific string
 * What is the relationship to [payment request id](https://w3c.github.io/payment-request/#id-attribute), which may be usable for this purpose?
 
 ### srciDpald
 
+* SRC system specific string
+
 ### srcInitiatorId
 
+* SRC system specific string
+
 ### dpaData
+
+* dpaPresentationName (string)
 
 ### dpaShippingPreference
 
