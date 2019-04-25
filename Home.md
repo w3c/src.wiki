@@ -137,23 +137,30 @@ Note: This data is defined in EMVCo specifications.
 
 ## Response Data
 
-### srcCorrelationId
+### Identification
 
-* String
+* srcCorrelationId (string). An identifier unique to a given SRC system that is assigned during an initial request and used in future message to link them to the initial request.
 
-### encryptedPayload
+
+### Payload
+
+* primaryAccountNumber (11-19 digit number). A variable length, ISO/IEC 7812-compliant account number that is generated within account ranges associated with a BIN by a Card Issuer.
+* panExpirationMonth. A two-digit string for the expiry month of the card in the range "01" to "12". 
+* panExpirationYear. A four-digit string for the expiry year of the card in the range "0000" to "9999". 
+* shippingAddress. Consists of multiple fields; see [PaymentAddress](https://w3c.github.io/payment-request/#paymentaddress-interface)
+* consumerEmailAddress. Email address associated with the Consumer
+* consumerFirstName. First name of the Consumer as provided by the Consumer to the DCF.  Question: this term may not internationalize well.
+* consumerLastName. Last name of the Consumer as provided by the Consumer to the DCF. 
+* consumerPhoneNumber. 
+* dynamicData. An SRC-system specific string.
+* dynamicDataType. An SRC-system specific string.
+* dynamicDataExpiration. An SRC-system specific string which indicates requested validity period for the transaction credentials, e.g. cryptogram, etc., returned by the SRC system.
+
+### Encryption
 
 * Question: How is encrypted specified? Are keys exchanged? If so, through PR API? See the [early draft of encryption](https://rawgit.com/w3c/webpayments-crypto/gh-pages/).
-* The decrypted payload will include (at least)
-   * card: primaryAccountNumber, panExpirationMonth, panExpirationYear
-   * shippingAddress: name, line1, zip, countryCode
-   * consumerEmailAddress
-   * consumerFirstName. Question: this term may not internationalize well.
-   * consumerLastName. Question: this term may not internationalize well.
-   * consumerPhoneNumber
-   * dynamicData: dynamicDataType, dynamicDataValue
 
-### maskedCard
+### Masked Card Information
 
 * panBIN
 * panLastFour
