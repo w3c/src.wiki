@@ -159,7 +159,9 @@ Note: This data is defined in EMVCo specifications.
 
 * Question: How is encrypted specified? Are keys exchanged? If so, through PR API? See the [early draft of encryption](https://rawgit.com/w3c/webpayments-crypto/gh-pages/).
 
-### Masked Card Information (unencrypted information used for display)
+### Display Data (not encrypted)
+
+#### Card
 
 * panBIN. An SRC system specific number. First significant digits of the Primary account number. The purpose of this value is to support value added services, and when included with PAN, provides information to support routing
 * panLastFour. It is common for applications to want to display recognizable information about the user's card, without revealing sensitive credentials. This value may be used as a hint, for the common case of displaying the last four digits of the original PAN. 
@@ -167,7 +169,7 @@ Note: This data is defined in EMVCo specifications.
 * panExpirationYear. (Actual) Expiry month of the card.
 * countryCode. Issuing country may be determined by the card network. Question: What format?
 
-### Masked Consumer Information (unencrypted information used for display)
+#### Consumer
 
 * maskedEmailAddress. Masked email address (string)
 * maskedPhoneNumber. Maked user phone number (string)
