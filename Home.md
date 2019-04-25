@@ -65,6 +65,8 @@ We could take multiple approaches to limiting the risk of "bad actor" SRC paymen
 ## Request Data for Matching
 
 * supportedNetworks. See the [basic card definition](https://www.w3.org/TR/payment-method-basic-card/#dom-basiccardrequest-supportednetworks)
+* Question: Do we need a supportedTypes (credit, debit, prepaid)?
+* Question: Do we need a [token usage type](https://w3c.github.io/webpayments-methods-tokenization/index.html#tokenusagetype-enum)?
 
 ## Request Data for Payment Handlers
 
