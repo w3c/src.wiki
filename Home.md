@@ -173,10 +173,6 @@ Note: This data is defined in EMVCo specifications.
 * maskedPhoneNumber. Maked user phone number (string)
 * countryCode. Masked Billing Address Country (string)
 
-### shippingAddressZip
-
-### shippingCountryCode
-
-### threeDsOutputData
+### 3DS Response Data
 
 * Custom 3DS key-value pairs
