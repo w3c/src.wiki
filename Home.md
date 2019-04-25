@@ -141,12 +141,11 @@ Note: This data is defined in EMVCo specifications.
 
 * srcCorrelationId (string). An identifier unique to a given SRC system that is assigned during an initial request and used in future message to link them to the initial request.
 
-
-### Payload
+### Payment Data (enables payment)
 
 * primaryAccountNumber (11-19 digit number). A variable length, ISO/IEC 7812-compliant account number that is generated within account ranges associated with a BIN by a Card Issuer.
-* panExpirationMonth. A two-digit string for the expiry month of the card in the range "01" to "12". 
-* panExpirationYear. A four-digit string for the expiry year of the card in the range "0000" to "9999". 
+* panExpirationMonth. A two-digit string for the expiry month of the card in the range "01" to "12". Question: is this potentially dynamic data?
+* panExpirationYear. A four-digit string for the expiry year of the card in the range "0000" to "9999". Question: is this potentially dynamic data?
 * shippingAddress. Consists of multiple fields; see [PaymentAddress](https://w3c.github.io/payment-request/#paymentaddress-interface)
 * consumerEmailAddress. Email address associated with the Consumer
 * consumerFirstName. First name of the Consumer as provided by the Consumer to the DCF.  Question: this term may not internationalize well.
@@ -156,23 +155,23 @@ Note: This data is defined in EMVCo specifications.
 * dynamicDataType. An SRC-system specific string.
 * dynamicDataExpiration. An SRC-system specific string which indicates requested validity period for the transaction credentials, e.g. cryptogram, etc., returned by the SRC system.
 
-### Encryption
+### Encryption (of payment data)
 
 * Question: How is encrypted specified? Are keys exchanged? If so, through PR API? See the [early draft of encryption](https://rawgit.com/w3c/webpayments-crypto/gh-pages/).
 
-### Masked Card Information
+### Masked Card Information (unencrypted information used for display)
 
-* panBIN
-* panLastFour
-* panExpirationMonth
-* panExpirationYear
-* countryCode
+* panBIN. An SRC system specific number. First significant digits of the Primary account number. The purpose of this value is to support value added services, and when included with PAN, provides information to support routing
+* panLastFour. It is common for applications to want to display recognizable information about the user's card, without revealing sensitive credentials. This value may be used as a hint, for the common case of displaying the last four digits of the original PAN. 
+* panExpirationMonth. (Actual) Expiry month of the card
+* panExpirationYear. (Actual) Expiry month of the card.
+* countryCode. Issuing country may be determined by the card network. Question: What format?
 
-### masked Consumer
+### Masked Consumer Information (unencrypted information used for display)
 
-* maskedEmailAddress
-* maskedPhoneNumber
-* countryCode
+* maskedEmailAddress. Masked email address (string)
+* maskedPhoneNumber. Maked user phone number (string)
+* countryCode. Masked Billing Address Country (string)
 
 ### shippingAddressZip
 
