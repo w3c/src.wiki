@@ -76,53 +76,28 @@ Note: This data is defined in EMVCo specifications.
 * srciDpaId.
 * srcInitiatorId
 
-### dpaData
+### Data
 
 * dpaPresentationName (string)
 
-### dpaShippingPreference
 
-* Enum
-
-### dpaAcceptedShippingCountries
-
-* List of country codes
-
-### merchantCategoryCode
-
-* EMVCo-defined category code
-
-### merchantCountryCode
-
-* Country code
-
-### consumerEmailAddressRequested
-
-* Boolean
-
-### consumerNameRequested
-
-* Boolean
-
-### consumerPhoneNumberRequested
-
-* Boolean
-
-### threeDsPreference
-
-* Enum whose values may be:
-  * @@
-
-### threeDsINputData
-
-* requestorId
-* acquirerId
-* acquirerMid
-
-### paymentOptions
-
-* @@Add an option here to indicate whether the merchant wants a token and cryptogram OR a identifier that can be used on the backend to retrieve that data.
-* dynamicDataType: Enum (for token or PAN)
+### Transaction Options
+### Merchant
+* merchantCategoryCode
+* merchantCountryCode
+#### Customer
+* consumerEmailAddressRequested
+* consumerNameRequested
+* consumerPhoneNumberRequested
+#### Shipping
+* dpaShippingPreference
+* dpaAcceptedShippingCountries
+#### 3DS
+* threeDsPreference. See previous [3DS preference discussion](https://w3c.github.io/3ds/index.html#dom-threedschallengeind)
+* threeDsINputData (requestorId, acquirerId, acquirerMid)
+#### Tokenization / dynamic data
+* dynamicDataType
+*  @@Add an option here to indicate whether the merchant wants a token and cryptogram OR a identifier that can be used on the backend to retrieve that data.
 
 ## Response Data
 
