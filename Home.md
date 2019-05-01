@@ -28,6 +28,11 @@ Resources:
 * We want to enable a flow where the payment handler initiates the assurance process on behalf of the merchant. 
   * Note that there may be other 3DS flows where the merchant collects data through Payment Request API (or other means) and the merchant then initiates 3DS. This payment method definition does not intend to address this flow.
 
+# Assumptions and Scope
+
+* SRC Profiles include information about customer identity. SRC Payment Handlers will need to manage that identity information, but how they do so is out of scope for this SRC Payment Method definition.
+
+
 # Design Considerations
 
 ## Payment Method Identifier
