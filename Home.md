@@ -9,7 +9,7 @@ Resources:
 
 **This is a draft.** This document is for discussion only and does not represent consensus.
 
-We expect to request early review of this document by W3C's Technical Architecture Group (TAG) and Privacy Interest Group (PING). 
+We expect to request early feedback on this document by W3C's Technical Architecture Group (TAG) and Privacy Interest Group (PING). 
 
 # Goals
 
