@@ -30,7 +30,7 @@ Resources:
 
 # Assumptions and Scope
 
-* SRC Profiles include information about customer identity. SRC Payment Handlers will need to manage that identity information, but how they do so is out of scope for this SRC Payment Method definition.
+* To access an SRC Profile for a customer, an SRC payment handlers will need to manage customer identity information. How a payment handler does so is out of scope for this SRC Payment Method definition.
 
 
 # Design Considerations
