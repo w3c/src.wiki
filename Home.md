@@ -67,6 +67,8 @@ We could take multiple approaches to limiting the risk of "bad actor" SRC paymen
 * supportedNetworks. See the [basic card definition](https://www.w3.org/TR/payment-method-basic-card/#dom-basiccardrequest-supportednetworks)
 * Question: Do we need a supportedTypes (credit, debit, prepaid)?
 * Question: Do we need a [token usage type](https://w3c.github.io/webpayments-methods-tokenization/index.html#tokenusagetype-enum)?
+* Question: Add an option here to indicate whether the merchant wants a token and cryptogram OR a identifier that can be used on the backend to retrieve that data OR no cryptogram?
+
 
 ## Request Data for Payment Handlers
 
@@ -99,7 +101,6 @@ Note: This data is defined in EMVCo specifications.
 * threeDsINputData (requestorId, acquirerId, acquirerMid)
 #### Tokenization / dynamic data
 * dynamicDataType
-*  @@Add an option here to indicate whether the merchant wants a token and cryptogram OR a identifier that can be used on the backend to retrieve that data.
 
 ## Response Data
 
