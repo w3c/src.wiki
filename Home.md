@@ -25,7 +25,7 @@ Resources:
 
 * We seek to reduce the likelihood of "bad actors" claiming to be SRC payment handlers.
 * We want merchants to be able to express a variety of preferences regarding assurance / authentication, including, but not limited to, 3-D Secure 2 (3DS).
-* We want to enable a flow where the payment handler initiates the 3DS flow on behalf of the merchant. 
+* We want to enable a flow where the payment handler initiates the assurance process on behalf of the merchant. 
   * Note that there may be other 3DS flows where the merchant collects data through Payment Request API (or other means) and the merchant then initiates 3DS. This payment method definition does not intend to address this flow.
 
 # Design Considerations
@@ -38,11 +38,17 @@ Resources:
 
 ## User experience
 
-* Our expectation in the Payment Request ecosystem is that browsers will display matching registered payment handlers. When there are no registered payment handlers, the brwoser may display candidate payment handlers. Chrome today leverages the payment method manifest to display candidate payment handlers identified by the owner of a payment method. In order to fulfill the goal of there always being a payment handler for a payment method with no owner or where the owner has not specified a default, a desired capability is that the browser offer one or more candidates to the user. This can be viewed as a "browser-internal payment method manifest." 
+* Our expectation in the Payment Request ecosystem is that browsers will display matching registered payment handlers. When there are no registered payment handlers, the browser may display candidate payment handlers. Chrome today leverages the payment method manifest to display candidate payment handlers identified by the owner of a payment method. In order to fulfill the goal of there always being a payment handler for a payment method with no owner or where the owner has not specified a default, a desired capability is that the browser offer one or more candidates to the user. This can be viewed as a "browser-internal payment method manifest." 
 * There is an expectation of user consent before registration of any payment handler. However, the Payment Handler API leaves the details to the user agent; see [section 8.2](https://w3c.github.io/payment-handler/#user-consent-to-install-a-payment-handler). In the case where the browser offers an SRC payment handler from its internal manifest, there may be a variety of ways to establish user consent.
 * Chrome today supports a 'skip-the-sheet' functionality under some considerations. This contributes to a streamlined payment experience. However, if the merchant requests shipping address or contact information, Chrome does not enable 'skip-the-sheet'. Although it is not directly related to SRC, it is worth drawing attention to our [issue 337](https://github.com/w3c/payment-handler/issues/337), which proposes that some data collection can be delegated to a payment handler, enabling more opportunities to 'skip-the-sheet'.
 
 ## Security
+
+### Assurance Flows
+
+* The payment method definition needs to support 3DS as one assurance flow, but also allow for other flows that an SRC system might support.
+
+### Managing Bad Actors
 
 We could take multiple approaches to limiting the risk of "bad actor" SRC payment handlers. 
 
