@@ -1,4 +1,8 @@
-The Web Payments Working Group is looking into creating a payment method to enable [EMV® Secure Remote Commerce](https://www.emvco.com/emv-technologies/src/) through the Payment Request Ecosystem.
+The Web Payments Working Group is looking into creating a payment method to enable [EMV® Secure Remote Commerce](https://www.emvco.com/emv-technologies/src/) through the Payment Request Ecosystem. 
+
+When a payment handler implements the [Basic Card](https://www.w3.org/TR/payment-method-basic-card/) specification, there is simple collection, storage, and returning of raw card data.
+
+A payment handler for an SRC payment method would enhance security through authentication of the cardholder and tokenization of card data. This payment method implies more elaborate [flows](https://www.w3.org/2018/12/src-prapi/) than basic card and consequently more stakeholder involvement (e.g., authentication by issuing banks, tokenization by token service provider, etc.).
 
 Resources:
 
