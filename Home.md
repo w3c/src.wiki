@@ -4,10 +4,7 @@ When a payment handler implements the [Basic Card](https://www.w3.org/TR/payment
 
 A payment handler for an SRC payment method would enhance security through authentication of the cardholder and tokenization of card data. This payment method implies more elaborate [flows](https://www.w3.org/2018/12/src-prapi/) than basic card and consequently more stakeholder involvement (e.g., authentication by issuing banks, tokenization by token service provider, etc.).
 
-Resources:
-
-* [Flow diagrams](https://www.w3.org/2018/12/src-prapi/)
-* [SRC information from EMVCo](https://www.emvco.com/emv-technologies/src/) including an [SRC FAQ](https://www.emvco.com/wp-content/uploads/documents/EMV-SRC-QA_March19_FINAL.pdf)
+For more details, please see [SRC information from EMVCo](https://www.emvco.com/emv-technologies/src/), including an [SRC FAQ](https://www.emvco.com/wp-content/uploads/documents/EMV-SRC-QA_March19_FINAL.pdf).
 
 # Status
 
