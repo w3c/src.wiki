@@ -12,7 +12,7 @@ For additional background information and relevant draft specifications, see WPW
 
 **This is a draft.** This document is for discussion only and does not represent consensus.
 
-We expect to request early feedback on this document by W3C's Technical Architecture Group (TAG) and Privacy Interest Group (PING). 
+Note: If the Working Group resolves to take up this work on the Recommendation Track, we expect to solicit early review by W3C's Technical Architecture Group (TAG) and Privacy Interest Group (PING) in particular.
 
 # Goals
 
