@@ -83,12 +83,10 @@ See [issue 4](https://github.com/w3c/src/issues/4) which seeks more rationale fo
 ## Request Data for Matching
  
 * supportedNetworks. See the [basic card definition](https://www.w3.org/TR/payment-method-basic-card/#dom-basiccardrequest-supportednetworks)
-* Question: Do we need a supportedTypes (credit, debit, prepaid)?
-   * Discussion from last time: we do not need supported types.  we may need to include transaction type (e.g. P2P, Purchase, especially if it's a "one time" usage).
-* Question: Do we need a [token usage type](https://w3c.github.io/webpayments-methods-tokenization/index.html#tokenusagetype-enum)?
-   * Card-on-file is good to have but not necessary for MVP.  recurring flag may not be meaningful for tokenizedCard or otherwise.  Once card-on-file is created, merchant can use it in context of recurring.
-* Question: Add an option here to indicate whether the merchant wants a token and cryptogram OR a identifier that can be used on the backend to retrieve that data OR no cryptogram?
-   * Yes, this is important for merchants, especially, smaller developers who do not want to store / transmit payment credentials.
+* Do we need a supportedTypes (credit, debit, prepaid)? See [issue 6](https://github.com/w3c/src/issues/6).
+* Do we need a transactionType? See [issue 7](https://github.com/w3c/src/issues/7).
+* Do we need a tokenUsageType? See [issue 8](https://github.com/w3c/src/issues/8)
+* Parameter to specify card response type (token with cryptogram, token without cryptogram, reference, etc.). See [issue 9](https://github.com/w3c/src/issues/9).
  
 ## Request Data for Payment Handlers
  
