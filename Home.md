@@ -153,11 +153,9 @@ Note: This data is defined in EMVCo specifications.
 * type. See the [basic card definition](https://www.w3.org/TR/payment-method-basic-card/#dom-basiccardrequest-supportednetworks)
 * lastFour. It is common for applications to want to display recognizable information about the user's card, without revealing sensitive credentials. This value may be used as a hint, for the common case of displaying the last four digits of the original PAN.
  
-Proposal: Remove following to reduce confusion on redundant data, and perhaps reduce complexity for developer (e.g. two places to look up BIN, two expiration dates, etc.)
- 
-* panBIN (optional) An SRC system specific number. First significant digits of the Primary account number. The purpose of this value is to support value added services, and when included with PAN, provides information to support routing.
-* panExpirationMonth (optional) (Actual) Expiry month of the card
-* panExpirationYear (optional) (Actual) Expiry month of the card.
+* panBIN (optional) An SRC system specific number. First significant digits of the Primary account number. The purpose of this value is to support value added services, and when included with PAN, provides information to support routing. Do we need this; see [issue 11](https://github.com/w3c/src/issues/11).
+* panExpirationMonth (optional) (Actual) Expiry month of the card. Do we need this; see [issue 11](https://github.com/w3c/src/issues/11).
+* panExpirationYear (optional) (Actual) Expiry month of the card. Do we need this; see [issue 11](https://github.com/w3c/src/issues/11).
 * countryCode. Issuing country may be determined by the card network. Question: What format?
  
 #### Consumer
