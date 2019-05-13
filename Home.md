@@ -86,7 +86,7 @@ See [issue 4](https://github.com/w3c/src/issues/4) which seeks more rationale fo
 * Do we need a supportedTypes (credit, debit, prepaid)? See [issue 6](https://github.com/w3c/src/issues/6).
 * Do we need a transactionType? See [issue 7](https://github.com/w3c/src/issues/7).
 * Do we need a tokenUsageType? See [issue 8](https://github.com/w3c/src/issues/8)
-* Parameter to specify card response type (token with cryptogram, token without cryptogram, reference, etc.). See [issue 9](https://github.com/w3c/src/issues/9).
+* Parameter to specify card response type (token with cryptogram, token without cryptogram, reference, etc.). See [issue 9](https://github.com/w3c/src/issues/9). See also dynamicDataType below.
  
 ## Request Data for Payment Handlers
  
