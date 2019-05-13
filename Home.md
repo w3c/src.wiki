@@ -62,8 +62,8 @@ Note: If the Working Group resolves to take up this work on the Recommendation T
 
 We could take multiple approaches to limiting the risk of "bad actor" SRC payment handlers. 
 
-* Whitelist: We could use a [payment method manifest](https://w3c.github.io/payment-method-manifest/) so that the browser only shows the user Digital Card Facilitators (payment handlers) that have been certified through various SRC systems. This approach has some appeal because it leverages the existing infrastructure. 
-* Blacklist: Browsers can help to blacklist malicious payment handlers (e.g., via the [safe browsing database](https://safebrowsing.google.com/)). 
+* **Whitelist**: We could use a [payment method manifest](https://w3c.github.io/payment-method-manifest/) so that the browser only shows the user Digital Card Facilitators (payment handlers) that have been certified through various SRC systems. This approach has some appeal because it leverages the existing infrastructure. 
+* **Blacklist**: Browsers can help to blacklist malicious payment handlers (e.g., via the [safe browsing database](https://safebrowsing.google.com/)). 
 * At the current time, there seems to be a preference for relying more on the blacklist for several reasons:
    * There is not yet definitive information on DCF certification processes
    * For a single SRC payment method, it is not clear which entity would manage and host the single payment method manifest.
