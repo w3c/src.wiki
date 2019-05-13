@@ -170,7 +170,7 @@ Propose to remove this and conditionally provide the full data if consumer has c
  
 * maskedEmailAddress. Masked email address (string)
 * maskedPhoneNumber. Maked user phone number (string)
-* countryCode. Masked Billing Address Country (string)
+* maskedCountryCode. Masked Billing Address Country (string)
  
 ### Assurance Data
  
