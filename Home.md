@@ -142,7 +142,7 @@ Note: This data is defined in EMVCo specifications.
  
 ### Encryption (of payment data)
  
-* Question: How is encryption specified? Are keys exchanged? If so, through PR API? See the [early draft of encryption](https://rawgit.com/w3c/webpayments-crypto/gh-pages/). (Answer / Proposal: key exchange for SRC is done outside of this context)
+* See [issue 10](https://github.com/w3c/src/issues/10); How is encryption specified? Are keys exchanged?
  
 ### Display Data (not encrypted)
  
