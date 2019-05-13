@@ -166,9 +166,9 @@ Note: This data is defined in EMVCo specifications.
 * consumerPhoneNumber.
 * shippingAddress. Consists of multiple fields; see [PaymentAddress](https://w3c.github.io/payment-request/#paymentaddress-interface)
  
-Propose to remove this and conditionally provide the full data if consumer has consented to provide.  Consumer consent may be explicit / implicit depending on DCF policy.
- 
-* maskedEmailAddress. Masked email address (string)
+For all of the following, see [issue 12](https://github.com/w3c/src/issues/12) on providing complete data with user consent. 
+
+* maskedEmailAddress. Masked email address (string). 
 * maskedPhoneNumber. Maked user phone number (string)
 * maskedCountryCode. Masked Billing Address Country (string)
  
