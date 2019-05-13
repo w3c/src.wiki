@@ -18,20 +18,20 @@ Note: If the Working Group resolves to take up this work on the Recommendation T
 
 ## User experience
 
-* At transaction time, if the merchant accepts the SRC payment method and the browser supports it (e.g., through Payment Request and payment handlers), the user will be able to pay with an issued card. The user would either select a card previously enrolled in the SRC system or have the option to enroll one.
+* At transaction time, if the merchant accepts the SRC payment method and the browser supports it (at least) through Payment Request and payment handlers, the user will be able to pay with an issued card. The user would either select a card previously enrolled in the SRC system or have the option to enroll one.
 * The experience of accessing registered or default payment handlers should be seamless.
 * The experience of selecting a previously enrolled card or enrolling a new one should be seamless.
 
 ## Interoperability
 
-* We want to create a single SRC payment method that works across multiple SRC systems (e.g., card brand). Because a merchant may not accept payments through all SRC systems, the merchant must be able to indicate which SRC systems it accepts so that the browser can show corresponding payment handlers. (This is also the model we adopted for [Basic Card](https://w3c.github.io/payment-method-basic-card/).)
+* We want to create a single SRC payment method that works across multiple SRC systems (e.g., card brand). Because a merchant may not accept payments through all SRC systems, the merchant must be able to indicate which SRC systems it accepts so that the browser can show corresponding payment handlers. (See the model used in [Basic Card](https://w3c.github.io/payment-method-basic-card/).)
 
 ## Security 
 
 * We seek to reduce the likelihood of "bad actors" claiming to be SRC payment handlers.
 * We want merchants to be able to express a variety of preferences regarding assurance / authentication, including, but not limited to, 3-D Secure 2 (3DS).
 * We want to enable a flow where the payment handler initiates the assurance process on behalf of the merchant. 
-  * Note that there may be other 3DS flows where the merchant collects data through Payment Request API (or other means) and the merchant then initiates 3DS. This payment method definition does not intend to address this flow.
+  * Note that there may be other 3DS flows, in particualr where the merchant collects data through Payment Request API (or other means) and the merchant then initiates 3DS. This payment method definition does not intend to address this flow.
 
 # Assumptions and Scope
 
@@ -42,8 +42,8 @@ Note: If the Working Group resolves to take up this work on the Recommendation T
 
 ## Payment Method Identifier
 
-* We have not yet established whether we prefer a short string identifier or a URL. We expect other design considerations to drive the choice.
-* While a short string would be easier for developers, Chrome has indicated that they have made certain assumptions for standardized payment methods. We need to review those assumptions and the cost of making changes to accommodate new functionality for this (and any other payment methods). 
+* A short string identifier (such as 'basic-card') can used for a standardized payment method. We have not yet established whether we prefer a short string identifier or a URL. We expect other design considerations to drive the choice.
+* While a short string identifier could reduce effort for developers, Chrome has indicated that they have made certain assumptions for standardized payment methods. We need to review those assumptions and the cost of making changes to accommodate new functionality for this (and any other payment methods). 
 * Another idea that was mentioned is to define a short string identifier (such as 'src') that browsers map internally to a URL. 
 
 ## User experience
