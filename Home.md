@@ -2,7 +2,7 @@ The Web Payments Working Group is looking into creating a payment method to enab
 
 When a payment handler implements the [Basic Card](https://www.w3.org/TR/payment-method-basic-card/) specification, there is simple collection, storage, and returning of raw card data.
 
-A payment handler for an SRC payment method would enhance security through authentication of the cardholder and tokenization of card data. This payment method implies more elaborate [flows](https://www.w3.org/2018/12/src-prapi/) than basic card and consequently more stakeholder involvement (e.g., authentication by issuing banks, tokenization by token service providers, etc.).
+A payment handler for an SRC payment method would enhance security through authentication of the cardholder and tokenization of card data. This payment method implies more elaborate [flows](https://www.w3.org/2018/12/src-prapi/) than basic card and consequently more stakeholder involvement (e.g., authentication by issuing banks, tokenization by token service providers, etc.). In the text below, the SRC role of "Digital Card Facilitator (DCF)" is carried out by a payment handler. 
 
 For more details, please see [SRC information from EMVCo](https://www.emvco.com/emv-technologies/src/), including an [SRC FAQ](https://www.emvco.com/wp-content/uploads/documents/EMV-SRC-QA_March19_FINAL.pdf). 
 
@@ -62,15 +62,15 @@ Note: If the Working Group resolves to take up this work on the Recommendation T
 
 We could take multiple approaches to limiting the risk of "bad actor" SRC payment handlers. 
 
-* **Whitelist**: We could use a [payment method manifest](https://w3c.github.io/payment-method-manifest/) so that the browser only shows the user Digital Card Facilitators (payment handlers) that have been certified through various SRC systems. This approach has some appeal because it leverages the existing infrastructure. 
+* **Whitelist**: We could use a [payment method manifest](https://w3c.github.io/payment-method-manifest/) so that the browser only shows the user those Digital Card Facilitators that have been certified through various SRC systems. This approach has some appeal because it leverages the existing infrastructure. 
 * **Blacklist**: Browsers can help to blacklist malicious payment handlers (e.g., via the [safe browsing database](https://safebrowsing.google.com/)). 
 * At the current time, there seems to be a preference for relying more on the blacklist for several reasons:
-   * There is not yet definitive information on DCF certification processes
+   * There is not yet definitive information about DCF certification processes.
    * For a single SRC payment method, it is not clear which entity would manage and host the single payment method manifest.
    * There might be a significant cost to maintaining a dedicated payment method manifest over a long period of     time.
    * Even if there were a payment method manifest, it would not likely specify default payment handlers, so it would not help address (through just-in-time registration) the user experience goal.
 
-See [issue 4](https://github.com/w3c/src/issues/4) which asks for more rationale for the above.
+See [issue 4](https://github.com/w3c/src/issues/4) which seeks more rationale for the above.
 
 # Compliance Considerations
 
