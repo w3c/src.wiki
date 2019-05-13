@@ -6,7 +6,7 @@ A payment handler for an SRC payment method would enhance security through authe
 
 For more details, please see [SRC information from EMVCo](https://www.emvco.com/emv-technologies/src/), including an [SRC FAQ](https://www.emvco.com/wp-content/uploads/documents/EMV-SRC-QA_March19_FINAL.pdf). 
 
-For additional background information and relevant draft specifications, see WPWG's [previous 3DS discussion](https://github.com/w3c/3ds/wiki) and [previous tokenization discussion](https://github.com/w3c/webpayments-methods-tokenization/wiki).
+For additional background information and relevant draft specifications, see WPWG's [previous 3-D Secure 2 (3DS) discussion](https://github.com/w3c/3ds/wiki) and [previous tokenization discussion](https://github.com/w3c/webpayments-methods-tokenization/wiki).
 
 # Status
 
