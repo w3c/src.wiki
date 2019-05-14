@@ -120,7 +120,7 @@ Note: This data is defined in EMVCo specifications.
 #### Tokenization / dynamic data
 * dynamicDataType
    * propose name change: dynamicDataPreference; see below for dynamicDataType in response
-   * enumeration: none, alphanumeric, numeric.
+   * enumeration: none, limited, full
  
 ## Response Data
  
