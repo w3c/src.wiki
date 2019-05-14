@@ -169,7 +169,7 @@ Note: This data is defined in EMVCo specifications.
 For all of the following, see [issue 12](https://github.com/w3c/src/issues/12) on providing complete data with user consent. 
 
 * maskedEmailAddress. Masked email address (string). 
-* maskedPhoneNumber. Maked user phone number (string)
+* maskedPhoneNumber. Masked user phone number (string)
 * maskedCountryCode. Masked Billing Address Country (string)
  
 ### Assurance Data
