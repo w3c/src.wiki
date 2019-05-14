@@ -19,6 +19,7 @@ Note: If the Working Group resolves to take up this work on the Recommendation T
 ## User experience
 
 * At transaction time, if the merchant accepts the SRC payment method and the browser supports it (at least) through Payment Request and payment handlers, the user will be able to pay with an issued card. The user would either select a card previously enrolled in the SRC system or have the option to enroll one.
+* When the browser displays one or more SRC payment handlers in the sheet, the browser should display individual cards for selection (that is, instruments registered by the payment handler).
 * The experience of accessing registered or default payment handlers should be seamless.
 * The experience of selecting a previously enrolled card or enrolling a new one should be seamless.
 
