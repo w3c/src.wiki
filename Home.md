@@ -120,7 +120,7 @@ Note: This data is defined in EMVCo specifications.
 #### Tokenization / dynamic data
 * dynamicDataType
    * propose name change: dynamicDataPreference; see below for dynamicDataType in response
-   * enumeration: none, limited, full. 
+   * enumeration: none, limited, full. (Or do we need something more extensible?)
  
 ## Response Data
  
@@ -133,7 +133,7 @@ Note: This data is defined in EMVCo specifications.
 * accountNumber (11-19 digit number). A variable length, ISO/IEC 7812-compliant account number that is generated within account ranges associated with a BIN by a Card Issuer.
 * expirationMonth. A two-digit string for the expiry month of the card in the range "01" to "12". Question: is this potentially dynamic data? (Answer: No, this is static.  but do we need to clarify or keep it flexible for SRC Systems)
 * expirationYear. A four-digit string for the expiry year of the card in the range "0000" to "9999". Question: is this potentially dynamic data? (Answer: No, this is static.  but do we need to clarify or keep it flexible for SRC Systems)
-* dynamicData. An SRC-system specific string.
+* dynamicData. An SRC-system specific string. Note: Do we need syntactic limits on the potential values?
 * dynamicDataType. An SRC-system specific string. **Note**: If we use an enumeration for input preference; enumeration should match here.
 * dynamicDataExpiration (optional?). An SRC-system specific string which indicates requested validity period for the transaction credentials, e.g. cryptogram, etc., returned by the SRC system.
  
@@ -149,7 +149,6 @@ Note: This data is defined in EMVCo specifications.
 * digitalCardArt. provide the card art (as image URL?)
 * type. See the [basic card definition](https://www.w3.org/TR/payment-method-basic-card/#dom-basiccardrequest-supportednetworks)
 * lastFour. It is common for applications to want to display recognizable information about the user's card, without revealing sensitive credentials. This value may be used as a hint, for the common case of displaying the last four digits of the original PAN.
- 
 * panBIN (optional) An SRC system specific number. First significant digits of the Primary account number. The purpose of this value is to support value added services, and when included with PAN, provides information to support routing. Do we need this; see [issue 11](https://github.com/w3c/src/issues/11).
 * panExpirationMonth (optional) (Actual) Expiry month of the card. Do we need this; see [issue 11](https://github.com/w3c/src/issues/11).
 * panExpirationYear (optional) (Actual) Expiry month of the card. Do we need this; see [issue 11](https://github.com/w3c/src/issues/11).
