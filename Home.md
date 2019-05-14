@@ -100,7 +100,7 @@ Note: This data is defined in EMVCo specifications.
    * Option 1: (proposal) user agent sends merchant URL to the payment handler / DCF.  SRC System identifies merchant based on URL, to apply domain controls.
    * Option 2: Required, when the URL on user agent is not the same as merchant.  This helps SRC systems identify the merchant, say, to apply domain controls.  This is especially needed when merchant redirects the user to third-party (e.g. Cybersource Hosted Order Page) to collect payment credentials.
 * srcInitiatorId (optional)
-* dpaPresentationName (string)
+* dpaPresentationName (string), used for display of the payee identity to the user (or other similar purposes).
   
 ### Transaction Options
 ### Merchant
