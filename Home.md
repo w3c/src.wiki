@@ -170,7 +170,7 @@ For all of the following, see [issue 12](https://github.com/w3c/src/issues/12) o
 
 * maskedEmailAddress. Masked email address (string). 
 * maskedPhoneNumber. Masked user phone number (string)
-* maskedCountryCode. Masked Billing Address Country (string)
+* countryCode. Masked Billing Address Country (string)
  
 ### Assurance Data
  
