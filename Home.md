@@ -119,7 +119,7 @@ Note: This data is defined in EMVCo specifications.
 * assuranceInputData (3dsRequestorId, acquirerId, acquirerMid)
 #### Tokenization / dynamic data
 * dynamicDataType
-   * propose calling it "format" as opposed to "type"
+   * propose name change: dynamicDataPreference; see below for dynamicDataType in response
    * enumeration: none, alphanumeric, numeric.
  
 ## Response Data
