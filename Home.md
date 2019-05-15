@@ -194,4 +194,4 @@ For all of the following, see [issue 12](https://github.com/w3c/src/issues/12) o
  
 ### Assurance Data
  
-* Custom 3DS key-value pairs.  Proposal: instead of key-value pairs, could this be SRC System specific blob?
+* How is assurance data returned? See [issue 16](https://github.com/w3c/src/issues/16)
