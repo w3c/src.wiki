@@ -158,7 +158,7 @@ Thus, there is no payment method-specific parameter for transaction id; it is pr
  
 ### Payment Data (enables payment)
  
-* accountNumber (11-19 digit number). A variable length, ISO/IEC 7812-compliant account number that is generated within account ranges associated with a BIN by a Card Issuer.
+* accountNumber (11-19 digit number). A variable length, ISO/IEC 7812-compliant account number that is generated within account ranges associated with a BIN by a Card Issuer. See [issue 17](https://github.com/w3c/src/issues/17) regarding token reference id.
 * expirationMonth. A two-digit string for the expiry month of the card in the range "01" to "12". Question: is this potentially dynamic data? (Answer: No, this is static.  but do we need to clarify or keep it flexible for SRC Systems)
 * expirationYear. A four-digit string for the expiry year of the card in the range "0000" to "9999". Question: is this potentially dynamic data? (Answer: No, this is static.  but do we need to clarify or keep it flexible for SRC Systems)
 * dynamicData. An SRC-system specific string. Note: Do we need syntactic limits on the potential values?
