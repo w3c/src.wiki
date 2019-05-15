@@ -140,7 +140,7 @@ Thus, there is no payment method-specific parameter for transaction id; it is pr
 #### Tokenization / dynamic data
 * dynamicDataType
    * propose name change: dynamicDataPreference; see below for dynamicDataType in response
-   * enumeration: none, limited, full.
+   * enumeration: none, limited, full. See [issue 14](https://github.com/w3c/src/issues/14) regarding naming.
  
 ## Response Data
  
