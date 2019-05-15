@@ -184,9 +184,9 @@ Thus, there is no payment method-specific parameter for transaction id; it is pr
  
 For all of the following, see [issue 12](https://github.com/w3c/src/issues/12) on providing complete data with user consent. 
 
-* maskedEmailAddress. Masked email address (string). 
-* maskedPhoneNumber. Masked user phone number (string)
-* countryCode. Masked Billing Address Country (string)
+* maskedEmailAddress. Masked version of consumerEmailAddress (string)
+* maskedPhoneNumber. Masked version of consumerPhoneNumber (string)
+* countryCode. The countryCode part of the billing address associated with the card (string)
  
 ### Assurance Data
  
