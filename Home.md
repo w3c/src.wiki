@@ -156,6 +156,8 @@ Thus, there is no payment method-specific parameter for transaction id; it is pr
 * dynamicData. An SRC-system specific string. Note: Do we need syntactic limits on the potential values?
 * dynamicDataType. An SRC-system specific string. **Note**: If we use an enumeration for input preference; enumeration should match here.
 * dynamicDataExpiration (optional?). An SRC-system specific string which indicates requested validity period for the transaction credentials, e.g. cryptogram, etc., returned by the SRC system.
+
+See [issue 15](https://github.com/w3c/src/issues/15) regarding alignment of field names with Basic Card.
  
 ### Encryption (of payment data)
  
