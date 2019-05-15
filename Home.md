@@ -158,17 +158,14 @@ Thus, there is no payment method-specific parameter for transaction id; it is pr
 * dynamicDataType. An SRC-system specific string. **Note**: If we use an enumeration for input preference; enumeration should match here.
 * dynamicDataExpiration (optional?). An SRC-system specific string which indicates requested validity period for the transaction credentials, e.g. cryptogram, etc., returned by the SRC system.
 
-See [issue 15](https://github.com/w3c/src/issues/15) regarding alignment of field names with Basic Card.
- 
-### Encryption (of payment data)
- 
-* See [issue 10](https://github.com/w3c/src/issues/10); How is encryption specified? Are keys exchanged?
- 
+Notes:
+* See [issue 10](https://github.com/w3c/src/issues/10) regarding encryption and key exchange.
+* See [issue 15](https://github.com/w3c/src/issues/15) regarding alignment of field names with Basic Card.
+  
 ### Display Data (not encrypted)
  
 #### Card
- 
- 
+  
 * digitalCardArt. provide the card art (as image URL?)
 * type. See the [basic card definition](https://www.w3.org/TR/payment-method-basic-card/#dom-basiccardrequest-supportednetworks)
 * lastFour. It is common for applications to want to display recognizable information about the user's card, without revealing sensitive credentials. This value may be used as a hint, for the common case of displaying the last four digits of the original PAN.
