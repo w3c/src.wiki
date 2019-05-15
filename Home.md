@@ -186,7 +186,7 @@ Notes:
 * consumerPhoneNumber.
 * shippingAddress. Consists of multiple fields; see [PaymentAddress](https://w3c.github.io/payment-request/#paymentaddress-interface)
  
-For all of the following, see [issue 12](https://github.com/w3c/src/issues/12) on providing complete data with user consent. 
+For all of the following, see [issue 12](https://github.com/w3c/src/issues/12) on whether the payment handler can (with user consent) providing complete data rather than masked data.
 
 * maskedEmailAddress. Masked version of consumerEmailAddress (string)
 * maskedPhoneNumber. Masked version of consumerPhoneNumber (string)
