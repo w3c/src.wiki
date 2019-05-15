@@ -99,7 +99,7 @@ Note: This data is defined in EMVCo specifications.
 Payee identification is achieved from two sources:
 
 * Data made available by the browser to the payment handler (in Payment Handler API), namely the origin of the web page the user is visiting ("topOrigin") and the origin that called Payment Request API ("paymentRequestOrigin"). This distinction allows support for the case where Payment Request is called from an iframe.
-* Data provided by the origin that called Payment Request API, which has additional knowledge about the identity of the payee. This is to handle use cases when the payee origin is neither the topOrigin nor the paymentRequestOrigin, such as on a hosted checkout page.
+* Data provided by the origin that called Payment Request API, which has additional knowledge about the identity of the payee. This is to handle use cases when the payee origin is neither the topOrigin nor the paymentRequestOrigin, such as when a third party hosts a checkout page for the payee.
 
 This payment method defines two parameters:
 
