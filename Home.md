@@ -86,7 +86,6 @@ See [issue 4](https://github.com/w3c/src/issues/4) which seeks more rationale fo
  
 * supportedNetworks. See the [basic card definition](https://www.w3.org/TR/payment-method-basic-card/#dom-basiccardrequest-supportednetworks)
 * Do we need a supportedTypes (credit, debit, prepaid)? See [issue 6](https://github.com/w3c/src/issues/6).
-* Parameter to specify card response type (token with cryptogram, token without cryptogram, reference, etc.). See [issue 9](https://github.com/w3c/src/issues/9). See also dynamicDataType below.
  
 ## Request Data for Payment Handlers
  
@@ -134,7 +133,7 @@ Thus, there is no payment method-specific parameter for transaction id; it is pr
 
 * transactionType (string) This parameter can have an impact on backend processes and may affect the response data. It is not likely to affect the user interface. See [issue 7](https://github.com/w3c/src/issues/7).
 * tokenUsageType (string as part of enum). This will be an enum that includes at least "one-time" and "card-on-file". See [issue 8](https://github.com/w3c/src/issues/8)
-
+* A parameter to specify card response type (token with cryptogram, token without cryptogram, reference, etc.). See [issue 9](https://github.com/w3c/src/issues/9). See also dynamicDataType below.
   
 ### Shipping
 
