@@ -167,6 +167,7 @@ Thus, there is no payment method-specific parameter for transaction id; it is pr
 * dynamicData. An SRC-system specific string. Note: Do we need syntactic limits on the potential values?
 * dynamicDataType. An SRC-defined enumeration. In SRC 0.9 the available values were CARD_APPLICATION_CRYPTOGRAM, CARDHOLDER_AUTHENTICATION_CRYPTOGRAM, and CARD_SECURITY_CODE. Please see the latest version of SRC for the definitive enumeration.
 * dynamicDataExpiration (optional?). An SRC-system specific string which indicates requested validity period for the transaction credentials, e.g. cryptogram, etc., returned by the SRC system.
+* payloadTypeIndicator (integer). See [issue 18](https://github.com/w3c/src/issues/18).
 * tokenReference. If **tokenReferenceOnly** is true, this member is set to an SRC system-specific token reference identifier and the other payment data above is not included in the response. The payee uses the tokenReference to retrieve the full token information from a gateway or other entity on the backend.
 
 Notes:
