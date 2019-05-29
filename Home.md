@@ -85,7 +85,9 @@ See [issue 4](https://github.com/w3c/src/issues/4) which seeks more rationale fo
 ## Request Data for Matching
  
 * supportedNetworks. See the [basic card definition](https://www.w3.org/TR/payment-method-basic-card/#dom-basiccardrequest-supportednetworks)
-* Do we need a supportedTypes (credit, debit, prepaid)? See [issue 6](https://github.com/w3c/src/issues/6).
+
+### Intentionally NOT part of the payment method
+* supportedTypes (credit, debit, prepaid)? See [issue 6](https://github.com/w3c/src/issues/6).
  
 ## Request Data for Payment Handlers
  
