@@ -133,7 +133,7 @@ Thus, there is no payment method-specific parameter for transaction id; it is pr
 
 ### Transaction Characteristics
 
-* transactionType (string) This parameter can have an impact on backend processes and may affect the response data. It is not likely to affect the user interface. See [issue 7](https://github.com/w3c/src/issues/7).
+* transactionType (string) This parameter can have an impact on backend processes and may affect the response data. It is not likely to affect the user interface. We plan to align the definition with the SRC definition once publicly available. See [issue 7](https://github.com/w3c/src/issues/7).
 * tokenUsageType (string as part of enum). This will be an enum that includes at least "one-time" and "card-on-file". See [issue 8](https://github.com/w3c/src/issues/8)
 * A parameter to specify card response type (token with cryptogram, token without cryptogram, reference, etc.). See [issue 9](https://github.com/w3c/src/issues/9). See also dynamicDataType below.
   
