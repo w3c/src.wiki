@@ -135,7 +135,7 @@ Thus, there is no payment method-specific parameter for transaction id; it is pr
 
 * transactionType (string) This parameter can have an impact on backend processes and may affect the response data. It is not likely to affect the user interface. We plan to align the definition with the SRC definition once publicly available. See [issue 7](https://github.com/w3c/src/issues/7).
 * tokenUsageType (string as part of enum). This will be an enum that includes at least "one-time" and "card-on-file". See [issue 8](https://github.com/w3c/src/issues/8)
-* dynamicDataPreference. An ordered list of SRC-defined dynamic data type identifiers. This parameter is optional; its absence indicates the payee wants no dynamic data. See [issue 9](https://github.com/w3c/src/issues/9) and also dynamicDataType below.
+* dynamicDataPreference (ordered list of strings). An list of SRC-defined dynamic data type identifiers. The first identifier in the list represents the merchants first choice, the second represents the second choice, etc. This parameter is optional; its absence indicates the payee wants **no** dynamic data. See [issue 9](https://github.com/w3c/src/issues/9) and also dynamicDataType below.
   
 ### Shipping
 
