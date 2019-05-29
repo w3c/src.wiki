@@ -135,7 +135,7 @@ Thus, there is no payment method-specific parameter for transaction id; it is pr
 
 * transactionType (string) This parameter can have an impact on backend processes and may affect the response data. It is not likely to affect the user interface. We plan to align the definition with the SRC definition once publicly available. See [issue 7](https://github.com/w3c/src/issues/7).
 * tokenUsageType (string as part of enum). This will be an enum that includes at least "one-time" and "card-on-file". See [issue 8](https://github.com/w3c/src/issues/8)
-* A parameter to specify card response type (token with cryptogram, token without cryptogram, reference, etc.). See [issue 9](https://github.com/w3c/src/issues/9). See also dynamicDataType below.
+* dynamicDataPreference. An ordered list of SRC-defined dynamic data type identifiers. This parameter is optional; its absence indicates the payee wants no dynamic data. See [issue 9](https://github.com/w3c/src/issues/9) and also dynamicDataType below.
   
 ### Shipping
 
@@ -164,7 +164,7 @@ Thus, there is no payment method-specific parameter for transaction id; it is pr
 * expirationMonth. A two-digit string for the expiry month of the card in the range "01" to "12". Question: is this potentially dynamic data? (Answer: No, this is static.  but do we need to clarify or keep it flexible for SRC Systems)
 * expirationYear. A four-digit string for the expiry year of the card in the range "0000" to "9999". Question: is this potentially dynamic data? (Answer: No, this is static.  but do we need to clarify or keep it flexible for SRC Systems)
 * dynamicData. An SRC-system specific string. Note: Do we need syntactic limits on the potential values?
-* dynamicDataType. An SRC-system specific string. **Note**: If we use an enumeration for input preference; enumeration should match here.
+* dynamicDataType. An SRC-defined enumeration. In SRC 0.9 the available values were CARD_APPLICATION_CRYPTOGRAM, CARDHOLDER_AUTHENTICATION_CRYPTOGRAM, and CARD_SECURITY_CODE. Please see the latest version of SRC for the definitive enumeration.
 * dynamicDataExpiration (optional?). An SRC-system specific string which indicates requested validity period for the transaction credentials, e.g. cryptogram, etc., returned by the SRC system.
 
 Notes:
