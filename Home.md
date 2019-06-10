@@ -39,7 +39,7 @@ Note: If the Working Group resolves to take up this work on the Recommendation T
 * To access an SRC Profile for a customer, an SRC payment handlers will need to manage customer identity information. How a payment handler does so is out of scope for this SRC Payment Method definition. 
    * [Issue 5](https://github.com/w3c/src/issues/5) suggests there may be use cases where the merchant has information about customer identity that it might wish to pass on to the payment handler.
 * The merchant has already onboarded into SRC systems prior to the usage of this payment method. See [issue 13](https://github.com/w3c/src/issues/13). In particular:
-   * How keys are exchanged (during onboarding or at other times) to enable the encryption of part of the payload is outside the scope of this payment method.
+   * How keys are exchanged (during onboarding or at other times) to enable the encryption of part of the payload is outside the scope of this payment method. See [issue 10](https://github.com/w3c/src/issues/10) regarding encryption and key exchange.
 
 # Design Considerations
 
@@ -160,12 +160,37 @@ Thus, there is no payment method-specific parameter for transaction id; it is pr
 ### Identification
  
 * srcCorrelationId (string). An identifier unique to a given SRC system that is assigned during an initial request and used in future message to link them to the initial request.
- 
-### Payment Data (enables payment)
- 
-* accountNumber (11-19 digit number). A variable length, ISO/IEC 7812-compliant account number that is generated within account ranges associated with a BIN by a Card Issuer. See [issue 17](https://github.com/w3c/src/issues/17) regarding token reference id.
-* expirationMonth. A two-digit string for the expiry month of the card in the range "01" to "12". Question: is this potentially dynamic data? (Answer: No, this is static.  but do we need to clarify or keep it flexible for SRC Systems)
-* expirationYear. A four-digit string for the expiry year of the card in the range "0000" to "9999". Question: is this potentially dynamic data? (Answer: No, this is static.  but do we need to clarify or keep it flexible for SRC Systems)
+
+### Encrypted Data
+
+Note: As described in the assumptions, the details of key exchange are outside the scope of this payment method definition.
+
+#### Card or Token Data 
+
+See [issue 15](https://github.com/w3c/src/issues/15) regarding the structuring of this response data.
+
+##### Card
+
+* primaryAccountNumber
+* panExpirationMonth
+* panExpirationYear
+* cardSecurityCode
+* cardholderFirstname
+* cardholderLastname
+* cardholderFullName
+* billingAddress
+* paymentAccountReference
+
+##### PaymentToken
+
+* paymentToken
+* tokenExpirationMonth
+* tokenExpirationYear
+* paymentAccountReference
+* tokenReference. If **tokenReferenceOnly** is true, this member is set to an SRC system-specific token reference identifier and the other payment data above is not included in the response. The payee uses the tokenReference to retrieve the full token information from a gateway or other entity on the backend.
+
+#### Dynamic Data (e.g., Cryptogram)
+
 * dynamicData. An SRC-system specific string. Note: Do we need syntactic limits on the potential values?
 * dynamicDataType. An SRC-defined enumeration. The SRC 1.0 values are listed here for convenience; please see the latest version of the SRC specification for authoritative information:
    * CARD_APPLICATION_CRYPTOGRAM_SHORT_FORM
@@ -174,16 +199,30 @@ Thus, there is no payment method-specific parameter for transaction id; it is pr
    * CARDHOLDER_AUTHENTICATION_CRYPTOGRAM
    * NONE
 * dynamicDataExpiration (optional?). An SRC-system specific string which indicates requested validity period for the transaction credentials, e.g. cryptogram, etc., returned by the SRC system.
-* tokenReference. If **tokenReferenceOnly** is true, this member is set to an SRC system-specific token reference identifier and the other payment data above is not included in the response. The payee uses the tokenReference to retrieve the full token information from a gateway or other entity on the backend.
 
-Notes:
-* See [issue 10](https://github.com/w3c/src/issues/10) regarding encryption and key exchange.
-* See [issue 15](https://github.com/w3c/src/issues/15) regarding alignment of field names with Basic Card.
-  
-### Display Data (not encrypted)
- 
-#### Card
-  
+#### Assurance Data
+
+* How is assurance data returned? See [issue 16](https://github.com/w3c/src/issues/16)
+
+#### Consumer Details
+
+* consumerEmailAddress. Email address associated with the Consumer
+* consumerFirstName. First name of the Consumer as provided by the Consumer to the DCF.  Question: this term may not internationalize well.
+* consumerLastName. Last name of the Consumer as provided by the Consumer to the DCF.
+* consumerPhoneNumber.
+
+For all of the following, see [issue 12](https://github.com/w3c/src/issues/12) on whether the payment handler can (with user consent) providing complete data rather than masked data.
+
+* maskedEmailAddress. Masked version of consumerEmailAddress (string)
+* maskedPhoneNumber. Masked version of consumerPhoneNumber (string)
+* countryCode. The countryCode part of the billing address associated with the card (string)
+
+#### Shipping Address
+
+* shippingAddress. Consists of multiple fields; see [PaymentAddress](https://w3c.github.io/payment-request/#paymentaddress-interface)
+
+### Unencrypted Data
+
 * digitalCardArt. provide the card art (as image URL?)
 * type. See the [basic card definition](https://www.w3.org/TR/payment-method-basic-card/#dom-basiccardrequest-supportednetworks)
 * lastFour. It is common for applications to want to display recognizable information about the user's card, without revealing sensitive credentials. This value may be used as a hint, for the common case of displaying the last four digits of the original PAN.
@@ -191,21 +230,3 @@ Notes:
 * panExpirationMonth (optional) (Actual) Expiry month of the card. Do we need this; see [issue 11](https://github.com/w3c/src/issues/11).
 * panExpirationYear (optional) (Actual) Expiry month of the card. Do we need this; see [issue 11](https://github.com/w3c/src/issues/11).
 * countryCode. Issuing country may be determined by the card network. Question: What format?
- 
-#### Consumer
- 
-* consumerEmailAddress. Email address associated with the Consumer
-* consumerFirstName. First name of the Consumer as provided by the Consumer to the DCF.  Question: this term may not internationalize well.
-* consumerLastName. Last name of the Consumer as provided by the Consumer to the DCF.
-* consumerPhoneNumber.
-* shippingAddress. Consists of multiple fields; see [PaymentAddress](https://w3c.github.io/payment-request/#paymentaddress-interface)
- 
-For all of the following, see [issue 12](https://github.com/w3c/src/issues/12) on whether the payment handler can (with user consent) providing complete data rather than masked data.
-
-* maskedEmailAddress. Masked version of consumerEmailAddress (string)
-* maskedPhoneNumber. Masked version of consumerPhoneNumber (string)
-* countryCode. The countryCode part of the billing address associated with the card (string)
- 
-### Assurance Data
- 
-* How is assurance data returned? See [issue 16](https://github.com/w3c/src/issues/16)
