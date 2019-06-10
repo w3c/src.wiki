@@ -38,7 +38,8 @@ Note: If the Working Group resolves to take up this work on the Recommendation T
 
 * To access an SRC Profile for a customer, an SRC payment handlers will need to manage customer identity information. How a payment handler does so is out of scope for this SRC Payment Method definition. 
    * [Issue 5](https://github.com/w3c/src/issues/5) suggests there may be use cases where the merchant has information about customer identity that it might wish to pass on to the payment handler.
-* The merchant has already onboarded into SRC systems prior to the usage of this payment method. See [issue 13](https://github.com/w3c/src/issues/13).
+* The merchant has already onboarded into SRC systems prior to the usage of this payment method. See [issue 13](https://github.com/w3c/src/issues/13). In particular:
+   * How keys are exchanged (during onboarding or at other times) to enable the encryption of part of the payload is outside the scope of this payment method.
 
 # Design Considerations
 
