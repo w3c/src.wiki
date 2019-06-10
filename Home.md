@@ -136,9 +136,14 @@ Thus, there is no payment method-specific parameter for transaction id; it is pr
 
 * transactionType (string) This parameter can have an impact on backend processes and may affect the response data. It is not likely to affect the user interface. We plan to align the definition with the SRC definition once publicly available. See [issue 7](https://github.com/w3c/src/issues/7).
 * tokenUsageType (string as part of enum). This will be an enum that includes at least "one-time" and "card-on-file". See [issue 8](https://github.com/w3c/src/issues/8)
-* payloadTypeIndicator (integer). See [issue 18](https://github.com/w3c/src/issues/18).
+* payloadTypeIndicator (enum). See [issue 18](https://github.com/w3c/src/issues/18). SRC 1.0 values provided
+for convenience; please see the latest SRC specification for authoritative information.
+   * SUMMARY: The Checkout API call should not return any encrypted Payload object. Instead, the client can use Payload API to retrieve the Payload object presenting srcCorrelationId as a reference.
+   * PAYMENT - The encrypted Payload object should contain only payment credentials, but no other data such as Consumer details nor address.
+   * NON_PAYMENT - The encrypted Payload should contain only non-payment personal data such as Consumer details and shipping address when requested by the Merchant/DPA
+   * FULL - The encrypted Payload should contain both payment credentials and personal data.
 * dynamicDataPreference (ordered list of strings). An list of SRC-defined dynamic data type identifiers. The first identifier in the list represents the merchants first choice, the second represents the second choice, etc. This parameter is optional; its absence indicates the payee wants **no** dynamic data. See [issue 9](https://github.com/w3c/src/issues/9) and also dynamicDataType below.
-* tokenReferenceOnly (boolean, default=false). If "false", return full token information in the response. If "true", set tokenReference to a token reference in the response data.
+
   
 ### Shipping
 
@@ -188,9 +193,7 @@ See [issue 15](https://github.com/w3c/src/issues/15) regarding the structuring o
 * tokenExpirationYear
 * paymentAccountReference
 
-##### Token Reference
-
-* tokenReference. If **tokenReferenceOnly** is true, this member is set to an SRC system-specific token reference identifier and the other payment data above is not included in the response. The payee uses the tokenReference to retrieve the full token information from a gateway or other entity on the backend.
+Note: See payloadTypeIndicator in the request data for how to use srcCorrelationId to request token details from a gateway or other entity on the backend rather than in the response data of this payment method.
 
 #### Dynamic Data (e.g., Cryptogram)
 
