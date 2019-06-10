@@ -227,12 +227,11 @@ For all of the following, see [issue 12](https://github.com/w3c/src/issues/12) o
 
 * shippingAddress. Consists of multiple fields; see [PaymentAddress](https://w3c.github.io/payment-request/#paymentaddress-interface)
 
-### Unencrypted Data
+### MaskedCard
 
-* digitalCardArt. provide the card art (as image URL?)
-* type. See the [basic card definition](https://www.w3.org/TR/payment-method-basic-card/#dom-basiccardrequest-supportednetworks)
-* lastFour. It is common for applications to want to display recognizable information about the user's card, without revealing sensitive credentials. This value may be used as a hint, for the common case of displaying the last four digits of the original PAN.
-* panBIN (optional) An SRC system specific number. First significant digits of the Primary account number. The purpose of this value is to support value added services, and when included with PAN, provides information to support routing. Do we need this; see [issue 11](https://github.com/w3c/src/issues/11).
-* panExpirationMonth (optional) (Actual) Expiry month of the card. Do we need this; see [issue 11](https://github.com/w3c/src/issues/11).
-* panExpirationYear (optional) (Actual) Expiry month of the card. Do we need this; see [issue 11](https://github.com/w3c/src/issues/11).
-* countryCode. Issuing country may be determined by the card network. Question: What format?
+* panBin
+* panLastFour
+* panExpirationYear
+* panExpirationMonth
+* tokenBinRange (only when the payload includes a token)
+* tokenLastFour (only when the payload includes a token)
