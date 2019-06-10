@@ -187,6 +187,9 @@ See [issue 15](https://github.com/w3c/src/issues/15) regarding the structuring o
 * tokenExpirationMonth
 * tokenExpirationYear
 * paymentAccountReference
+
+##### Token Reference
+
 * tokenReference. If **tokenReferenceOnly** is true, this member is set to an SRC system-specific token reference identifier and the other payment data above is not included in the response. The payee uses the tokenReference to retrieve the full token information from a gateway or other entity on the backend.
 
 #### Dynamic Data (e.g., Cryptogram)
