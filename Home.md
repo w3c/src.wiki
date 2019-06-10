@@ -167,14 +167,12 @@ Thus, there is no payment method-specific parameter for transaction id; it is pr
 * expirationMonth. A two-digit string for the expiry month of the card in the range "01" to "12". Question: is this potentially dynamic data? (Answer: No, this is static.  but do we need to clarify or keep it flexible for SRC Systems)
 * expirationYear. A four-digit string for the expiry year of the card in the range "0000" to "9999". Question: is this potentially dynamic data? (Answer: No, this is static.  but do we need to clarify or keep it flexible for SRC Systems)
 * dynamicData. An SRC-system specific string. Note: Do we need syntactic limits on the potential values?
-* dynamicDataType. An SRC-defined enumeration. In SRC 1.0 the available values were
+* dynamicDataType. An SRC-defined enumeration. The SRC 1.0 values are listed here for convenience; please see the latest version of the SRC specification for authoritative information:
    * CARD_APPLICATION_CRYPTOGRAM_SHORT_FORM
    * CARD_APPLICATION_CRYPTOGRAM_LONG_FORM
    * DYNAMIC_CARD_SECURITY_CODE
    * CARDHOLDER_AUTHENTICATION_CRYPTOGRAM
    * NONE
-
-Please see the latest version of SRC for the definitive enumeration.
 * dynamicDataExpiration (optional?). An SRC-system specific string which indicates requested validity period for the transaction credentials, e.g. cryptogram, etc., returned by the SRC system.
 * tokenReference. If **tokenReferenceOnly** is true, this member is set to an SRC system-specific token reference identifier and the other payment data above is not included in the response. The payee uses the tokenReference to retrieve the full token information from a gateway or other entity on the backend.
 
