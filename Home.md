@@ -181,7 +181,7 @@ Note: At the [12 June 2019 task force call](https://www.w3.org/2019/06/12-wpwg-m
    * Consumer details
    * Shipping address
 
-Note: See payloadTypeIndicator in the request data for how to use srcCorrelationId to request token details from a gateway or other entity on the backend rather than in the response data of this payment method.
+Note: See <code>payloadTypeIndicator</code> in the request data for how to use <code>srcCorrelationId</code> to request token details from a gateway or other entity on the backend rather than in the response data of this payment method.
 
 ### Displayable Data
 
