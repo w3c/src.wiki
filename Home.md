@@ -134,7 +134,7 @@ Thus, there is no payment method-specific parameter for transaction id; it is pr
 
 ### Transaction Characteristics
 
-* transactionType (string) This optional parameter can have an impact on backend processes and may affect the response data. It is not likely to affect the user interface. For authoritative information on possible values, see the latest version of the SRC API. For convenience we include here the enumeration values defined in SRC API 1.0:
+* transactionType (string) This optional parameter can have an impact on backend processes and may affect the response data. It is not likely to affect the user interface. For authoritative information on possible values, see the latest version of the SRC API. For backgrouns see [issue 7](https://github.com/w3c/src/issues/7). For convenience we include here the enumeration values defined in SRC API 1.0:
    * PURCHASE
    * BILL_PAYMENT
    * MONEY_TRANSFER
