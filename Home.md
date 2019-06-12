@@ -161,77 +161,52 @@ for convenience; please see the latest SRC specification for authoritative infor
    * enumeration: none, limited, full. See [issue 14](https://github.com/w3c/src/issues/14) regarding naming.
  
 ## Response Data
+
+Note: At the [12 June 2019 task force call](https://www.w3.org/2019/06/12-wpwg-minutes#item04) we discussed the overall shape of the response data. There we agreed to at least these members: identification, encrypted data, displayable data, assurance data. We also agreed to discuss further the inclusion of event history and custom output data.
  
-### Identification
+### srcCorrelationId
  
-* srcCorrelationId (string). An identifier unique to a given SRC system that is assigned during an initial request and used in future message to link them to the initial request.
+* This identifier is unique to a given SRC system. It is assigned during an initial request and used in future message to link them to the initial request.
 
-### Encrypted Data
+### Payload
 
-Note: As described in the assumptions, the details of key exchange are outside the scope of this payment method definition.
-
-#### Card or Token Data 
-
-See [issue 15](https://github.com/w3c/src/issues/15) regarding the structuring of this response data.
-
-##### Card
-
-* primaryAccountNumber
-* panExpirationMonth
-* panExpirationYear
-* cardSecurityCode
-* cardholderFirstname
-* cardholderLastname
-* cardholderFullName
-* billingAddress
-* paymentAccountReference
-
-##### PaymentToken
-
-* paymentToken
-* tokenExpirationMonth
-* tokenExpirationYear
-* paymentAccountReference
+* The Payload element is defined in section 2.1.27 of the SRC API v 1.0.
+* It encrypts the following type of information:
+   * Card or token data
+   * Dynamic data
+   * Consumer details
+   * Shipping address
 
 Note: See payloadTypeIndicator in the request data for how to use srcCorrelationId to request token details from a gateway or other entity on the backend rather than in the response data of this payment method.
 
-#### Dynamic Data (e.g., Cryptogram)
+### Displayable Data
 
-* dynamicData. An SRC-system specific string. Note: Do we need syntactic limits on the potential values?
-* dynamicDataType. An SRC-defined enumeration. The SRC 1.0 values are listed here for convenience; please see the latest version of the SRC specification for authoritative information:
-   * CARD_APPLICATION_CRYPTOGRAM_SHORT_FORM
-   * CARD_APPLICATION_CRYPTOGRAM_LONG_FORM
-   * DYNAMIC_CARD_SECURITY_CODE
-   * CARDHOLDER_AUTHENTICATION_CRYPTOGRAM
-   * NONE
-* dynamicDataExpiration (optional?). An SRC-system specific string which indicates requested validity period for the transaction credentials, e.g. cryptogram, etc., returned by the SRC system.
+Note: This displayable data is expected to be a subset of the different "Masked" data elements from SRC: 
+* 2.1.23 MaskedAddress
+* 2.1.24 Masked Card
+* 2.1.25 Masked Consumer
+* 2.1.26 MaskedConsumerIdentity
 
-#### Assurance Data
-
-* How is assurance data returned? See [issue 16](https://github.com/w3c/src/issues/16)
-
-#### Consumer Details
-
-* consumerEmailAddress. Email address associated with the Consumer
-* consumerFirstName. First name of the Consumer as provided by the Consumer to the DCF.  Question: this term may not internationalize well.
-* consumerLastName. Last name of the Consumer as provided by the Consumer to the DCF.
-* consumerPhoneNumber.
-
-For all of the following, see [issue 12](https://github.com/w3c/src/issues/12) on whether the payment handler can (with user consent) providing complete data rather than masked data.
+See [issue 11](https://github.com/w3c/src/issues/11) about what subset of that should be returned in the response. Current candidates are:
 
 * maskedEmailAddress. Masked version of consumerEmailAddress (string)
 * maskedPhoneNumber. Masked version of consumerPhoneNumber (string)
 * countryCode. The countryCode part of the billing address associated with the card (string)
-
-#### Shipping Address
-
-* shippingAddress. Consists of multiple fields; see [PaymentAddress](https://w3c.github.io/payment-request/#paymentaddress-interface)
-
-### MaskedCard
-
 * panBin
 * panLastFour
 * panExpirationYear
 * panExpirationMonth
-* tokenBinRange (only when the payload includes a token)
-* tokenLastFour (only when the payload includes a token)
+
+See also [issue 12](https://github.com/w3c/src/issues/12) on whether the payment handler can (with user consent) providing complete data rather than masked data.
+
+### Assurance Data
+
+* How is assurance data returned? See [issue 16](https://github.com/w3c/src/issues/16)
+
+### Event history
+
+* @@Issue not yet opened
+
+### Custom Output Data
+
+* @@Issue not yet opened
