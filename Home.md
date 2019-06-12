@@ -78,6 +78,7 @@ See [issue 4](https://github.com/w3c/src/issues/4) which seeks more rationale fo
 # Compliance Considerations
 
 * Any browser that supports the SRC payment method MUST make available to the user a "default" payment handler when there is not yet a registered SRC payment handler. Specification note: We anticipate including this requirement in the SRC payment method specification.
+* For some parameters below we provide as a convenience to the reader the values defined in the SRC API version 1.0. For authoritative information, please see the SRC API.
 
 # Data Model
 
@@ -134,21 +135,19 @@ Thus, there is no payment method-specific parameter for transaction id; it is pr
 
 ### Transaction Characteristics
 
-* transactionType (string) This optional parameter can have an impact on backend processes and may affect the response data. It is not likely to affect the user interface. For authoritative information on possible values, see the latest version of the SRC API. For backgrouns see [issue 7](https://github.com/w3c/src/issues/7). For convenience we include here the enumeration values defined in SRC API 1.0:
+* transactionType (string) This optional parameter can have an impact on backend processes and may affect the response data. It is not likely to affect the user interface. For background see [issue 7](https://github.com/w3c/src/issues/7). For convenience we include here the enumeration values defined in SRC API 1.0:
    * PURCHASE
    * BILL_PAYMENT
    * MONEY_TRANSFER
    * DISBURSEMENT
    * P2P
-* tokenUsageType (string as part of enum). This will be an enum that includes at least "one-time" and "card-on-file". See [issue 8](https://github.com/w3c/src/issues/8)
-* payloadTypeIndicator (enum). See [issue 18](https://github.com/w3c/src/issues/18). SRC 1.0 values provided
-for convenience; please see the latest SRC specification for authoritative information.
+* cardOnFile (boolean). When this optional parameter is present and <code>true</code>, indicates a payee expectation that a returned token will be stored for future uses. This parameter may be used by an SRC system to optimize the returned token. Note that some SRC systems may ignore this parameter, and others may carry out the same or similar optimizations based on information independent of this parameter. For background, see [issue 8](https://github.com/w3c/src/issues/8). 
+* payloadTypeIndicator (enum). See [issue 18](https://github.com/w3c/src/issues/18). For convenience we include here the enumeration values defined in SRC API 1.0: 
    * SUMMARY: The Checkout API call should not return any encrypted Payload object. Instead, the client can use Payload API to retrieve the Payload object presenting srcCorrelationId as a reference.
    * PAYMENT - The encrypted Payload object should contain only payment credentials, but no other data such as Consumer details nor address.
    * NON_PAYMENT - The encrypted Payload should contain only non-payment personal data such as Consumer details and shipping address when requested by the Merchant/DPA
    * FULL - The encrypted Payload should contain both payment credentials and personal data.
 * dynamicDataPreference (ordered list of strings). An list of SRC-defined dynamic data type identifiers. The first identifier in the list represents the merchants first choice, the second represents the second choice, etc. This parameter is optional; its absence indicates the payee wants **no** dynamic data. See [issue 9](https://github.com/w3c/src/issues/9) and also dynamicDataType below.
-
   
 ### Shipping
 
