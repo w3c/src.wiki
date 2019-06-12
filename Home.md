@@ -134,7 +134,12 @@ Thus, there is no payment method-specific parameter for transaction id; it is pr
 
 ### Transaction Characteristics
 
-* transactionType (string) This parameter can have an impact on backend processes and may affect the response data. It is not likely to affect the user interface. We plan to align the definition with the SRC definition once publicly available. See [issue 7](https://github.com/w3c/src/issues/7).
+* transactionType (string) This optional parameter can have an impact on backend processes and may affect the response data. It is not likely to affect the user interface. For authoritative information on possible values, see the latest version of the SRC API. For convenience we include here the enumeration values defined in SRC API 1.0:
+   * PURCHASE
+   * BILL_PAYMENT
+   * MONEY_TRANSFER
+   * DISBURSEMENT
+   * P2P
 * tokenUsageType (string as part of enum). This will be an enum that includes at least "one-time" and "card-on-file". See [issue 8](https://github.com/w3c/src/issues/8)
 * payloadTypeIndicator (enum). See [issue 18](https://github.com/w3c/src/issues/18). SRC 1.0 values provided
 for convenience; please see the latest SRC specification for authoritative information.
