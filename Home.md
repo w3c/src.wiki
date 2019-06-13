@@ -213,4 +213,4 @@ See also [issue 12](https://github.com/w3c/src/issues/12) on whether the payment
 
 ### Custom Output Data
 
-* @@Issue not yet opened
+* Is Custom Data supported and how it's represented in response data? See [issue 20](https://github.com/w3c/src/issues/20)
