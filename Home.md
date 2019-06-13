@@ -209,8 +209,8 @@ See also [issue 12](https://github.com/w3c/src/issues/12) on whether the payment
 
 ### Event history
 
-* @@Issue not yet opened
+* How is event history returned? See [issue 19](https://github.com/w3c/src/issues/19)
 
 ### Custom Output Data
 
-* Is Custom Data supported and how it's represented in response data? See [issue 20](https://github.com/w3c/src/issues/20)
+* Is *custom data* supported and how it's represented in response data? See [issue 20](https://github.com/w3c/src/issues/20)
