@@ -214,3 +214,21 @@ See also [issue 12](https://github.com/w3c/src/issues/12) on whether the payment
 ### Custom Output Data
 
 * Is *custom data* supported and how it's represented in response data? See [issue 20](https://github.com/w3c/src/issues/20)
+
+# User Experience Topics
+
+Note: Although we are not likely to make user experience requirements part of a specification, we include these topics for discussion to improve our chances of implementations creating the best possible user experience.
+
+## Identity
+
+* Role of Web Authentication?
+* Role of other identity providers?
+
+## Payment Handler Distribution
+
+* See [https://www.w3.org/blog/wpwg/2019/05/16/the-next-innovation-in-payment-handler-distribution/ blog post on default payment handlers]
+
+## Instrument Selection
+
+* Display of instrument information in the sheet
+* User experience when more than one payment handler is available
