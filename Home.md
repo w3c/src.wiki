@@ -231,3 +231,7 @@ Note: Although we are not likely to make user experience requirements part of a 
 
 * Display of instrument information in the sheet
 * User experience when more than one payment handler is available
+
+## Payment Handler Interactions
+
+* [Delegation of data request to payment handler](https://github.com/w3c/payment-handler/issues/337)
