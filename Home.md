@@ -226,7 +226,7 @@ Note: Although we are not likely to make user experience requirements part of a 
 
 ## Payment Handler Distribution
 
-* See [https://www.w3.org/blog/wpwg/2019/05/16/the-next-innovation-in-payment-handler-distribution/ blog post on default payment handlers]
+* See [blog post on default payment handlers](https://www.w3.org/blog/wpwg/2019/05/16/the-next-innovation-in-payment-handler-distribution/)
 
 ## Instrument Selection
 
