@@ -221,8 +221,7 @@ Note: Although we are not likely to make user experience requirements part of a 
 
 ## Identity
 
-* Role of Web Authentication?
-* Role of other identity providers?
+* How does the user identify herself to the payment handler (e.g., leverage Web Authn or an identity provider)?
 
 ## Payment Handler Distribution
 
