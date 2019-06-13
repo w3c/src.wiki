@@ -78,7 +78,7 @@ See [issue 4](https://github.com/w3c/src/issues/4) which seeks more rationale fo
 # Compliance Considerations
 
 * Any browser that supports the SRC payment method MUST make available to the user a "default" payment handler when there is not yet a registered SRC payment handler. Specification note: We anticipate including this requirement in the SRC payment method specification.
-* For some parameters below we provide as a convenience to the reader the values defined in the SRC API version 1.0. For authoritative information, please see the SRC API.
+* For some parameters below we provide as a convenience to the reader the values defined in the SRC API version 1.0. For authoritative information, please see the (EMVCo SRC API 1.0)[https://www.emvco.com/wp-content/plugins/pmpro-customizations/oy-getfile.php?u=/wp-content/uploads/documents/EMVCo-Secure-Remote-Commerce-Specifications-API-1.0.pdf].
 
 # Data Model
 
