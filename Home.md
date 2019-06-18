@@ -157,7 +157,7 @@ Thus, there is no payment method-specific parameter for transaction id; it is pr
 ### Assurance
 * assurancePreference (optional)
    * Modeled on [3DS preference discussion](https://w3c.github.io/3ds/index.html#dom-threedschallengeind)
-* assuranceInputData (3dsRequestorId, acquirerId, acquirerMid)
+* assuranceInputData (3dsRequestorId, acquirerId, acquirerMid). See also [issue 22](https://github.com/w3c/src/issues/22).
 
 ### Tokenization / dynamic data
 * dynamicDataType
