@@ -222,6 +222,7 @@ Note: Although we are not likely to make user experience requirements part of a 
 ## Identity
 
 * How does the user identify herself to the payment handler (e.g., leverage Web Authn or an identity provider)?
+* What mechanisms might be available from the browser to help convey identity (e.g., WebAuthn or some other API to convey browser's understanding of identity).
 
 ## Payment Handler Distribution
 
