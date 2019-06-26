@@ -219,10 +219,11 @@ See also [issue 12](https://github.com/w3c/src/issues/12) on whether the payment
 
 Note: Although we are not likely to make user experience requirements part of a specification, we include these topics for discussion to improve our chances of implementations creating the best possible user experience.
 
-## Identity
+## Identity / Authentication
 
 * How does the user identify herself to the payment handler (e.g., leverage Web Authn or an identity provider)?
 * What mechanisms might be available from the browser to help convey identity (e.g., WebAuthn or some other API to convey browser's understanding of identity).
+* Are there mechanisms beyond 3DS JS library where the browser could facilitate 3DS?
 
 ## Payment Handler Distribution
 
