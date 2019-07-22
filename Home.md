@@ -225,9 +225,11 @@ Note: Although we are not likely to make user experience requirements part of a 
    * With the merchant
    * With the browser (e.g., with Google for Chrome)
    * With the payment handler
+* Potential sources of identity:
+   * User has established identity directly with the payment handler (e.g., name/password, WebAuthn)
+   * Payment handler can look for other identity information in the environment (e.g., via the Credential Management API)
+   * Hints from the merchant? (This might involve payment method request data.)
 * When browsing the Web involves multiple identities (e.g., a home computer where multiple people have distinct payment handler identities), what, if anything needs to be done at the level of W3C APIs (e.g., security/privacy consideration)?
-* What mechanisms are available in each of these cases (e.g., username/password, Web Authentication, identity provider)?
-* If the browser is acting as an identity provider, how can that information be shared with other parties (merchant or payment handler)? Is this an opportunity for a new API?
 * EMVCo 3DS2 relies on JS in the browser. Are there other possibilities beyond that such as a new browser API?
 
 ## Payment Handler Distribution
