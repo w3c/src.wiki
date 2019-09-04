@@ -32,15 +32,16 @@ Note: If the Working Group resolves to take up this work on the Recommendation T
 * We seek to reduce the likelihood of "bad actors" claiming to be SRC payment handlers.
 * We want merchants to be able to express a variety of preferences regarding assurance / authentication, including, but not limited to, 3-D Secure 2 (3DS).
 * We want to enable a flow where the payment handler initiates the assurance process on behalf of the merchant. 
-  * Note that there may be other 3DS flows, in particualr where the merchant collects data through Payment Request API (or other means) and the merchant then initiates 3DS. This payment method definition does not intend to address this flow.
-
+  
 # Assumptions and Scope
 
 * To access an SRC Profile for a customer, an SRC payment handlers will need to manage customer identity information. How a payment handler does so is out of scope for this SRC Payment Method definition. 
    * [Issue 5](https://github.com/w3c/src/issues/5) suggests there may be use cases where the merchant has information about customer identity that it might wish to pass on to the payment handler.
 * The merchant has already onboarded into SRC systems prior to the usage of this payment method. See [issue 13](https://github.com/w3c/src/issues/13). In particular:
    * How keys are exchanged (during onboarding or at other times) to enable the encryption of part of the payload is outside the scope of this payment method. See [issue 10](https://github.com/w3c/src/issues/10) regarding encryption and key exchange.
-* EMV 3DS can be used both within and independent of an SRC flow. At its [4 September 2019 meeting](https://www.w3.org/2019/09/04-wpwg-minutes#item02), the Card Payment Security Task Force resolved to focus on the use case of 3DS when used as part of an SRC flow. Once we have a solid understanding of that use case, and if there are other active use cases for 3DS, we can return to the question of factoring out 3DS support. At such a time we may return to [previous work on a 3DS module](https://w3c.github.io/3ds/index.html).
+* Regarding 3DS:
+   * In this wiki we focus on the use cases where 3DS flows are initiated by payment handlers. 3DS flows can also be initiated by merchants or PSPs. This payment method definition does not intend to address such flows.
+   * 3DS can be used both within and independent of an SRC flow. At its [4 September 2019 meeting](https://www.w3.org/2019/09/04-wpwg-minutes#item02), the Card Payment Security Task Force resolved to focus on the use case of 3DS when used as part of an SRC flow. Once we have a solid understanding of that use case, and if we are aware of other payment methods that wish to leverage 3DS, we can return to the question of factoring out 3DS support. At such a time we may return to [previous work on a 3DS module](https://w3c.github.io/3ds/index.html).
 
 # Design Considerations
 
