@@ -14,7 +14,17 @@ However, there are likely to be multiple SRC systems, including some for organiz
 
 SRC payment handlers will be responsible for adding / removing cards available through the UX. This will not be a functionality offered by the sheet.
 
-We assume that users do not necessarily know what SRC system their card would belong to. Therefore, a user experience of adding a card should not be based on network name or SRC system name.
+Users do not necessarily know what SRC system their card would belong to. Therefore, a user experience of adding a card should not be based on network name or SRC system name.
+
+## Cross-SRC Enrollment
+
+Any (EMVCo member) payment handler can enroll a card in any (EMVCo Member) SRC system.
+
+## Cross-SRC Display and Selection
+
+Any (EMVCo member) payment handler can display a card from any network for selection. 
+
+After selection, the payment handler hands the selected card info to some component (e.g., through redirection) that is SRC-system specific.
 
 # Requirements
 
