@@ -105,22 +105,28 @@ Minimize the need to enter the identifier (email) used to access SRC systems.
 
 # Design Ideas
 
-In light of the above, rather than imagining a monolithic SRC payment method, it may be useful to distinguish functionality in multiple related payment methods (and thus who implements it).
+## One instrument per payment handler
 
-## SRC-Discover
+Rouslan recommended this approach as a way to display card art directly in the sheet. This would satisfy the "No wallet selector" requirement and would not require any changes to Chrome.
+
+## Distinguish Discovery from Payment
+
+Rather than imagining a monolithic SRC payment method, it may be useful to distinguish functionality in multiple related payment methods (and thus who implements it).
+
+### SRC-Discover
 
 If canMakePayment for src-payment payment method is false, merchant can call this payment method.
 
-### Request Data
+#### Request Data
 
 * supportedNetworks
 
-### Response Data
+#### Response Data
 
 * paymentMethodIdentifier. An SRC-system specific payment method identifier.
 * opaqueCard. An opaque identifier for the card that was enrolled in 
 
-### Payment Handler Functionality
+#### Payment Handler Functionality
 
 * Offer UX to collect a PAN. 
 * Generate an opaque identifier for the PAN and store the pair.
@@ -135,20 +141,20 @@ Note:
 * It should be possible to do the above without opening a window.
 * Returning an SRC-system payment method identifier enables each SRC system to control the payment handler ecosystem independently.
 
-## SRC-Payment
+### SRC-Payment
 
 It should be possible to call PR API with this payment method immediately after SRC-Discover and maintain a seamless user experience.
 
-### Request Data
+#### Request Data
 
 * opaqueCard. This is the opaque string from the SRC-enroll response. This is necessary to create a seamless user experience for a card the user has just entered into the party that implements the payment method.
 * See [data model](https://github.com/w3c/src/wiki#data-model)
 
-### Response Data
+#### Response Data
 
 * See [data model](https://github.com/w3c/src/wiki#data-model)
 
-### Payment Handler Functionality
+#### Payment Handler Functionality
 
 * The payment handler translates the opaqueCard to a PAN as input to the payment handler.
 * The rest is usual behavior.
