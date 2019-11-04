@@ -55,6 +55,8 @@ Users must be able to select an instrument without an intermediate step of selec
 
 In the case of one registered payment handler, skip the sheet fulfills this requirement.
 
+Question: does a browser behavior with a default payment handler in the sheet satisfy the no wallet selector requirements?
+
 A sheet that displays instruments and allows their selection (launching the responsible payment handler) fulfills this requirement.
 
 ## Infrequent authentication to access card metadata
