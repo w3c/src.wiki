@@ -60,12 +60,11 @@ A user-side entity therefore needs to identify the relevant SRC system based on 
 
 ### No Installed Payment Handlers
 
-The user agent could enable the user to enter a card number in native UX, identify the relevant SRC payment handler via a BIN lookup, register the payment handler (possibly just-in-time), launch it (possibly skipping the sheet), and provide it with the card number.
+The user agent &mdash;or "thin" payment handlers known to the user agent&mdash; could provide a discovery functionality. The user would enter a PAN, leading ultimately to installation of a relevant payment handler capable of enrolling that PAN, authenticating the user, and other aspects of SRC flows.
 
-### One or more installed payment handlers
+### Installed Payment Handlers
 
-* The user agent could perform the same functionality.
-* Because any (EMVCo) payment handler can enroll a card in any (EMVCo) SRC system, the user agent could show the user registered payment handlers for add card.
+These payment handlers can support "add card: functionality.
 
 # Requirements
 
