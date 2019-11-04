@@ -163,6 +163,6 @@ It should be possible to call PR API with this payment method immediately after 
 
 | Requirement | Addressed by |
 |-------------| ------------- |
-| User Must Have Path to Use a Card| Payment Method Manifest or Discovery + One Instrument Per PH |
+| User Must Have Path to Use a Card| Payment Method Manifest or <br/> SRC-Discover + One Instrument Per PH |
 | No Wallet Selector| One Instrument Per PH |
 | Infrequent authentication | TBD | 
