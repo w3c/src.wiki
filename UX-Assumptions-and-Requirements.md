@@ -125,5 +125,5 @@ It should be possible to call PR API with this payment method immediately after 
 
 ### Payment Handler Functionality
 
-* The browser translates the opaqueCard to a PAN as input to the payment handler.
+* The payment handler translates the opaqueCard to a PAN as input to the payment handler.
 * The rest is usual behavior.
