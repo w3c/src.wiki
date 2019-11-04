@@ -2,20 +2,6 @@ The purpose of this page is to document assumptions, requirements, and desired b
 
 # Assumptions
 
-## No Universal SRC Common Software
-
-The ecosystem will include more than one payment handler. In other words, there will not be a universal SRC Common Software (defined in section 8.3 of the SRC 1.0 specification).
-
-A universal Common Software would have been able to manage functionality such as storing the user's identifier(s) for accessing SRC, adding and removing cards, and displaying all enrolled cards. In addition, such a payment handler would have been easy to just-in-time install.
-
-However, there are likely to be multiple SRC systems, including some for organizations that are not EMVCo members.
-
-## Add Card
-
-SRC payment handlers will be responsible for adding / removing cards available through the UX. This will not be a functionality offered by the sheet.
-
-Users do not necessarily know what SRC system their card would belong to. Therefore, a user experience of adding a card should not be based on network name or SRC system name.
-
 ## Cross-SRC Enrollment
 
 Any (EMVCo member) payment handler can enroll a card in any (EMVCo Member) SRC system.
@@ -25,6 +11,31 @@ Any (EMVCo member) payment handler can enroll a card in any (EMVCo Member) SRC s
 Any (EMVCo member) payment handler can display a card from any network for selection. 
 
 After selection, the payment handler hands the selected card info to some component (e.g., through redirection) that is SRC-system specific.
+
+## No Universal SRC Common Software
+
+There are some practical, technical, and regulatory reasons for not having a universal SRC Common Software (defined in section 8.3 of the SRC 1.0 specification). The ecosystem will thus include more than one payment handler.
+
+A universal Common Software would have been able to manage functionality such as storing the user's identifier(s) for accessing SRC, adding and removing cards, and displaying all enrolled cards. In addition, such a payment handler would have been easy to just-in-time install.
+
+## User Does Not Know Relevant SRC System
+
+Users do not necessarily know what SRC system their card would belong to. Therefore, we should not rely on payment handler enrollment experiences that rely on the user knowing and selecting the relevant card network payment handler.
+
+## Add Card Based on PAN entry.
+
+Because of the previous assumption, add card functionality will involve the user entering a PAN. The user must not enter the PAN on the merchant site.
+
+Some entity then needs to identify the relevant SRC system. Because there will not be a universal Common Software for this function, several alternatives are possible.
+
+### No Installed Payment Handlers
+
+The user agent could enable the user to enter a card number in native UX, identify the relevant SRC payment handler via a BIN lookup, register the payment handler (possibly just-in-time), launch it (possibly skipping the sheet), and provide it with the card number.
+
+### One or more installed payment handlers
+
+* The user agent could perform the same functionality.
+* Because any (EMVCo) payment handler can enroll a card in any (EMVCo) SRC system, the user agent could show the user registered payment handlers for add card.
 
 # Requirements
 
