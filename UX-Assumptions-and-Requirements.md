@@ -2,9 +2,7 @@ The purpose of this page is to document assumptions, requirements, and desired b
 
 # Summary
 
-As part of designing an SRC experience with the Payment Request ecosystem, we have been considering a variety of requirements related to data model but also user experience. 
-
-It seems useful to distinguish two main user experience conditions:
+As part of designing an SRC experience with the Payment Request ecosystem, we have been considering not just the data requirements of an SRC payment, but user journeys in detail. It seems useful to distinguish two main user experience scenarios:
 
 * The user has zero SRC Payment Handlers
 * The user has one or more SRC Payment Handlers
