@@ -25,7 +25,7 @@ However, based on discussions with SRC stakeholders, it is not clear that these 
 
 ## BIN to SRC Mapping
 
-There exists a unique mapping from BIN to SRC system that is discoverable by a piece of software (such as a browser).
+There exists a unique mapping from BIN to SRC system that is discoverable by a piece of software (e.g., a DCF).
 
 ## Cross-SRC Enrollment
 
