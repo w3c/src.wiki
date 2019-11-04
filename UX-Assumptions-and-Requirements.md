@@ -15,3 +15,39 @@ However, there are likely to be multiple SRC systems, including some for organiz
 SRC payment handlers will be responsible for adding / removing cards available through the UX. This will not be a functionality offered by the sheet.
 
 We assume that users do not necessarily know what SRC system their card would belong to. Therefore, a user experience of adding a card should not be based on network name or SRC system name.
+
+# Requirements
+
+## User Must Have Path to Use a Card
+
+The user experience must always provide a way to either add a card or pay with a previously enrolled card.
+
+See related [blog post](https://www.w3.org/blog/wpwg/2019/05/16/the-next-innovation-in-payment-handler-distribution/) on browser-default payment handlers.
+
+## No Payment Handler / Wallet Selector
+
+Users must be able to select an instrument without an intermediate step of selecting from a set of available payment handlers (wallets).
+
+In the case of one registered payment handler, skip the sheet fulfills this requirement.
+
+A sheet that displays instruments and allows their selection (launching the responsible payment handler) fulfills this requirement.
+
+## Infrequent authentication
+
+Once a payment handler has authenticated a user to provide access to the card metadata of one SRC system, the user must not have to re-authenticate to that SRC system for some period of time.
+
+Notes regarding techniques:
+
+* It will be less and less possible to fulfill this requirement through third-party cookies.
+* To discuss: role of trust tokens.
+* To discuss: sharing authentication results in a standard fashion.
+
+# Desire Behaviors
+
+## Minimize typing
+
+We seek to minimize the need to enter the identifier (email) used to access SRC systems.
+
+#
+
+
