@@ -72,3 +72,46 @@ Notes regarding techniques:
 ## Minimize typing user email
 
 Minimize the need to enter the identifier (email) used to access SRC systems.
+
+# Design Ideas
+
+In light of the above, rather than imagining a monolithic SRC payment method, it may be useful to distinguish functionality in multiple related payment methods (and thus who implements it).
+
+## SRC-Enrollment
+
+* If canMakePayment for src-payment payment method is false, merchant can call this payment method.
+
+### Request Data
+
+* supportedNetworks
+
+### Response Data
+
+* paymentMethodIdentifier. An SRC-system specific payment method identifier.
+* opaqueCard. An opaque identifier for the card that was enrolled in 
+
+### Payment Handler Functionality
+
+* Offer UX to collect a PAN.
+* Identify the relevant supportedNetwork for that PAN (e.g., through BIN lookup)
+* If the supportedNetwork is not one of supportedNetworks, then fail.
+* Determine the SRC-system specific payment method identifier for the supportedNetwork.
+* Return the payment method identifier and an opaque string corresponding to the PAN.
+
+## SRC-Payment
+
+It should be possible to call PR API with this payment method immediately after SRC-Enrollment and maintain a seamless user experience.
+
+### Request Data
+
+* opaqueCard. This is the opaque string from the SRC-enroll response.
+* See [data model](https://github.com/w3c/src/wiki#data-model)
+
+### Response Data
+
+* See [data model](https://github.com/w3c/src/wiki#data-model)
+
+### Payment Handler Functionality
+
+* The browser translates the opaqueCard to a PAN as input to the payment handler.
+* The rest is usual behavior.
