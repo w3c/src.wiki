@@ -20,17 +20,13 @@ A universal Common Software would have been able to manage functionality such as
 
 ## User Does Not Know Relevant SRC System
 
-Users do not necessarily know what SRC system their card would belong to. Therefore, we should not rely on payment handler enrollment experiences that rely on the user knowing and selecting the relevant card network payment handler.
+A user should not be required to know what SRC system a card would be enrolled in. Therefore, we should not rely on payment handler enrollment experiences that rely on the user knowing and selecting the relevant card network payment handler (e.g., by card network logo).
 
 ## Add Card Based on PAN entry.
 
-Because of the previous assumption, add card functionality will involve the user entering a PAN. The user must not enter the PAN on the merchant site.
+Because of the previous assumption, add card functionality will involve the user entering a PAN. For PCI reasons, the user must not enter the PAN on the merchant site.
 
-Some entity then needs to identify the relevant SRC system. Because there will not be a universal Common Software for this function, several alternatives are possible.
-
-### Relation to Basic Card Implementations in Browsers
-
-Browsers that implement Basic Card have stored PANs. They could enable users to move from Basic Card to SRC.
+A user-side entity therefore needs to identify the relevant SRC system based on a PAN. Because there will not be a universal Common Software for this function, several alternatives are possible.
 
 ### No Installed Payment Handlers
 
@@ -40,6 +36,10 @@ The user agent could enable the user to enter a card number in native UX, identi
 
 * The user agent could perform the same functionality.
 * Because any (EMVCo) payment handler can enroll a card in any (EMVCo) SRC system, the user agent could show the user registered payment handlers for add card.
+
+### Note on Relation to Basic Card Implementations in Browsers
+
+Browsers that implement Basic Card have stored PANs. They could enable users to move from Basic Card to SRC.
 
 # Requirements
 
