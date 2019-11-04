@@ -66,6 +66,10 @@ The user agent &mdash;or "thin" payment handlers known to the user agent&mdash; 
 
 These payment handlers can support "add card: functionality.
 
+# Browsers will reduce role of third-party cookies.
+
+This will have an impact on user experiences such as authentication.
+
 # Requirements
 
 ## User Must Have Path to Use a Card
@@ -91,11 +95,11 @@ A sheet that displays instruments and allows their selection (launching the resp
 
 Once a payment handler has authenticated a user to provide access to the card metadata of one SRC system, the user must not have to re-authenticate to that SRC system for some period of time.
 
-Notes regarding techniques:
+Techniques to discuss (since third party cookies expected to be less prevalent):
 
-* It will be less and less possible to fulfill this requirement through third-party cookies.
-* To discuss: role of trust tokens.
-* To discuss: sharing authentication results in a standard fashion.
+* Trust Tokens
+* Sharing authentication results in a standard fashion.
+* [requestStorageAccess](https://developer.mozilla.org/en-US/docs/Web/API/Document/requestStorageAccess)
 
 # Desired Behaviors
 
