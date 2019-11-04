@@ -116,7 +116,7 @@ It should be possible to call PR API with this payment method immediately after 
 
 ### Request Data
 
-* opaqueCard. This is the opaque string from the SRC-enroll response. This is necessary to create a seamless user experience for a card the user has just entered into the browser.
+* opaqueCard. This is the opaque string from the SRC-enroll response. This is necessary to create a seamless user experience for a card the user has just entered into the party that implements the payment method.
 * See [data model](https://github.com/w3c/src/wiki#data-model)
 
 ### Response Data
