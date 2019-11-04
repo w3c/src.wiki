@@ -159,7 +159,7 @@ It should be possible to call PR API with this payment method immediately after 
 * The payment handler translates the opaqueCard to a PAN as input to the payment handler.
 * The rest is usual behavior.
 
-# Meeting Requirements
+# How are Requirements Met
 
 | Requirement | Addressed by |
 |-------------| ------------- |
