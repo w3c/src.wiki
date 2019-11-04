@@ -1,5 +1,26 @@
 The purpose of this page is to document assumptions, requirements, and desired behaviors during SRC user journeys. This page does not represent consensus and is intended to inform the development of an SRC payment method and accompanying user experiences. Questions? Ian Jacobs <ij@w3.org>. 
 
+# Summary
+
+As part of designing an SRC experience with the Payment Request ecosystem, we have been considering a variety of requirements related to data model but also user experience. 
+
+It seems useful to distinguish two main user experience conditions:
+
+* The user has zero SRC Payment Handlers
+* The user has one or more SRC Payment Handlers
+
+One the user has an SRC payment handler (DCF), as documented in the assumptions below, the user should be able to add cards to SRC, select from enrolled cards, and pay with them.
+
+We have discussed multiple ways that a user could procure their first payment handler, including:
+
+* While browsing on their bank site, the bank silently registers a payment handler than can be used at the next transaction (through PR API).
+* The owner of the SRC payment method publishes a payment method manifest that identifies one or more payment handlers.
+* The browser knows (out of band) about payment handlers and offers the user a choice; see this [blog post](https://www.w3.org/blog/wpwg/2019/05/16/the-next-innovation-in-payment-handler-distribution/) on browser-default payment handlers.
+
+All of the above would work with all payment methods (not just SRC). The first two work today in Chrome; the third would require some changes to Chrome.
+
+However, based on discussions with SRC stakeholders, it is not clear that these align with other assumptions and requirements. I have endeavored to write down assumptions and requirements in order to see whether there are any other approaches that could facilitate procurement of the user's first SRC payment handler.
+
 # Assumptions
 
 ## BIN to SRC Mapping
