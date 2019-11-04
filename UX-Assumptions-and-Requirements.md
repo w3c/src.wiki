@@ -66,7 +66,7 @@ The user agent &mdash;or "thin" payment handlers known to the user agent&mdash; 
 
 These payment handlers can support "add card: functionality.
 
-# Browsers will reduce role of third-party cookies.
+## Browsers will reduce role of third-party cookies.
 
 This will have an impact on user experiences such as authentication.
 
