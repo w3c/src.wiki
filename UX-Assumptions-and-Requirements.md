@@ -79,7 +79,7 @@ In light of the above, rather than imagining a monolithic SRC payment method, it
 
 ## SRC-Enrollment
 
-* If canMakePayment for src-payment payment method is false, merchant can call this payment method.
+If canMakePayment for src-payment payment method is false, merchant can call this payment method.
 
 ### Request Data
 
