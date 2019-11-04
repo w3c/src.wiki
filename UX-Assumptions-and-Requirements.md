@@ -57,7 +57,7 @@ In the case of one registered payment handler, skip the sheet fulfills this requ
 
 A sheet that displays instruments and allows their selection (launching the responsible payment handler) fulfills this requirement.
 
-## Infrequent authentication
+## Infrequent authentication to access card metadata
 
 Once a payment handler has authenticated a user to provide access to the card metadata of one SRC system, the user must not have to re-authenticate to that SRC system for some period of time.
 
