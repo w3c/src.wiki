@@ -11,13 +11,16 @@ One the user has an SRC payment handler (DCF), as documented in the assumptions 
 
 How does the user get their (first) SRC payment handler? We have discussed multiple approaches:
 
-* While browsing on their bank site, the bank silently registers a payment handler than can be used at the next transaction (through PR API).
+* While browsing on their issuing bank site, the bank silently registers a payment handler than can be used at the next transaction (through PR API).
 * The owner of the SRC payment method publishes a payment method manifest that identifies one or more payment handlers.
 * The browser knows (out of band) about payment handlers and offers the user a choice; see this [blog post](https://www.w3.org/blog/wpwg/2019/05/16/the-next-innovation-in-payment-handler-distribution/) on browser-default payment handlers.
 
 All of the above would work with all payment methods (not just SRC). The first two work today in Chrome; the third would require some changes to Chrome.
 
-However, based on discussions with SRC stakeholders, it is not clear that these align with other assumptions and requirements. I have endeavored to write down assumptions and requirements in order to see whether there are any other approaches that could facilitate procurement of the user's first SRC payment handler.
+However, based on discussions with SRC stakeholders, no option above suffices on its own. 
+
+The purpose of this document is to get a better shared understanding of assumptions and requirements 
+to see whether there are any other approaches that could facilitate procurement of the user's first SRC payment handler.
 
 # Assumptions
 
