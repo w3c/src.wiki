@@ -37,10 +37,6 @@ The user agent could enable the user to enter a card number in native UX, identi
 * The user agent could perform the same functionality.
 * Because any (EMVCo) payment handler can enroll a card in any (EMVCo) SRC system, the user agent could show the user registered payment handlers for add card.
 
-### Note on Relation to Basic Card Implementations in Browsers
-
-Browsers that implement Basic Card have stored PANs. They could enable users to move from Basic Card to SRC.
-
 # Requirements
 
 ## User Must Have Path to Use a Card
@@ -77,7 +73,7 @@ Minimize the need to enter the identifier (email) used to access SRC systems.
 
 In light of the above, rather than imagining a monolithic SRC payment method, it may be useful to distinguish functionality in multiple related payment methods (and thus who implements it).
 
-## SRC-Enrollment
+## SRC-Discover
 
 If canMakePayment for src-payment payment method is false, merchant can call this payment method.
 
@@ -92,19 +88,26 @@ If canMakePayment for src-payment payment method is false, merchant can call thi
 
 ### Payment Handler Functionality
 
-* Offer UX to collect a PAN.
+* Offer UX to collect a PAN. 
+* Generate an opaque identifier for the PAN and store the pair.
 * Identify the relevant supportedNetwork for that PAN (e.g., through BIN lookup)
 * If the supportedNetwork is not one of supportedNetworks, then fail.
 * Determine the SRC-system specific payment method identifier for the supportedNetwork.
-* Return the payment method identifier and an opaque string corresponding to the PAN.
+* Return the payment method identifier and the opaque identifier corresponding to the PAN.
+
+Note:
+
+* Browsers that implement Basic Card could leverage their implementation and take advantage of existing stored PANs.
+* It should be possible to do the above without opening a window.
+* Returning an SRC-system payment method identifier enables each SRC system to control the payment handler ecosystem independently.
 
 ## SRC-Payment
 
-It should be possible to call PR API with this payment method immediately after SRC-Enrollment and maintain a seamless user experience.
+It should be possible to call PR API with this payment method immediately after SRC-Discover and maintain a seamless user experience.
 
 ### Request Data
 
-* opaqueCard. This is the opaque string from the SRC-enroll response.
+* opaqueCard. This is the opaque string from the SRC-enroll response. This is necessary to create a seamless user experience for a card the user has just entered into the browser.
 * See [data model](https://github.com/w3c/src/wiki#data-model)
 
 ### Response Data
