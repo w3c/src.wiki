@@ -158,3 +158,11 @@ It should be possible to call PR API with this payment method immediately after 
 
 * The payment handler translates the opaqueCard to a PAN as input to the payment handler.
 * The rest is usual behavior.
+
+# Meeting Requirements
+
+| Requirement | Addressed by |
+|-------------| ------------- |
+| User Must Have Path to Use a Card| Payment Method Manifest or Discovery + One Instrument Per PH |
+| No Wallet Selector| One Instrument Per PH |
+| Infrequent authentication | TBD | 
