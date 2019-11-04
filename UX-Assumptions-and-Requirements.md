@@ -28,6 +28,10 @@ Because of the previous assumption, add card functionality will involve the user
 
 Some entity then needs to identify the relevant SRC system. Because there will not be a universal Common Software for this function, several alternatives are possible.
 
+### Relation to Basic Card Implementations in Browsers
+
+Browsers that implement Basic Card have stored PANs. They could enable users to move from Basic Card to SRC.
+
 ### No Installed Payment Handlers
 
 The user agent could enable the user to enter a card number in native UX, identify the relevant SRC payment handler via a BIN lookup, register the payment handler (possibly just-in-time), launch it (possibly skipping the sheet), and provide it with the card number.
