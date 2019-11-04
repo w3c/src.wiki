@@ -69,10 +69,6 @@ Notes regarding techniques:
 
 # Desire Behaviors
 
-## Minimize typing
+## Minimize typing user email
 
-We seek to minimize the need to enter the identifier (email) used to access SRC systems.
-
-#
-
-
+Minimize the need to enter the identifier (email) used to access SRC systems.
