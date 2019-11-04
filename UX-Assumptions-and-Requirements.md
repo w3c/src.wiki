@@ -63,7 +63,7 @@ Notes regarding techniques:
 * To discuss: role of trust tokens.
 * To discuss: sharing authentication results in a standard fashion.
 
-# Desire Behaviors
+# Desired Behaviors
 
 ## Minimize typing user email
 
