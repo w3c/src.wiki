@@ -2,6 +2,10 @@ The purpose of this page is to document assumptions, requirements, and desired b
 
 # Assumptions
 
+## BIN to SRC Mapping
+
+There exists a unique mapping from BIN to SRC system that is discoverable by a piece of software (such as a browser).
+
 ## Cross-SRC Enrollment
 
 Any (EMVCo member) payment handler can enroll a card in any (EMVCo Member) SRC system.
