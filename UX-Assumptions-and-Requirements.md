@@ -44,9 +44,13 @@ There are some practical, technical, and regulatory reasons for not having a uni
 
 A universal Common Software would have been able to manage functionality such as storing the user's identifier(s) for accessing SRC, adding and removing cards, and displaying all enrolled cards. In addition, such a payment handler would have been easy to just-in-time install.
 
-## User Does Not Know Relevant SRC System
+## Do Not Require User to Know Network
 
 A user should not be required to know what SRC system a card would be enrolled in. Therefore, we should not rely on payment handler enrollment experiences that rely on the user knowing and selecting the relevant card network payment handler (e.g., by card network logo).
+
+## Do Not Require User to Visit Issuing Bank Site
+
+A user should not be required to visit their issuing bank's site in order to enroll their card(s) in an SRC system.
 
 ## Add Card Based on PAN entry
 
