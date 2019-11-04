@@ -6,9 +6,9 @@ The purpose of this page is to document assumptions, requirements, and desired b
 
 The ecosystem will include more than one payment handler. In other words, there will not be a universal SRC Common Software (defined in section 8.3 of the SRC 1.0 specification).
 
-A single common entity would have been able to manage functionality such as storing the user's identifier(s) for accessing SRC, adding and removing cards, and displaying all enrolled cards. In addition, such a payment handler would have been easy to just-in-time install.
+A universal Common Software would have been able to manage functionality such as storing the user's identifier(s) for accessing SRC, adding and removing cards, and displaying all enrolled cards. In addition, such a payment handler would have been easy to just-in-time install.
 
-However, there are likely to be multiple SRC systems, including some for organizaitons that are not EMVCo members.
+However, there are likely to be multiple SRC systems, including some for organizations that are not EMVCo members.
 
 ## Add Card
 
