@@ -9,7 +9,7 @@ As part of designing an SRC experience with the Payment Request ecosystem, we ha
 
 One the user has an SRC payment handler (DCF), as documented in the assumptions below, the user should be able to add cards to SRC, select from enrolled cards, and pay with them.
 
-We have discussed multiple ways that a user could procure their first payment handler, including:
+How does the user get their (first) SRC payment handler? We have discussed multiple approaches:
 
 * While browsing on their bank site, the bank silently registers a payment handler than can be used at the next transaction (through PR API).
 * The owner of the SRC payment method publishes a payment method manifest that identifies one or more payment handlers.
