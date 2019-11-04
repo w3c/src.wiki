@@ -22,7 +22,7 @@ A universal Common Software would have been able to manage functionality such as
 
 A user should not be required to know what SRC system a card would be enrolled in. Therefore, we should not rely on payment handler enrollment experiences that rely on the user knowing and selecting the relevant card network payment handler (e.g., by card network logo).
 
-## Add Card Based on PAN entry.
+## Add Card Based on PAN entry
 
 Because of the previous assumption, add card functionality will involve the user entering a PAN. For PCI reasons, the user must not enter the PAN on the merchant site.
 
