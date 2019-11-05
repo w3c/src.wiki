@@ -170,3 +170,14 @@ It should be possible to call PR API with this payment method immediately after 
 | User Must Have Path to Use a Card| Payment Method Manifest or <br/> SRC-Discover + One Instrument Per PH |
 | No Wallet Selector| One Instrument Per PH |
 | Infrequent authentication | TBD | 
+
+# Questions
+
+## How do payment handlers refresh the list of cards they know?
+
+* Ian thinks part of the answer is "service workers"
+* But there is also an idea of show() triggering an event in payment handlers to refresh their list of instruments.
+
+## How should the user journey look if the user has already enrolled in an SRC system?
+
+* For example, the discovery payment handler could first prompt the user to enter (or get from the ecosystem) their SRC identifier.
