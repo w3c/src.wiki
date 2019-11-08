@@ -80,7 +80,7 @@ See related [blog post](https://www.w3.org/blog/wpwg/2019/05/16/the-next-innovat
 
 ## No Payment Handler / Wallet Selector
 
-Users must be able to select an instrument without an intermediate step of selecting from a set of available payment handlers (wallets).
+Users must be able to select an instrument for payment without an intermediate step of selecting from a set of available payment handlers (wallets).
 
 In the case of one registered payment handler, skip the sheet fulfills this requirement.
 
