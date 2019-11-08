@@ -54,7 +54,7 @@ A user should not be required to visit their issuing bank's site in order to enr
 
 ## Add Card Based on PAN entry
 
-Because of the previous assumption, add card functionality will involve the user entering a PAN. For PCI reasons, the user must not enter the PAN on the merchant site.
+Because of the previous assumption, add card functionality will involve the user entering a PAN.
 
 A user-side entity therefore needs to identify the relevant SRC system based on a PAN. Because there is not likely to be a universal payment handler for this function from SRC systems, several alternatives are possible.
 
