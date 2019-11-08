@@ -30,7 +30,7 @@ There exists a unique mapping from BIN to SRC system that is discoverable by a p
 
 ## Cross-SRC Enrollment
 
-Any (EMVCo member) payment handler can enroll a card in any (EMVCo Member) SRC system.
+Any SRC payment handler can enroll a card in any SRC system.
 
 ## Cross-SRC Display and Selection
 
