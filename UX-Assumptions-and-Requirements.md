@@ -34,7 +34,7 @@ Any SRC payment handler can enroll a card in any SRC system.
 
 ## Cross-SRC Display and Selection
 
-Any (EMVCo member) payment handler can display a card from any (EMVCo Member) network for selection. 
+Any SRC payment handler can display a card from any SRC system for selection. 
 
 After selection, the payment handler hands the selected card info to some component (e.g., through redirection) that is SRC-system specific.
 
