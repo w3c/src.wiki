@@ -36,7 +36,7 @@ Any SRC payment handler can enroll a card in any SRC system.
 
 Any SRC payment handler can display a card from any SRC system for selection. 
 
-After selection, the payment handler hands the selected card info to some component (e.g., through redirection) that is SRC-system specific.
+After selection, the payment handler hands the selected card info to some component (e.g., through an API or redirection) that is SRC-system specific.
 
 ## No Universal SRC Common Software
 
