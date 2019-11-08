@@ -40,7 +40,7 @@ After selection, the payment handler hands the selected card info to some compon
 
 ## No Universal SRC Common Software
 
-There are some practical, technical, and regulatory reasons for not having a universal SRC Common Software (defined in section 8.3 of the SRC 1.0 specification). The ecosystem will thus likely include more than one payment handler.
+There are some practical, technical, and regulatory reasons why SRC systems may not be able to publish a common payment handler. The ecosystem will thus likely include more than one payment handler.
 
 A universal Common Software would have been able to manage functionality such as storing the user's identifier(s) for accessing SRC, adding and removing cards, and displaying all enrolled cards. In addition, such a payment handler would have been easy to just-in-time install.
 
