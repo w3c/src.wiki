@@ -82,14 +82,12 @@ See related [blog post](https://www.w3.org/blog/wpwg/2019/05/16/the-next-innovat
 
 Users must be able to select an instrument for payment without an intermediate step of selecting from a set of available payment handlers (wallets).
 
-In the case of one registered payment handler, skip the sheet fulfills this requirement.
+In the case of one registered payment handler, skip the sheet fulfills this requirement. A sheet that displays instruments and allows their selection (launching the responsible payment handler) fulfills this requirement.
 
 Questions: 
 
 * does the "no wallet selector" requirement apply always, or only after the user has installed a first payment handler? (That is: would an initial selection from among wallets for bootstrapping be acceptable?)
 * does a browser behavior with a default payment handler in the sheet satisfy the no wallet selector requirements? Note that the selection of the default payment handler could then delegate to that payment handler the choice of instrument, and the payment handler could support quick payment via a default instrument.
-
-A sheet that displays instruments and allows their selection (launching the responsible payment handler) fulfills this requirement.
 
 ## Infrequent authentication to access card metadata
 
