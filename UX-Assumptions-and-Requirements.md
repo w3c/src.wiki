@@ -82,10 +82,7 @@ Users must be able to select an instrument for payment without an intermediate s
 
 In the case of one registered payment handler, skip the sheet fulfills this requirement. A sheet that displays instruments and allows their selection (launching the responsible payment handler) fulfills this requirement.
 
-Questions: 
-
-* does the "no wallet selector" requirement apply always, or only after the user has installed a first payment handler? (That is: would an initial selection from among wallets for bootstrapping be acceptable?)
-* does a browser behavior with a default payment handler in the sheet satisfy the no wallet selector requirements? Note that the selection of the default payment handler could then delegate to that payment handler the choice of instrument, and the payment handler could support quick payment via a default instrument.
+Based on 13 November 2019 discussion, "no wallet selector" includes the use case where the user has not yet installed any SRC payment handlers. That is: prompting the user to select one from among multiple wallet options is not an acceptable user experience to bootstrap the ecosystem. One concern that was raised was: what if the user tries that payment handler and then decides to try another one. The concern was about the cognitive load of having to remove a payment handler and then choosing a different one from among multiple options.
 
 ## User recognition with SRC systems
 
