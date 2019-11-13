@@ -30,13 +30,11 @@ There exists a unique mapping from BIN to SRC system that is discoverable by a p
 
 ## Cross-SRC Enrollment
 
-Any SRC payment handler can enroll a card in any SRC system.
+Based on 13 November 2020 discussion, we should not assume that all SRC payment handlers will be able to enroll a card in all SRC systems.
 
 ## Cross-SRC Display and Selection
 
-Any SRC payment handler can display a card from any SRC system for selection. 
-
-After selection, the payment handler hands the selected card info to some component (e.g., through an API or redirection) that is SRC-system specific.
+Based on 13 November 2020 discussion, we should not assume that all SRC payment handlers will be able to display a card from any SRC system for selection.
 
 ## No Universal SRC Common Software
 
