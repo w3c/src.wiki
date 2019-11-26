@@ -104,15 +104,16 @@ Minimize the need to enter the identifier (email) used to access SRC systems.
 
 # Design Ideas
 
-## Avoiding the Wallet Selector
+## Avoiding the wallet selector when there is a sheet
 
 * **Display instruments in the sheet.** Currently supported by Payment Handler API but not implemented.
 * **One instrument per payment handler.** Rouslan recommended this approach as a way to display card art directly in the sheet. This would satisfy the "No wallet selector" requirement and would not require any changes to Chrome.
-* **Skip the sheet**. Currently implemented by Chrome; works under a <a href="https://www.w3.org/blog/wpwg/2018/08/20/further-streamlining-the-payment-request-user-experience/#skip">set of conditions</a>.
 
-## User-defined preferred payment handler
+## Avoiding the wallet selector with skip-the-sheet
 
-The user can indicate to the browser a **preferred payment handler** for the case where the user has more than one payment handler. The definition of “preferred” means that any time the merchant accepts a payment method supported by this payment handler, the user wishes to pay with this payment handler. How the browser displays the preferred payment handler (e.g., as a  default option) is implementation specific.
+Today Chrome implements a skip-the-sheet functionality under [certain conditions](https://www.w3.org/blog/wpwg/2018/08/20/further-streamlining-the-payment-request-user-experience/#skip).
+
+There are ways to increase the opportunities for skip-the-sheet. The user can indicate to the browser a **preferred payment handler** for the case where the user has more than one payment handler. The definition of “preferred” means that any time the merchant accepts a payment method supported by this payment handler, the user wishes to pay with this payment handler. How the browser displays the preferred payment handler (e.g., as a  default option) is implementation specific.
 
 If the user has not yet identified a preferred payment handler, when the browser displays multiple handlers to the user and the user selects one, the browser offers the option of making it the preferred payment handler. The user can change preferences in the browser’s usual UX (as users do today with search engine preferences).
 
