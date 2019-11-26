@@ -221,6 +221,8 @@ See also [issue 12](https://github.com/w3c/src/issues/12) on whether the payment
 
 Note: Although we are not likely to make user experience requirements part of a specification, we include these topics for discussion to improve our chances of implementations creating the best possible user experience.
 
+See [UX Assumptions and Requirements](https://github.com/w3c/src/wiki/UX-Assumptions-and-Requirements)
+
 ## Identity / Authentication
 
 * Multiple user identities and their interactions must be considered:
