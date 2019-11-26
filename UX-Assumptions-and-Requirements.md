@@ -78,7 +78,7 @@ See related [blog post](https://www.w3.org/blog/wpwg/2019/05/16/the-next-innovat
 
 ## No Payment Handler / Wallet Selector
 
-Users must be able to select an instrument for payment without an intermediate step of selecting from a set of available payment handlers (wallets).
+Users must be able to select an instrument for payment without an intermediate step of selecting from a set of available payment handlers (wallets). Because of some assumptions listed above, the consumer may forget which card is in which wallet and choose the wrong one. This is a bad user experience.
 
 In the case of one registered payment handler, skip the sheet fulfills this requirement. Browsers could also provide "skip the sheet" functionality when the user has more than one payment handler for a given payment method (and the user would change the default in the browser settings). This is how search functionality in the browser works today.
 
