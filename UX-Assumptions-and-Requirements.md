@@ -42,7 +42,7 @@ There are some practical, technical, and regulatory reasons why SRC systems may 
 
 A universal Common Software would have been able to manage functionality such as storing the user's identifier(s) for accessing SRC, adding and removing cards, and displaying all enrolled cards. In addition, such a payment handler would have been easy to just-in-time install.
 
-## User Not Required to Know SRC Sytems
+## User Not Required to Know SRC Systems
 
 A user should not be required to know what SRC system a card would be enrolled in. Therefore, we should not rely on payment handler enrollment experiences that rely on the user knowing and selecting the relevant card network payment handler (e.g., by card network logo).
 
@@ -110,61 +110,16 @@ Rouslan recommended this approach as a way to display card art directly in the s
 
 ## Distinguish Discovery from Payment
 
-Rather than imagining a monolithic SRC payment method, it may be useful to distinguish functionality in multiple related payment methods (and thus who implements it).
+Rather than imagining a monolithic SRC payment method, it may be useful to distinguish functionality in two payment methods: one for discovery, one for payment. This might enable different parties in the ecosystem to provide thin front-ends to a set of SRC systems.
 
-### SRC-Discover
+## Shared default payment handlers
 
-If canMakePayment for src-payment payment method is false, merchant can call this payment method.
+Each SRC system could mint its own payment method identifier. Merchants that accept payment from networks A and B would refer to both SRC systems (via URLs) in their calls to Payment Request API. Each SRC system's payment method manifest could refer to the same default payment handler. It should be possible to identify a different default payment handler depending on architecture (e.g., Android with Chrome, etc.).
 
-#### Request Data
+This approach would enable:
 
-* supportedNetworks
-
-#### Response Data
-
-* paymentMethodIdentifier. An SRC-system specific payment method identifier.
-* opaqueCard. An opaque identifier for the card that was enrolled in 
-
-#### Payment Handler Functionality
-
-* Offer UX to collect a PAN. 
-* Generate an opaque identifier for the PAN and store the pair.
-* Identify the relevant supportedNetwork for that PAN (e.g., through BIN lookup)
-* If the supportedNetwork is not one of supportedNetworks, then fail.
-* Determine the SRC-system specific payment method identifier for the supportedNetwork.
-* Return the payment method identifier and the opaque identifier corresponding to the PAN.
-
-Note:
-
-* Browsers that implement Basic Card could leverage their implementation and take advantage of existing stored PANs.
-* It should be possible to do the above without opening a window.
-* Returning an SRC-system payment method identifier enables each SRC system to control the payment handler ecosystem independently.
-
-### SRC-Payment
-
-It should be possible to call PR API with this payment method immediately after SRC-Discover and maintain a seamless user experience.
-
-#### Request Data
-
-* opaqueCard. This is the opaque string from the SRC-enroll response. This is necessary to create a seamless user experience for a card the user has just entered into the party that implements the payment method.
-* See [data model](https://github.com/w3c/src/wiki#data-model)
-
-#### Response Data
-
-* See [data model](https://github.com/w3c/src/wiki#data-model)
-
-#### Payment Handler Functionality
-
-* The payment handler translates the opaqueCard to a PAN as input to the payment handler.
-* The rest is usual behavior.
-
-# How are Requirements Met
-
-| Requirement | Addressed by |
-|-------------| ------------- |
-| User Must Have Path to Use a Card| Payment Method Manifest or <br/> SRC-Discover + One Instrument Per PH |
-| No Wallet Selector| One Instrument Per PH |
-| Infrequent authentication | TBD | 
+* **User Must Have Path to Use a Card**: Just-in-time installation based on payment method manifest instructions. Distributed management of payment handlers.
+* **No Wallet Selector**. Where there is agreement on the default payment handler, the user would not face a wallet selector.
 
 # Questions
 
