@@ -132,7 +132,7 @@ Result:
 
 ## Browser-specified default payment handlers
 
-This was originally discussed in a [blog post](https://www.w3.org/blog/wpwg/2019/05/16/the-next-innovation-in-payment-handler-distribution/. 
+This was originally discussed in a [blog post](https://www.w3.org/blog/wpwg/2019/05/16/the-next-innovation-in-payment-handler-distribution/).
 
 * **User Must Have Path to Use a Card**: Just-in-time installation based on out-of-band browser knowledge.
 
