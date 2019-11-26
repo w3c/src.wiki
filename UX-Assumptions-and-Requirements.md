@@ -112,11 +112,11 @@ Rouslan recommended this approach as a way to display card art directly in the s
 
 Rather than imagining a monolithic SRC payment method, it may be useful to distinguish functionality in two payment methods: one for discovery, one for payment. This might enable different parties in the ecosystem to provide thin front-ends to a set of SRC systems.
 
-## Shared default payment handlers
+## Common default payment handlers
 
-Each SRC system could mint its own payment method identifier. Merchants that accept payment from networks A and B would refer to both SRC systems (via URLs) in their calls to Payment Request API. Each SRC system's payment method manifest could refer to the same default payment handler. It should be possible to identify a different default payment handler depending on architecture (e.g., Android with Chrome, etc.).
+Each SRC system mints its own payment method identifier. Merchants that accept payment from networks A and B would refer to both SRC systems (via URLs) in their calls to Payment Request API. Each SRC system's payment method manifest could refer to the same default payment handler. It should be possible to identify a different default payment handler depending on architecture (e.g., Android with Chrome, etc.).
 
-This approach would enable:
+Result:
 
 * **User Must Have Path to Use a Card**: Just-in-time installation based on payment method manifest instructions. Distributed management of payment handlers.
 * **No Wallet Selector**. Where there is agreement on the default payment handler, the user would not face a wallet selector.
