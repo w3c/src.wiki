@@ -104,13 +104,21 @@ Minimize the need to enter the identifier (email) used to access SRC systems.
 
 # Design Ideas
 
-## One instrument per payment handler
+## Avoiding the Wallet Selector
 
-Rouslan recommended this approach as a way to display card art directly in the sheet. This would satisfy the "No wallet selector" requirement and would not require any changes to Chrome.
+* **Display instruments in the sheet.** Currently supported by Payment Handler API but not implemented.
+* **One instrument per payment handler.** Rouslan recommended this approach as a way to display card art directly in the sheet. This would satisfy the "No wallet selector" requirement and would not require any changes to Chrome.
+* **Skip the sheet**. Currently implemented by Chrome; works under a <a href="https://www.w3.org/blog/wpwg/2018/08/20/further-streamlining-the-payment-request-user-experience/#skip">set of conditions</a>.
 
-## Distinguish Discovery from Payment
+## User-defined preferred payment handler
 
-Rather than imagining a monolithic SRC payment method, it may be useful to distinguish functionality in two payment methods: one for discovery, one for payment. This might enable different parties in the ecosystem to provide thin front-ends to a set of SRC systems.
+The user can indicate to the browser a **preferred payment handler** for the case where the user has more than one payment handler. The definition of “preferred” means that any time the merchant accepts a payment method supported by this payment handler, the user wishes to pay with this payment handler. How the browser displays the preferred payment handler (e.g., as a  default option) is implementation specific.
+
+If the user has not yet identified a preferred payment handler, when the browser displays multiple handlers to the user and the user selects one, the browser offers the option of making it the preferred payment handler. The user can change preferences in the browser’s usual UX (as users do today with search engine preferences).
+
+Result:
+
+* **No Wallet Selector**. Once the user has identified a preferred payment handler, in conjunction with skip-the-sheet this would eliminate wallet selectors for the case where the user has at least one payment handler for at least one payment method accepted by the merchant. 
 
 ## Common default payment handlers
 
@@ -120,6 +128,16 @@ Result:
 
 * **User Must Have Path to Use a Card**: Just-in-time installation based on payment method manifest instructions. Distributed management of payment handlers.
 * **No Wallet Selector**. Where there is agreement on the default payment handler, the user would not face a wallet selector.
+
+## Browser-specified default payment handlers
+
+This was originally discussed in a [blog post](https://www.w3.org/blog/wpwg/2019/05/16/the-next-innovation-in-payment-handler-distribution/. 
+
+* **User Must Have Path to Use a Card**: Just-in-time installation based on out-of-band browser knowledge.
+
+## Distinguish Discovery from Payment
+
+Rather than imagining a monolithic SRC payment method, it may be useful to distinguish functionality in two payment methods: one for discovery, one for payment. This might enable different parties in the ecosystem to provide thin front-ends to a set of SRC systems.
 
 # Questions
 
