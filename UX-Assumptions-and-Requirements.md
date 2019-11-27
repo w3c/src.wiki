@@ -78,7 +78,7 @@ In the case of one registered payment handler, skip the sheet fulfills this requ
 
 A sheet that displays instruments and allows their selection (launching the responsible payment handler) fulfills this requirement.
 
-Based on 13 November 2019 discussion, "no wallet selector" includes the use case where the user has not yet installed any SRC payment handlers. That is: prompting the user to select one from among multiple wallet options is not an acceptable user experience to bootstrap the ecosystem. One concern that was raised was: what if the user tries that payment handler and then decides to try another one. The concern was about the cognitive load of having to remove a payment handler and then choosing a different one from among multiple options.
+Based on 13 November 2019 discussion, "no wallet selector for SRC" includes the use case where the user has not yet installed any SRC payment handlers. That is: prompting the user to select one from among multiple wallet options is not an acceptable user experience to bootstrap the ecosystem. One concern that was raised was: what if the user tries that payment handler and then decides to try another one. The concern was about the cognitive load of having to remove a payment handler and then choosing a different one from among multiple options.
 
 ## User recognition with SRC systems
 
