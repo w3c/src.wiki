@@ -34,7 +34,7 @@ Based on 13 November 2020 discussion, we should not assume that every SRC paymen
 
 ## Cross-SRC Display and Selection
 
-Based on 13 November 2020 discussion, we should not assume that all SRC payment handlers will be able to display a card from any SRC system for selection.
+Based on 13 November 2020 discussion, we should not assume that every SRC payment handlers will be able to display cards (for selection) from every SRC system. As an example: a payment handler may be able to display cards from the American Express SRC system but not the Discover SRC system.
 
 ## No Universal SRC Common Software
 
