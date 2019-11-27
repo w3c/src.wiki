@@ -30,7 +30,7 @@ There exists a unique mapping from BIN to SRC system that is discoverable by a p
 
 ## Cross-SRC Enrollment
 
-Based on 13 November 2020 discussion, we should not assume that all SRC payment handlers will be able to enroll a card in all SRC systems.
+Based on 13 November 2020 discussion, we should not assume that every SRC payment handlers will be able to enroll every card into its corresponding SRC system. As an example: a payment handler may be able to enroll Visa cards (into the Visa SRC system) but not Mastercard cards (into the Mastercard SRC system).
 
 ## Cross-SRC Display and Selection
 
