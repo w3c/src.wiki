@@ -54,15 +54,9 @@ A user should not be required to visit their issuing bank's site in order to enr
 
 Because of the previous assumption, add card functionality will involve the user entering a PAN.
 
-A user-side entity therefore needs to identify the relevant SRC system based on a PAN. Because there is not likely to be a universal payment handler for this function from SRC systems, several alternatives are possible.
+A user-side entity therefore needs to identify the relevant SRC system based on a PAN. Because there is not likely to be a universal payment handler for this function from SRC systems, and because of the assumption that payment handlers may not interact with all SRC systems, this creates challenges.
 
-### No Installed Payment Handlers
-
-The user agent &mdash;or "thin" payment handlers known to the user agent&mdash; could provide a discovery functionality. The user would enter a PAN, leading ultimately to installation of a relevant payment handler capable of enrolling that PAN, authenticating the user, and other aspects of SRC flows.
-
-### Installed Payment Handlers
-
-These payment handlers can support "add card: functionality.
+One idea: the user agent &mdash;or "thin" payment handlers known to the user agent&mdash; could provide a discovery functionality. The user would enter a PAN, leading ultimately to installation of a relevant payment handler capable of enrolling that PAN, authenticating the user, and other aspects of SRC flows.
 
 ## Browsers will reduce role of third-party cookies.
 
