@@ -130,9 +130,15 @@ This was originally discussed in a [blog post](https://www.w3.org/blog/wpwg/2019
 
 * **User Must Have Path to Use a Card**: Just-in-time installation based on out-of-band browser knowledge.
 
-## Distinguish Discovery from Payment
+## Multiplexing Payment Handler
 
 Rather than imagining a monolithic SRC payment method, it may be useful to distinguish functionality in two payment methods: one for discovery, one for payment. This might enable different parties in the ecosystem to provide thin front-ends to a set of SRC systems.
+
+The idea here is that some party (or more than one party) could distribute a payment handler capable of the following:
+
+* Accepting PAN input from the user
+* Identifying the relevant SRC system
+* Redirecting to that SRC system (or otherwise invoking that system). This could result in installation of a payment handler capable of interacting with that SRC system and carrying out other SRC functionality (such as display of instruments, fetching a token, etc.). The payment handler might be registered with a single instrument (per the "one card per payment handler proposal").
 
 # Questions
 
