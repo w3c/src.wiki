@@ -28,6 +28,8 @@ to see whether there are any other approaches that could facilitate procurement 
 
 There exists a unique mapping from BIN to SRC system that is discoverable by a piece of software (e.g., a DCF).
 
+FOR REVIEW: There is some disagreement and/or confusion about this point; SRC system providers should clarify. 
+
 ## Cross-SRC Enrollment
 
 Based on 13 November 2020 discussion, we should not assume that every SRC payment handlers will be able to enroll every card into its corresponding SRC system. As an example: a payment handler may be able to enroll Visa cards (into the Visa SRC system) but not Mastercard cards (into the Mastercard SRC system).
