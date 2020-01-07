@@ -14,7 +14,7 @@ The revised [charter](https://www.w3.org/Payments/WG/charter-201912.html) of the
 
 To publish a FPWD, the card payment security task force needs to turn the [SRC data model wiki](https://github.com/w3c/src/wiki) into a payment method specification.  This will involve:
 
- - Choosing a payment method identifier;
+ - Choosing a payment method identifier approach. This may involve defining a single payment method identifier (whether short string or URL), or defining no payment method identifier with the expectation that the community will publish multiple PMIs for the data model and algorithms we define.
  - Completing the request and response data model (largely determined by the EMVCo specification);
  - Defining a few algorithms; we can model these on section 5 of the [Basic Card specification](https://www.w3.org/TR/payment-method-basic-card/)
 
