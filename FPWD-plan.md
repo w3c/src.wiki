@@ -39,7 +39,9 @@ On 27 November, Tomasz Blachowicz took the action to write down flow diagrams to
 
 The task force has discussed another user experience goal of reducing authentication friction. Making progress on that topic will involve the Web Authentication Working Group, so we have launched a joint task force to help ensure that WebAuthn 2 supports payments use cases. We are writing down [different flows](https://github.com/w3c/webauthn-pay/wiki/Use-cases) as part of building a shared understanding between the two groups. I do not think that we need to resolve the authentication questions before going to FPWD.
 
-I would like to hear from you on the following questions:
+# Questions
+
+To help evaluate resources and timing, here are some questions for card networks:
 
 * Do you think that we are on track to create an W3C payment method specification for SRC? If not, what should we be discussing in the card payment security task force that we are not yet discussing?
 * Do you think we can compile the pieces needed for a payment method specification (notably the identifier and data model) by roughly 23 March 2020?
