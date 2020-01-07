@@ -18,7 +18,7 @@ To publish a FPWD, the card payment security task force needs to turn the [SRC d
  - Completing the request and response data model (largely determined by the EMVCo specification);
  - Defining a few algorithms; we can model these on section 5 of the [Basic Card specification](https://www.w3.org/TR/payment-method-basic-card/)
 
-Some of that work depends, in part, on our recent discussions about user experience, captured in the [UX Assumptions and Requirements](https://github.com/w3c/src/wiki/UX-Assumptions-and-Requirements) wiki page. In particular, we have been evaluating how best to meet two key user experience requirements.
+Some of that work depends, in part, on our recent discussions about user experience, captured in the [UX Assumptions and Requirements](https://github.com/w3c/src/wiki/UX-Assumptions-and-Requirements) wiki page. In particular, we have been evaluating how best to meet two key user experience requirements: discoverability and no wallet selector.
 
 ## Discoverability
 
@@ -30,10 +30,12 @@ mechanism into the browser, the best way to fulfill this goal is to identify the
 
 ## No Wallet Selector
 
-This may be addressed through two existing Chrome mechanisms:
+This may be addressed through various existing mechanisms in Chrome:
 
 * Skip-the-sheet. A payment handler can display instruments.
 * Show payment handlers in the sheet, with one instrument per payment handler.
+
+In addition, browser support for a "preferred payment handler" would help avoid a wallet selector when multiple payment handlers are available for the same payment method. 
 
 On 27 November, Tomasz Blachowicz took the action to write down flow diagrams to see whether and how the implementation components we've discussed can be used effectively to achieve the user experience requirements.
 
