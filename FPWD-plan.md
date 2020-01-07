@@ -37,7 +37,11 @@ This may be addressed through two existing Chrome mechanisms:
 
 On 27 November, Tomasz Blachowicz took the action to write down flow diagrams to see whether and how the implementation components we've discussed can be used effectively to achieve the user experience requirements.
 
-The task force has discussed another user experience goal of reducing authentication friction. Making progress on that topic will involve the Web Authentication Working Group, so we have launched a joint task force to help ensure that WebAuthn 2 supports payments use cases. We are writing down [different flows](https://github.com/w3c/webauthn-pay/wiki/Use-cases) as part of building a shared understanding between the two groups. I do not think that we need to resolve the authentication questions before going to FPWD.
+## User identification friction
+
+The task force has discussed another user experience goal of reducing user identification friction. Making progress on that topic will involve the Web Authentication Working Group, so we have launched a joint task force to help ensure that WebAuthn 2 supports payments use cases. We are writing down [different flows](https://github.com/w3c/webauthn-pay/wiki/Use-cases) as part of building a shared understanding between the two groups. 
+
+I think more work is required to build a shared understanding of user identification requirements for SRC with PR API.
 
 # Questions
 
