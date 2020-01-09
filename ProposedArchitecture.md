@@ -18,11 +18,11 @@ A payment handler for an SRC system is able to enroll a card in that system, to 
 
 These payment handlers redirect the user to an SRC payment handler based either on the user entering a PAN or the user providing an SRC identifier. 
 
-### Identifying Multiplexing Payment Handlers
+### Identification of Multiplexing Payment Handlers
 
 * Multiplexing functionality will be managed by SRC system owners via a second payment method identifier. For example:
-** https://www.visa.com/src (the main PMI)
-** https://www.visa.com/src-multi
+  * https://www.visa.com/src (the main PMI)
+  * https://www.visa.com/src-multi
 * The payment method manifest of "src-multi" authorizes multiplexing payment handlers for that SRC system. Multiple SRC systems may wish to reference a common multiplexing payment handler. 
 * The industry may wish to establish a naming convention for these URL
 pairs, but this is not required.
