@@ -112,6 +112,10 @@ This implies that the user already has an SRC identity.
 
 * The browser returns the payload to the merchant via Payment Request.
 
+Notes:
+
+* The merchant can also include multiplexing PMIs to ensure the user can add a new card.
+
 ## User with more than one payment handler installed
 
 In this scenario, the user has more than one previously installed
