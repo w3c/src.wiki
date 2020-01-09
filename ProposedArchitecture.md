@@ -1,4 +1,4 @@
-This is a proposed architecture for SRC through Payment Request API based on discussion of [UX assumptions and requirements](https://github.com/w3c/src/wiki/UX-Assumptions-and-Requirements). Questions? Ian Jacobs
+This is a proposed architecture for SRC through Payment Request API based on discussion of [UX assumptions and requirements](https://github.com/w3c/src/wiki/UX-Assumptions-and-Requirements) and [SRC flows](https://www.w3.org/2018/12/src-prapi/). Questions? Ian Jacobs
 
 # Identification
 
