@@ -78,7 +78,7 @@ In this scenario, the user has a previously installed payment handler. This impl
 
 * If necessary, the payment handler authenticates the user.
 
-* The payment handler displays enrolled cards (at least) for that SRC system. The user selects one to pay.
+* The payment handler displays enrolled card metadata from any SRC system it interacts with, using the user's identifier. The user selects a card to pay.
 
 * The payment handler fetches payment credentials and returns them to the browser via Payment Handler API.
 
