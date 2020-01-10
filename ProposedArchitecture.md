@@ -111,6 +111,12 @@ In this scenario, the user has more than one previously installed payment handle
 * Conformance standardized data model (defined by EMVCo and represented in the payment method specification)
 * Maintenance of user's SRC identifier(s)
 
+## Browsers
+
+* Skip the sheet (exists in Chromium)
+* hasEnrolledInstrument (supported in Chromium and Webkit, but not yet in interoperable fashion)
+* Preferred payment handler
+
 ## Registry Maintainer
 
 * Although it is not strictly speaking necessary, it may benefit the community if an entity such as EMVCo or W3C maintains a list of payment method identifiers for SRC systems.
