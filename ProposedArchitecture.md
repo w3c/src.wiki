@@ -113,7 +113,8 @@ In this scenario, the user has more than one previously installed payment handle
 
 ## Browsers
 
-* Skip the sheet (supported in Chromium)
+* Just in time install (supported in Chromium). Note, however, that there is an expectation that the browser will not display the same payment handler twice if it is named in two different payment method manifests. The browser should only show each payment handler (for JIT installation) one time.
+* Skip the sheet (supported in Chromium). 
 * hasEnrolledInstrument (supported in Chromium and Webkit, but not yet in interoperable fashion)
 * Preferred payment handler
 
