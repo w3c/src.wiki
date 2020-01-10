@@ -113,7 +113,7 @@ In this scenario, the user has more than one previously installed payment handle
 
 ## Browsers
 
-* Skip the sheet (exists in Chromium)
+* Skip the sheet (supported in Chromium)
 * hasEnrolledInstrument (supported in Chromium and Webkit, but not yet in interoperable fashion)
 * Preferred payment handler
 
