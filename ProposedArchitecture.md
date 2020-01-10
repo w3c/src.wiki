@@ -97,3 +97,21 @@ In this scenario, the user has more than one previously installed payment handle
 * Otherwise, the browser may show a likely payment handler (e.g., based on the frecency algorithm) as well as the option to see other payment handlers. In this case, when the user chooses a payment handler, the user has the option of making it the preferred payment handler. The user can change tthis preference in the browser's usual UX (as users do today with search engine preferences).
 
 * Once in the payment handler, the behavior is the same as the previous user journey.
+
+# Obligations Based on this Proposal
+
+## SRC Systems
+
+* Minting 2 payment method identifiers
+* Maintaining 2 payment method manifests (one for SRC, one for multiplexing)
+
+## Payment Handlers
+
+* Ability to interact with one or more SRC system
+* Conformance standardized data model (defined by EMVCo and represented in the payment method specification)
+* Maintenance of user's SRC identifier(s)
+
+## Registry Maintainer
+
+* Although it is not strictly speaking necessary, it may benefit the community if an entity such as EMVCo or W3C maintains a list of payment method identifiers for SRC systems.
+
