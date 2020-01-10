@@ -102,18 +102,17 @@ In this scenario, the user has more than one previously installed payment handle
 
 # Obligations Implied by this Proposal
 
-## SRC Systems
+## SRC system owners
 
 * Minting 2 payment method identifiers
 * Maintaining 2 payment method manifests (one for SRC, one for multiplexing)
 
-## Payment Handlers
+## Payment handler distributors
 
-* Ability to interact with one or more SRC system
-* Conformance standardized data model (defined by EMVCo and represented in the payment method specification)
-* Maintenance of user's SRC identifier(s)
+* Ability to interact with one or more SRC systems
+* Conformance to standardized data model (defined by EMVCo and represented in the payment method specification)
 
-## Browsers
+## Browser makers
 
 * Just in time install (supported in Chromium). Note, however, that there is an expectation that the browser will not display the same payment handler twice if it is named in two different payment method manifests. The browser should only show each payment handler (for JIT installation) one time.
 * Skip the sheet (supported in Chromium). 
