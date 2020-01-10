@@ -98,7 +98,7 @@ In this scenario, the user has more than one previously installed payment handle
 
 * Once in the payment handler, the behavior is the same as the previous user journey.
 
-# Obligations Based on this Proposal
+# Obligations Implied by this Proposal
 
 ## SRC Systems
 
