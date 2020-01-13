@@ -2,7 +2,7 @@ This is a proposed architecture for SRC through Payment Request API based on dis
 
 Status: This document does not reflect consensus; it is for discussion.
 
-Note: This document does not focus on the [SRC data model](https://github.com/w3c/src/wiki)
+Note: This document does not focus on the [SRC data model](https://github.com/w3c/src/wiki).
 
 # Identification
 
