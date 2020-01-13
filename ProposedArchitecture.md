@@ -12,15 +12,18 @@ Note: This document does not focus on the [SRC data model](https://github.com/w3
 
 # Payment Handler functionality
 
-There are two types of payment handlers.
+There will be two "flavors" of payment handler for SRC.
 
 ## SRC payment handlers
 
-A payment handler for an SRC system is able to enroll a card in that system, to fetch and display card metadata for that system, and request payment credentials for a selected card from that system. A payment handler may --but is not required to-- provide these capabilities for more than one SRC system. SRC system payment handlers will conform to a common request/response data model (defined in the payment method specification).
+A ("full") payment handler for an SRC system is able to enroll a card in that system, to fetch and display card metadata for that system, and request payment credentials for a selected card from that system. A payment handler may --but is not required to-- provide these capabilities for more than one SRC system. SRC system payment handlers will conform to a common request/response data model (defined in the payment method specification).
 
 ## Multiplexing payment handlers
 
-These payment handlers redirect the user to an SRC payment handler based either on the user entering a PAN or the user providing an SRC identifier. 
+A multiplexing payment handler for SRC is focused on directing the user to the proper SRC system. It's exact functionality must be described in more detail, but at a high level it supports:
+
+* PAN entry. The user enters a PAN and is redirected to the corresponding SRC system.
+* SRC authentication. The user enters an SRC identifier and the payment handler optionally authenticates the user then fetches card metadata. The payment handler supports selection of a card, then directs the user to the corresponding SRC system.
 
 # User Journeys
 
