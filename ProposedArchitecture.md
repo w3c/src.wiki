@@ -23,7 +23,7 @@ A ("full") payment handler for an SRC system is able to enroll a card in that sy
 A multiplexing payment handler for SRC is focused on directing the user to the proper SRC system. It's exact functionality must be described in more detail, but at a high level it supports:
 
 * PAN entry. The user enters a PAN and is redirected to the corresponding SRC system.
-* SRC authentication for metadata. The user enters an SRC identifier and the payment handler optionally authenticates the user then fetches card metadata. The payment handler supports selection of a card, then directs the user to the corresponding SRC system.
+* Access to card metadata. The user enters an SRC identifier and the payment handler optionally authenticates the user then fetches card metadata. The payment handler supports selection of a card, then directs the user to the corresponding SRC system.
 
 # User Journeys
 
