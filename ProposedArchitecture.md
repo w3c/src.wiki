@@ -108,4 +108,4 @@ The flow is the same as the previous scenario and relies on "preferred payment h
 ## Registry Maintainer
 
 * Although it is not strictly speaking necessary, it may benefit the community if an entity such as EMVCo or W3C maintains a list of payment method identifiers for SRC systems.
-** Note: We could simplify life by extending the payment method manifest semantics to allow inclusion.
+   * Note: We could simplify life by extending the payment method manifest semantics to allow inclusion.
