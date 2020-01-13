@@ -117,9 +117,9 @@ The flow is the same as the previous scenario and relies on "preferred payment h
 
 ## Manifest Inclusion
 
-To simplify life for developers, we could create a standardized payment method identifier (e.g., 'src') in conjunction with supportedNetworks. W3C could host a payment method manifest that only INCLUDES links to other manifests. We would need to amend the payment method manifest specification to support inclusion. And we'd need a process for approving these URLs. 
+To simplify life for developers, we could rely on a single PMI for SRC in conjunction with supportedNetworks (like Basic Card). W3C could host a payment method manifest that INCLUDES links to other SRC manifests. We would need to amend the payment method manifest specification to support this type of inclusion. And we'd need a process for WPWG approval of included manifests.
 
-## Browser specific manifest instructions
+## Browser-specific manifest instructions
 
 It may be interesting to specify per-browser handler support. For instance, "Payment method X supports this payment handler with this browser." How would be identify browsers?
 
