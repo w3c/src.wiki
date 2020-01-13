@@ -28,7 +28,7 @@ In this scenario, the user has no SRC identity and no previously installed payme
 
 * The merchant uses one or more SRC payment method identifier. Each corresponding payment method manifest specifies a multiplexing payment handler as the default. 
 
-* The browser displays all of the default payment handlers for just-in-time installation. **Note:** If the browser detects the same payment handler can be used for multiple PMIs, the browser should only show that payment handler for just-in-time installation ONCE.
+* The browser displays all of the default payment handlers for just-in-time installation. **Note:** If the browser detects the same payment handler can be used for multiple PMIs, the browser should only display that payment handler "one time" (not multiple instances of the same thing) for just-in-time installation.
 
 * The user selects the multiplexing payment handler, which enables the user to either provide an SRC identity or enter a PAN.
 
