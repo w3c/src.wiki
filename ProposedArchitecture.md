@@ -121,7 +121,7 @@ To simplify life for developers, we could rely on a single PMI for SRC in conjun
 
 ## Browser-specific manifest instructions
 
-It may be interesting to specify per-browser handler support. For instance, "Payment method X supports this payment handler with this browser." How would be identify browsers?
+Web App Manifest supports [platform](https://www.w3.org/TR/appmanifest/#dom-externalapplicationresource) platform information. Do we need additional information about the browser (e.g., "Firefox on MacOS")?
 
 ## Support for built-in payment handlers
 
