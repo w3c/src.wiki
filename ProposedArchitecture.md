@@ -40,7 +40,7 @@ In this scenario, the user has no SRC identity and no previously installed payme
 
 * The user selects the multiplexing payment handler, which enables the user to either provide an SRC identity or enter a PAN.
 
-* The user does not yet have an SRC identity, so the user enters a PAN.
+* The user does not yet have an SRC identity, so the user enters a PAN. (Note the previously discussed assumption that it is possible to map from PAN to SRC system.)
 
 * The payment handler redirects the user to the corresponding SRC system to create an SRC identity and enroll the card. While the user is visiting the service, the service installs a payment handler for that SRC system. The payment handler knows the user's SRC identity.
 
