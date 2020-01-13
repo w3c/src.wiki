@@ -32,11 +32,11 @@ In this scenario, the user has no SRC identity and no previously installed payme
 
 * The user selects the multiplexing payment handler, which enables the user to either provide an SRC identity or enter a PAN.
 
-* The user does not yet have an SRC identity, so the user enters a PAN. (Note the previously discussed assumption that it is possible to map from PAN to SRC system.)
+* The user does not yet have an SRC identity, so the user enters a PAN. (Note the [previously discussed assumption](https://github.com/w3c/src/wiki/UX-Assumptions-and-Requirements) that it is possible for a payment handler to determine an SRC system from a PAN.)
 
-* The payment handler redirects the user to the corresponding SRC system to create an SRC identity and enroll the card. While the user is visiting the service, the service installs a payment handler for that SRC system. The payment handler knows the user's SRC identity.
+* The payment handler redirects the user to the corresponding SRC system to create an SRC identity and enroll the card. While the user is visiting the service, the service registers a payment handler for that SRC system. The payment handler caches the user's SRC identifier so it is available when that payment handler is launched (at subsequent transactions). The payment handler can also register an instrument with the browser (via Payment Handler API). This would allow the payment handler to respond "true" to subsequent hasEnrolledInstrument() queries. Instrument registration information can be updated at a variety of times by the service worker of that payment handler.
 
-* The user consents to pay with that card; the response is returned to the multiplexer payment handler, who returns it to the browser via Payment Handler API.
+* The user consents to pay with that card; the response (e.g., tokenized payload) is returned from the SRC server to the multiplexer payment handler, which returns it to the browser via Payment Handler API.
 
 * The browser returns the payload to the merchant via Payment Request.
 
@@ -44,19 +44,15 @@ In this scenario, the user has no SRC identity and no previously installed payme
 
 In this scenario, the user has an SRC identity but no previously installed payment handlers.
 
-* The flow is the same as before to the point where the user selects the multiplexing payment handler.
+* The flow is the same as above, up to the point where the user selects the multiplexing payment handler.
 
-* The user enters the SRC identity. Note that the multiplexing payment handler might know an SRC identity following the "new user" flow and can provide it to the user as a hint.
+* This time, the user enters the SRC identity. Note that the multiplexing payment handler might already know the user's SRC identifier following the "new user" flow and can provide it to the user as a hint (e.g., via autofill).
 
-* The payment handler authenticates the user for that SRC identity. The payment handler shares authentication results with the SRC systems in a request to each system for enrolled card metadata.
+* The payment handler authenticates the user for that SRC identity. The payment handler shares authentication results with each SRC system it speaks with, and gets back card metadata from each SRC system.
 
 * The multiplexing payment handler displays enrolled cards.
 
-* The user selects one to pay.
-
-* The multiplexing payment handler redirects the user to the corresponding SRC system which installs a payment handler for that SRC system. The service returns payment credentials to the multiplexer payment handler, who returns it to the browser via Payment Handler API.
-
-* The browser returns the payload to the merchant via Payment Request.
+* The user selects one to pay. The remaining flow is the same as above.
 
 ## User with one payment handler installed
 
@@ -66,12 +62,14 @@ In this scenario, the user has a previously installed payment handler. This impl
 
 * Browser behavior here can vary:
 ** If the user has identified the installed payment handler as the "preferred payment handler", the browser skips the sheet and jumps into the preferred payment handler. 
-** Otherwise, the browser can display the installed payment handler and UX for the user to choose "other payment handlers" including the multiplexing payment handler(s).
-** Otherwise the browser can display all available payment handlers and the user chooses one.
+** Otherwise, the browser can display the installed payment handler and UX for the user to choose "other payment handlers," namely the just-in-time installable multiplexing payment handler(s).
+** Otherwise the browser can display all payment handlers and the user chooses from among them. **Note:** This proposal does not require "one instrument per payment handler" but that approach can be used to further reduce scenarios where the user would have to first select a payment handler then an instrument.
 
-* Once the payment handler is running, the payment handler (optionally) authenticates the user.
+* Once the payment handler has been launched, the payment handler (optionally) authenticates the user.
 
-* The payment handler displays enrolled card metadata from any SRC system it interacts with, using the user's identifier. The user selects a card to pay.
+* The payment handler displays enrolled card metadata from any SRC system it interacts with. 
+
+* The user selects a card to pay.
 
 * The payment handler fetches payment credentials and returns them to the browser via Payment Handler API.
 
@@ -83,17 +81,20 @@ NOTE:
 
 ## User with more than one payment handler installed
 
-In this scenario, the user has more than one previously installed payment handler.  This implies that the user already has an SRC identity. The flow is the same as the previous scenario and relies on "preferred payment handler" functionality to avoid wallet selection.
+In this scenario, the user has more than one previously installed payment handler.  This implies that the user already has an SRC identity. 
+
+The flow is the same as the previous scenario and relies on "preferred payment handler" functionality to avoid wallet selection.
 
 # Obligations Implied by this Proposal
 
 ## SRC system owners
 
 * Maintaining a payment method manifest including reference to a default multiplexing payment handler
+* Providing a Web experience for SRC interactions that a multiplexing payment handler can redirect to.
 
 ## Payment handler distributors
 
-* Ability to interact with one or more SRC systems
+* Ability to interact with one SRC system (and optionally more than one)
 * Conformance to standardized data model (defined by EMVCo and represented in the payment method specification)
 
 ## Browser makers
