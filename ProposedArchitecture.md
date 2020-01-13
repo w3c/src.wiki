@@ -62,7 +62,7 @@ In this scenario, the user has a previously installed payment handler. This impl
 
 * Browser behavior here can vary:
   * If the user has identified the installed payment handler as the "preferred payment handler", the browser skips the sheet and jumps into the preferred payment handler. 
-  * Otherwise, the browser can display the installed payment handler and UX for the user to choose "other payment handlers," namely the just-in-time installable multiplexing payment handler(s).
+  * Otherwise, the browser can display the installed payment handler and UX for the user to choose "other payment handlers," namely the just-in-time installable multiplexing payment handler(s). (This is how the Google pay payment handler works.)
   * Otherwise the browser can display all payment handlers and the user chooses from among them. **Note:** This proposal does not require "one instrument per payment handler" but that approach can be used to further reduce scenarios where the user would have to first select a payment handler then an instrument.
 
 * Once the payment handler has been launched, the payment handler (optionally) authenticates the user.
