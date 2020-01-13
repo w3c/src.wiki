@@ -109,3 +109,10 @@ The flow is the same as the previous scenario and relies on "preferred payment h
 
 * Although it is not strictly speaking necessary, it may benefit the community if an entity such as EMVCo or W3C maintains a list of payment method identifiers for SRC systems.
    * Note: We could simplify life by extending the payment method manifest semantics to allow inclusion.
+
+# Discussion
+
+* Can we extend the payment method manifest (or Web app manifest) semantics to allow for:
+  * Identifying "built-in" support for the payment method for a particular browser
+  * Identifying "third party" support on a browser-specific basis.
+  * Inclusion of other payment method manifests
