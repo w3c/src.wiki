@@ -52,7 +52,7 @@ In this scenario, the user has an SRC identity but no previously installed payme
 
 * The multiplexing payment handler displays enrolled cards.
 
-* The user selects one to pay. The remaining flow is the same as above.
+* The user selects one to pay. The remaining flow is the same as above. The SRC system needs to be able to detect that I don't yet have a payment handler for that card on this device.
 
 ## User with one payment handler installed
 
