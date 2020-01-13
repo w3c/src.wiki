@@ -110,9 +110,16 @@ The flow is the same as the previous scenario and relies on "preferred payment h
 * Although it is not strictly speaking necessary, it may benefit the community if an entity such as EMVCo or W3C maintains a list of payment method identifiers for SRC systems.
    * Note: We could simplify life by extending the payment method manifest semantics to allow inclusion.
 
-# Discussion
+# Discussion Topics
 
-* Can we extend the payment method manifest (or Web app manifest) semantics to allow for:
-  * Identifying "built-in" support for the payment method for a particular browser
-  * Identifying "third party" support on a browser-specific basis.
-  * Inclusion of other payment method manifests
+## Manifest Inclusion
+
+To simplify life for developers, we could create a standardized payment method identifier (e.g., 'src') in conjunction with supportedNetworks. W3C could host a payment method manifest that only INCLUDES links to other manifests. We would need to amend the payment method manifest specification to support inclusion. And we'd need a process for approving these URLs. 
+
+## Browser specific manifest instructions
+
+It may be interesting to specify per-browser handler support. For instance, "Payment method X supports this payment handler with this browser." How would be identify browsers?
+
+## Support for built-in payment handlers
+
+If a particular browser supports a payment method with a built-in payment handler, how does that interact with a payment method manifest from the owner of the payment method? Should it "just work" or should the payment method owner have some mechanism (e.g., via the payment manifest) to authorize built-in payment handler support from some or "all" browsers?
