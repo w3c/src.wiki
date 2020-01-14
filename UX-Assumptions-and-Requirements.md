@@ -62,7 +62,7 @@ One idea: the user agent &mdash;or "thin" payment handlers known to the user age
 
 ## Browsers will reduce role of third-party cookies.
 
-This will have an impact on user experiences such as authentication.
+This will have an impact on user experiences such as authentication. (See [Storage Access API](https://github.com/whatwg/html/issues/3338).)
 
 # Requirements
 
