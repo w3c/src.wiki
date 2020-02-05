@@ -12,7 +12,7 @@ Note: This document does not focus on the [SRC data model](https://github.com/w3
 
 # Payment Handler functionality
 
-There will be two "flavors" of payment handler for SRC.
+There will be two "flavors" of payment handler for SRC. Either one could be third party (native or Web) or built into the browser.
 
 ## SRC payment handlers
 
