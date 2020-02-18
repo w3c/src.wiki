@@ -126,3 +126,6 @@ Web App Manifest supports [platform](https://www.w3.org/TR/appmanifest/#dom-exte
 ## Support for built-in payment handlers
 
 If a particular browser supports a payment method with a built-in payment handler, how does that interact with a payment method manifest from the owner of the payment method? Should it "just work" or should the payment method owner have some mechanism (e.g., via the payment manifest) to authorize built-in payment handler support from some or "all" browsers?
+
+## Payer identity in Web-based payment handlers
+
