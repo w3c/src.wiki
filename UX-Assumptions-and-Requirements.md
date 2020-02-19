@@ -86,11 +86,7 @@ Based on 13 November 2019 discussion, "no wallet selector for SRC" includes the 
 
 A payment handler may support access to one or more SRC systems. Once the payment handler has established a user identity with one of the supported SRC systems, the user should not have to revalidate identity across any of the SRC systems supported by the payment handler, for some period of time.
 
-Techniques to discuss (since third party cookies expected to be less prevalent):
-
-* Trust Tokens
-* Sharing authentication results in a standard fashion.
-* [requestStorageAccess](https://developer.mozilla.org/en-US/docs/Web/API/Document/requestStorageAccess)
+We have discussed three requirements related to user identity: persistence of information, no exfiltration, and no user gesture upon return.
 
 # Desired Behaviors
 
