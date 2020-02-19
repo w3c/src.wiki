@@ -129,3 +129,4 @@ If a particular browser supports a payment method with a built-in payment handle
 
 ## Payer identity in Web-based payment handlers
 
+We have discussed three requirements related to persistence of information, no exfiltration, and no user gesture upon return.
