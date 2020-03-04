@@ -46,7 +46,7 @@ In this scenario, the user has no SRC identity and no previously installed payme
 
 * The user consents to pay with that card; the response (e.g., tokenized payload) is returned from the SRC server to the multiplexer payment handler, which returns it to the browser via Payment Handler API.
 
-   * **Note** See below for information about [returning the payload to the payment handler](#How-does-the-DCF-return-data-to-the-(multiplexing-payment-handler?)
+   * **Note** See below for information about [returning the payload to the payment handler](#How-does-the-DCF-return-data-to-the-multiplexing-payment-handler?)
 
 * The browser returns the payload to the merchant via Payment Request.
 
@@ -188,6 +188,6 @@ A. Via a user profile (e.g., browser profile or OS profile).
 
 A. Yes, via the [Push API](https://www.w3.org/TR/push-api/). All push notifications must be shown to the user and the user has to opt-in. The payment handler can customize the content of the notification. For more information, see [Web Push Notifications: Timely, Relevant, and Precise](https://developers.google.com/web/fundamentals/push-notifications).
 
-# How does the DCF return data to the (multiplexing) payment handler?
+# How does the DCF return data to the multiplexing payment handler?
 
 POST (over HTTPS) is one option. Additional security can be added using encryption in the application layer, namely symmetric key encryption between DCF and “Add Card” payment app using a shared secret key that’s established out of band. 
