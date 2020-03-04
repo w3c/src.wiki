@@ -154,3 +154,7 @@ We document here some general questions we have received about the proposal.
 ## If a payment handler supports N payment methods that are accepted by the merchant, does it receive the request data for all N?
 
 A. Yes. Data associated with all of the matching payment methods will be sent to the payment handler in the methodData array of the PaymentRequestEvent.
+
+## How can user with two cards prevent a payment handler from associating them via these protocols?
+
+A. Via a user profile (e.g., browser profile or OS profile).
