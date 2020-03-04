@@ -190,4 +190,11 @@ A. Yes, via the [Push API](https://www.w3.org/TR/push-api/). All push notificati
 
 # How does the DCF return data to the multiplexing payment handler?
 
-POST (over HTTPS) is one option. Additional security can be added using encryption in the application layer, namely symmetric key encryption between DCF and “Add Card” payment app using a shared secret key that’s established out of band. 
+A. POST (over HTTPS) is one option. Additional security can be added using encryption in the application layer, namely symmetric key encryption between DCF and “Add Card” payment app using a shared secret key that’s established out of band. 
+
+# Are payment handlers available in private browsing mode?
+
+A. Yes. Note however, that:
+
+* A payment handler will launch with no prior knowledge of instruments.
+* Private browsing sessions are temporary. At the end of a private browsing session, information saved during the session will be discarded.
