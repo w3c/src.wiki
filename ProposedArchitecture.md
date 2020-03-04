@@ -93,6 +93,15 @@ In this scenario, the user has more than one previously installed payment handle
 
 The flow is the same as the previous scenario and relies on "preferred payment handler" functionality to avoid wallet selection.
 
+## Uninstalling the payment handler
+
+There are two ways to remove a payment handler from the browser:
+
+* Use a self-destroying service worker; see [example](https://github.com/NekR/self-destroying-sw)
+* Clear the payment handler's instruments with ServiceWorkerRegistration.paymentManager.instruments().clear(). The service worker will remain in the browser, but can no longer be used as a payment handler.
+
+The first approach provides a cleaner uninstallation than the second.
+
 # Obligations Implied by this Proposal
 
 ## SRC system owners
