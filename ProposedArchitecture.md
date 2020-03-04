@@ -34,7 +34,7 @@ In this scenario, the user has no SRC identity and no previously installed payme
 
 * The merchant uses one or more SRC payment method identifier. Each corresponding payment method manifest specifies a multiplexing payment handler as the default. 
 
-   * **Note**: For security reasons, a browser will not allow installation of cross-origin service workers. Therefore, we cannot simply refer to a multiplexing payment handler on a different origin. We are discussing [alternatives](#Installation-of-multiplexing-handler-from-another-origin); see 
+   * **Note**: For security reasons, a browser will not allow installation of cross-origin service workers. Therefore, we cannot simply refer to a multiplexing payment handler on a different origin. We are discussing [alternatives](#Installation-of-multiplexing-handler-from-another-origin).
 
 * The browser displays all of the default payment handlers for just-in-time installation. **Note:** If the browser detects the same payment handler can be used for multiple PMIs, the browser should only display that payment handler "one time" (not multiple instances of the same thing) for just-in-time installation.
 
@@ -107,7 +107,8 @@ The flow is the same as the previous scenario and relies on "preferred payment h
 
 ## Browser makers
 
-* Just in time install (supported in Chromium). Note, however, that there is an expectation that the browser will not display the same payment handler twice if it is named in two different payment method manifests. The browser should only show each payment handler (for JIT installation) one time.
+* Just in time install (supported in Chromium). 
+   * **Note** There is an expectation that the browser will not display the same payment handler twice if it is named in two different payment method manifests. The browser should only show each payment handler (for JIT installation) one time. As of Chrome M81, that is how Chrome behaves.
 * Skip the sheet (supported in Chromium). 
 * User-configurable "preferred payment handler"
 
