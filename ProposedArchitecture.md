@@ -146,3 +146,11 @@ To simplify life for developers, we could rely on a single PMI for SRC in conjun
 ### Browser-specific manifest instructions
 
 Web App Manifest supports [platform](https://www.w3.org/TR/appmanifest/#dom-externalapplicationresource) platform information. Do we need additional information about the browser (e.g., "Firefox on MacOS")?
+
+# FAQ
+
+We document here some general questions we have received about the proposal.
+
+## If a payment handler supports N payment methods that are accepted by the merchant, does it receive the request data for all N?
+
+A. Yes. Data associated with all of the matching payment methods will be sent to the payment handler in the methodData array of the PaymentRequestEvent.
