@@ -95,6 +95,10 @@ The flow is the same as the previous scenario and relies on "preferred payment h
 
 ## Uninstalling the payment handler
 
+There may be times when the user wishes to uninstall a payment handler from the browser. We anticipate this will be done through browser UX.
+
+There may be other times when a card becomes invalid and the SRC system (or payment handler) may wish to uninstall the payment handler.
+
 There are two ways to remove a payment handler from the browser:
 
 * Use a self-destroying service worker; see [example](https://github.com/NekR/self-destroying-sw)
