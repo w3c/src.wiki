@@ -178,4 +178,4 @@ A. Chrome's sheet displays payment handlers, not instruments. In response to the
 
 ## Can the payment handler notify the user of changes to an instrument?
 
-A. Yes, via the [Push API](https://www.w3.org/TR/push-api/)
+A. Yes, via the [Push API](https://www.w3.org/TR/push-api/). All push notifications must be shown to the user and the user has to opt-in. The payment handler can customize the content of the notification. For more information, see [Web Push Notifications: Timely, Relevant, and Precise](https://developers.google.com/web/fundamentals/push-notifications).
