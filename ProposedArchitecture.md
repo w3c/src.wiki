@@ -168,14 +168,21 @@ We document here some general questions we have received about the proposal.
 
 A. Yes. Data associated with all of the matching payment methods will be sent to the payment handler in the methodData array of the PaymentRequestEvent.
 
-## How can user with two cards prevent a payment handler from associating them via these protocols?
-
-A. Via a user profile (e.g., browser profile or OS profile).
-
 ## How does "one instrument per payment handler work"?
 
 A. Chrome's sheet displays payment handlers, not instruments. In response to the requirement to not require the user to first select a payment handler then interact with it to select an instrument, it was proposed to create each payment handler with only one instrument, and for the name and logo of that payment handler to be a nickname for the card and an appropriate card logo. An origin can register more than one payment handler with the brower, each with its own name and logo. The user perceives the sheet as a list of cards, even though it is a list of payment handlers. The name and logo can be modified programmatically via ServiceWorkerRegistration.paymentManager.instruments.set().
 
+## How can payment handlers (as service workers) persist information?
+
+A. Service workers do not have access to cookies, but they do have access to IndexDB (see [MDN documentation on IndexDB](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API/Using_IndexedDB)). All web content from the same origin can access the same IndexedDB. Therefore, if an origin registers multiple payment handlers (one per card), the data in IndexDB will need to be structured to enable each payment handler to retrieve the information relevant to it. For example, each payment handler could use the instrument ID as a key to separate the data in the IndexedDB, but there is no fundamental separation in storage (i.e. no privacy separation) between the two payment handlers from the same origin.
+
+## How can user with two cards prevent a payment handler from associating them via these protocols?
+
+A. Via a user profile (e.g., browser profile or OS profile).
+
 ## Can the payment handler notify the user of changes to an instrument?
 
 A. Yes, via the [Push API](https://www.w3.org/TR/push-api/). All push notifications must be shown to the user and the user has to opt-in. The payment handler can customize the content of the notification. For more information, see [Web Push Notifications: Timely, Relevant, and Precise](https://developers.google.com/web/fundamentals/push-notifications).
+
+
+For the above proposal, we would expect that a payment handler from origin A would store information about the user, cards, authentication, etc. in IndexDB. 
