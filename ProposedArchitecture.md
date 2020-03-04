@@ -46,7 +46,7 @@ In this scenario, the user has no SRC identity and no previously installed payme
 
 * The user consents to pay with that card; the response (e.g., tokenized payload) is returned from the SRC server to the multiplexer payment handler, which returns it to the browser via Payment Handler API.
 
-   * **Note** See below for information about [returning the payload to the payment handler](#How-does-the-DCF-return-data-to-the-multiplexing-payment-handler?)
+   * **Note** See below for information about [returning the payload to the payment handler](#How-does-the-DCF-return-data-to-the-multiplexing-payment-handler?).
 
 * The browser returns the payload to the merchant via Payment Request.
 
