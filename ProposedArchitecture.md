@@ -118,18 +118,22 @@ The flow is the same as the previous scenario and relies on "preferred payment h
 
 # Discussion Topics
 
-## Manifest Inclusion
+## Active discussion
 
-To simplify life for developers, we could rely on a single PMI for SRC in conjunction with supportedNetworks (like Basic Card). W3C could host a payment method manifest that INCLUDES links to other SRC manifests. We would need to amend the payment method manifest specification to support this type of inclusion. And we'd need a process for WPWG approval of included manifests.
-
-## Browser-specific manifest instructions
-
-Web App Manifest supports [platform](https://www.w3.org/TR/appmanifest/#dom-externalapplicationresource) platform information. Do we need additional information about the browser (e.g., "Firefox on MacOS")?
-
-## Support for built-in payment handlers
+### Support for built-in payment handlers
 
 If a particular browser supports a payment method with a built-in payment handler, how does that interact with a payment method manifest from the owner of the payment method? Should it "just work" or should the payment method owner have some mechanism (e.g., via the payment manifest) to authorize built-in payment handler support from some or "all" browsers?
 
-## Payer identity in Web-based payment handlers
+### Payer identity in Web-based payment handlers
 
 We have discussed three requirements related to persistence of information, no exfiltration, and no user gesture upon return.
+
+## No active discussion at this time
+
+### Manifest Inclusion
+
+To simplify life for developers, we could rely on a single PMI for SRC in conjunction with supportedNetworks (like Basic Card). W3C could host a payment method manifest that INCLUDES links to other SRC manifests. We would need to amend the payment method manifest specification to support this type of inclusion. And we'd need a process for WPWG approval of included manifests.
+
+### Browser-specific manifest instructions
+
+Web App Manifest supports [platform](https://www.w3.org/TR/appmanifest/#dom-externalapplicationresource) platform information. Do we need additional information about the browser (e.g., "Firefox on MacOS")?
