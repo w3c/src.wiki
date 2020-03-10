@@ -141,7 +141,7 @@ The first approach provides a cleaner uninstallation than the second.
 If the payment method manifest of origin A refers to a default (multiplexing) payment handler from origin Z, Chrome will not be able to perform JIT installation because cross-origin installation of service workers is deemed a security risk. Several options are being discussed, some of which would have an impact on the PMI space:
 
 * Seek changes to specifications to allow cross-origin service worker installation in this context.
-* Add one PMI to the proposal, used specifically for the multiplexing payment handler. 
+* Add one PMI to the proposal, used specifically for the multiplexing payment handler.
 * Replace N SRC PMIs with a single one for the multiplexing payment handler. The corresponding payment method manifest would refer to the origins of the SRC systems. Payment handlers from these origins are only installed when the user is visiting those origins, so there is no cross-origin JIT issue. However, this approach has the disadvantage of centralizing control of the payment handler space into the origin of the multiplexing payment handler. On the other hand, it is simpler for developers.
 
 ### Support for built-in payment handlers
