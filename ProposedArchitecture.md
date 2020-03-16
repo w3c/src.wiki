@@ -7,6 +7,7 @@ Note: This document does not focus on the [SRC data model](https://github.com/w3
 # Identification
 
 * There will be one payment method identifier per SRC system.
+* There will be one payment method identifier for the SRC multiplexing payment handler.
 * Each SRC system owner will publish a payment method manifest to authorize payment handlers for their SRC system.
 * Merchants will use PMIs for the SRC systems (card networks) they accept.
 
@@ -32,7 +33,7 @@ A multiplexing payment handler for SRC is focused on directing the user to the p
 
 In this scenario, the user has no SRC identity and no previously installed payment handlers.
 
-* The merchant uses one or more SRC payment method identifier. Each corresponding payment method manifest specifies a multiplexing payment handler as the default. 
+* The merchant uses one or more SRC payment method identifier. 
 
    * **Note**: For security reasons, a browser will not allow installation of cross-origin service workers. Therefore, we cannot simply refer to a multiplexing payment handler on a different origin. We are discussing [alternatives](#Installation-of-multiplexing-handler-from-another-origin).
 
