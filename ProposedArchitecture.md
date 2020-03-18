@@ -199,3 +199,11 @@ A. Yes. Note however, that:
 
 * A payment handler will launch with no prior knowledge of instruments.
 * Private browsing sessions are temporary. At the end of a private browsing session, information saved during the session will be discarded.
+
+# When does Just-in-Time (JIT) Installation happen in Chrome?
+
+A. JIT installation happens after the user selects the payment handler in the browser interface. If skip-the-sheet flow is triggered, then JIT installation happens upon show().
+
+# What does hasEnrolledInstruments() return before the user has installed a payment handler?
+
+A. If the payment handler is not yet installed, then hasEnrolledInstruments() will return "false". That's because hasEnrolledInstruments() relies on querying the payment handler through "canmakepayment" event, which is only possible after the payment handler has been installed. 
