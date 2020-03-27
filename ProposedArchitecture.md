@@ -19,6 +19,8 @@ There will be two "flavors" of payment handler for SRC. Either one could be thir
 
 # User Journeys
 
+**NOTE:** These are very high-level descriptions. We plan to supplement these descriptions with detailed flow diagrams.
+
 ## New user
 
 In this scenario, the user has no SRC identity and no previously installed payment handlers.
@@ -105,13 +107,9 @@ The first approach provides a cleaner uninstallation than the second.
 
 ## Active discussion
 
-# Installation of multiplexing handler from another origin
+# No cross-origin just-in-time installation of payment handlers
 
-If the payment method manifest of origin A refers to a default (multiplexing) payment handler from origin Z, Chrome will not be able to perform JIT installation because cross-origin installation of service workers is deemed a security risk. Several options are being discussed, some of which would have an impact on the PMI space:
-
-* Seek changes to specifications to allow cross-origin service worker installation in this context.
-* Add one PMI to the proposal, used specifically for the multiplexing payment handler.
-* Replace N SRC PMIs with a single one for the multiplexing payment handler. The corresponding payment method manifest would refer to the origins of the SRC systems. Payment handlers from these origins are only installed when the user is visiting those origins, so there is no cross-origin JIT issue. However, this approach has the disadvantage of centralizing control of the payment handler space into the origin of the multiplexing payment handler. On the other hand, it is simpler for developers.
+If the payment method manifest of origin A refers to a default (multiplexing) payment handler from origin Z, Chrome will not be able to perform JIT installation because cross-origin installation of service workers is deemed a security risk. 
 
 ### Support for built-in payment handlers
 
@@ -121,11 +119,9 @@ If a particular browser supports a payment method with a built-in payment handle
 
 We have discussed three requirements related to persistence of information, no exfiltration, and no user gesture upon return.
 
-## No active discussion at this time
+At the current time, we expect implementations to use indexDB for persistent storage (because cookies are not available to service workers). 
 
-### Manifest Inclusion
-
-To simplify life for developers, we could rely on a single PMI for SRC in conjunction with supportedNetworks (like Basic Card). W3C could host a payment method manifest that INCLUDES links to other SRC manifests. We would need to amend the payment method manifest specification to support this type of inclusion. And we'd need a process for WPWG approval of included manifests.
+However, discussions are ongoing about other ideas (including Web Authentication, or browser-generated key pairs).
 
 ### Browser-specific manifest instructions
 
