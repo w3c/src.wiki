@@ -31,6 +31,8 @@ In this scenario, the user has no SRC identity and no previously installed payme
 
 * The user selects the Common payment handler, which redirects the user to an SRCI of the merchant's choosing, according to data provided by the merchant in the call to Payment Request.
 
+* The pa
+
 * The user interacts with the SRCI for enrollment. 
 
 * After interaction, the SRCI returns data (including data to identify the user in future transactions) to the Common payment handler.
