@@ -151,25 +151,25 @@ A. Via a user profile (e.g., browser profile or OS profile).
 
 A. Yes, via the [Push API](https://www.w3.org/TR/push-api/). All push notifications must be shown to the user and the user has to opt-in. The payment handler can customize the content of the notification. For more information, see [Web Push Notifications: Timely, Relevant, and Precise](https://developers.google.com/web/fundamentals/push-notifications).
 
-# How does the DCF return data to the multiplexing payment handler?
+## How does the DCF return data to the multiplexing payment handler?
 
 A. POST (over HTTPS) is one option. Additional security can be added using encryption in the application layer, namely symmetric key encryption between DCF and “Add Card” payment app using a shared secret key that’s established out of band. 
 
-# Are payment handlers available in private browsing mode?
+## Are payment handlers available in private browsing mode?
 
 A. Yes. Note however, that:
 
 * A payment handler will launch with no prior knowledge of instruments.
 * Private browsing sessions are temporary. At the end of a private browsing session, information saved during the session will be discarded.
 
-# When does Just-in-Time (JIT) Installation happen in Chrome?
+## When does Just-in-Time (JIT) Installation happen in Chrome?
 
 A. JIT installation happens after the user selects the payment handler in the browser interface. If skip-the-sheet flow is triggered, then JIT installation happens upon show().
 
-# What does hasEnrolledInstruments() return before the user has installed a payment handler?
+## What does hasEnrolledInstruments() return before the user has installed a payment handler?
 
 A. If the payment handler is not yet installed, then hasEnrolledInstruments() will return "false". That's because hasEnrolledInstruments() relies on querying the payment handler through "canmakepayment" event, which is only possible after the payment handler has been installed. 
 
-# Can a payment handler store information and use it across different merchant origins?
+## Can a payment handler store information and use it across different merchant origins?
 
 A. Chrome's current implementation supports this, but is moving away from this. See the [storage proposal](https://github.com/w3c/payment-handler/wiki/2020-3p-context). Some browsers have begun to implement the [Storage Access API](https://developer.mozilla.org/en-US/docs/Web/API/Storage_Access_API) which would give payment handler  the ability to access persistent storage across merchant origins. The user experience associated with Storage Access API may vary according to context (e.g., payments v. other types of activities) and is an active area of discussion.
