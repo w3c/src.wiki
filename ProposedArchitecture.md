@@ -164,7 +164,7 @@ A. Yes. Note however, that:
 
 ## When does Just-in-Time (JIT) Installation happen in Chrome?
 
-A. JIT installation happens after the user selects the payment handler in the browser interface. If skip-the-sheet flow is triggered, then JIT installation happens upon show().
+A. JIT installation happens after the user selects the payment handler in the browser interface. If skip-the-sheet flow is triggered, then JIT installation happens upon show(). See, however, the [JIT proposal from March 2020](https://docs.google.com/document/d/1bzhh14E1DuJGYrueFhg87decGwvpPQz7D9mLzW8Yif4/edit?usp=sharing).
 
 ## What does hasEnrolledInstruments() return before the user has installed a payment handler?
 
