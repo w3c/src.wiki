@@ -171,3 +171,7 @@ A. JIT installation happens after the user selects the payment handler in the br
 # What does hasEnrolledInstruments() return before the user has installed a payment handler?
 
 A. If the payment handler is not yet installed, then hasEnrolledInstruments() will return "false". That's because hasEnrolledInstruments() relies on querying the payment handler through "canmakepayment" event, which is only possible after the payment handler has been installed. 
+
+# Can a payment handler store information and use it across different merchant origins?
+
+A. Chrome's current implementation supports this, but is moving away from this. See the [storage proposal](https://github.com/w3c/payment-handler/wiki/2020-3p-context). Some browsers have begun to implement the [Storage Access API](https://developer.mozilla.org/en-US/docs/Web/API/Storage_Access_API) which would give payment handler  the ability to access persistent storage across merchant origins. The user experience associated with Storage Access API may vary according to context (e.g., payments v. other types of activities) and is an active area of discussion.
