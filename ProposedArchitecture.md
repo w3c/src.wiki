@@ -105,17 +105,15 @@ The first approach provides a cleaner uninstallation than the second.
 
 # Discussion Topics
 
-## Active discussion
-
-# No cross-origin just-in-time installation of payment handlers
+## No cross-origin just-in-time installation of payment handlers
 
 If the payment method manifest of origin A refers to a default (multiplexing) payment handler from origin Z, Chrome will not be able to perform JIT installation because cross-origin installation of service workers is deemed a security risk. 
 
-### Support for built-in payment handlers
+## Support for built-in payment handlers
 
 If a particular browser supports a payment method with a built-in payment handler, how does that interact with a payment method manifest from the owner of the payment method? Should it "just work" or should the payment method owner have some mechanism (e.g., via the payment manifest) to authorize built-in payment handler support from some or "all" browsers?
 
-### Payer identity in Web-based payment handlers
+## Payer identity in Web-based payment handlers
 
 We have discussed three requirements related to persistence of information, no exfiltration, and no user gesture upon return.
 
@@ -123,7 +121,7 @@ At the current time, we expect implementations to use indexDB for persistent sto
 
 However, discussions are ongoing about other ideas (including Web Authentication, or browser-generated key pairs).
 
-### Browser-specific manifest instructions
+## Browser-specific manifest instructions
 
 Web App Manifest supports [platform](https://www.w3.org/TR/appmanifest/#dom-externalapplicationresource) platform information. Do we need additional information about the browser (e.g., "Firefox on MacOS")?
 
