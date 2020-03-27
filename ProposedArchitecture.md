@@ -168,7 +168,7 @@ A. JIT installation happens after the user selects the payment handler in the br
 
 ## What does hasEnrolledInstruments() return before the user has installed a payment handler?
 
-A. If the payment handler is not yet installed, then hasEnrolledInstruments() will return "false". That's because hasEnrolledInstruments() relies on querying the payment handler through "canmakepayment" event, which is only possible after the payment handler has been installed. 
+A. If the payment handler is not yet installed, then hasEnrolledInstruments() will return "false". That's because hasEnrolledInstruments() relies on querying the payment handler through "canmakepayment" event, which is only possible after the payment handler has been installed. See, however, the [Payment Handler Availability Clarified Proposal](https://docs.google.com/document/d/1C_xH-6sJb9UedrvifsvqS_2k_We0IlPSfWFo8Kg54ps/edit) from March 2020.
 
 ## Can a payment handler store information and use it across different merchant origins?
 
