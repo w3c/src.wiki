@@ -6,26 +6,16 @@ Note: This document does not focus on the [SRC data model](https://github.com/w3
 
 # Identification
 
-* There will be one payment method identifier per SRC system.
-* There will be one payment method identifier for the SRC multiplexing payment handler.
-* Each SRC system owner will publish a payment method manifest to authorize payment handlers for their SRC system.
-* Merchants will use PMIs for the SRC systems (card networks) they accept.
-
+* There will be one payment method identifier for a Common Payment Handler. The payment method manifest will refer to a payment handler that is capable of being "just-in-time" installed.
+* There may also be one payment method identifier per SRC system. **Note:** If we end up without one PMI per SRC system, then we will discuss the use of something like _supportedNetworks_ in the request data.* Merchants will use PMIs for the SRC systems (card networks) they accept.
 
 # Payment Handler functionality
 
+* We expect there to be a Common Payment Handler that is referenced by all SRC systems.
+* The limited functionality of the payment handler will be to redirect the user to an SRCI according to a merchant preference for that transaction.
+* Users will enroll cards, select enrolled cards, and carry out any other required functionality.
+
 There will be two "flavors" of payment handler for SRC. Either one could be third party (native or Web) or built into the browser.
-
-## SRC payment handlers
-
-A ("full") payment handler for an SRC system is able to enroll a card in that system, to fetch and display card metadata for that system, and request payment credentials for a selected card from that system. A payment handler may --but is not required to-- provide these capabilities for more than one SRC system. SRC system payment handlers will conform to a common request/response data model (defined in the payment method specification).
-
-## Multiplexing payment handlers
-
-A multiplexing payment handler for SRC is focused on directing the user to the proper SRC system. It's exact functionality must be described in more detail, but at a high level it supports:
-
-* PAN entry. The user enters a PAN and is redirected to the corresponding SRC system.
-* Access to card metadata. The user enters an SRC identifier and the payment handler optionally authenticates the user then fetches card metadata. The payment handler supports selection of a card, then directs the user to the corresponding SRC system.
 
 # User Journeys
 
@@ -33,39 +23,37 @@ A multiplexing payment handler for SRC is focused on directing the user to the p
 
 In this scenario, the user has no SRC identity and no previously installed payment handlers.
 
-* The merchant uses one or more SRC payment method identifier. 
+* The merchant uses one or more SRC payment method identifiers. 
 
-   * **Note**: For security reasons, a browser will not allow installation of cross-origin service workers. Therefore, we cannot simply refer to a multiplexing payment handler on a different origin. We are discussing [alternatives](#Installation-of-multiplexing-handler-from-another-origin).
+   * **Note**: For security reasons, a browser will not allow installation of cross-origin service workers. Thus, a payment method manifest from origin A cannot refer to a payment handler from origin B and expect it to be just-in-time installed. However, the payment method manifest may refer to a payment handler from origin B and that payment handler (once installed) could be displayed to the user for that payment method.
 
-* The browser displays all of the default payment handlers for just-in-time installation. **Note:** If the browser detects the same payment handler can be used for multiple PMIs, the browser should only display that payment handler "one time" (not multiple instances of the same thing) for just-in-time installation.
+* The browser displays the Common payment handler for just-in-time installation. 
 
-* The user selects the multiplexing payment handler, which enables the user to either provide an SRC identity or enter a PAN. The payment handler is registered on the fly and is available for subsequent transactions.
+* The user selects the Common payment handler, which redirects the user to an SRCI of the merchant's choosing, according to data provided by the merchant in the call to Payment Request.
 
-* The user does not yet have an SRC identity, so the user enters a PAN. (Note the [previously discussed assumption](https://github.com/w3c/src/wiki/UX-Assumptions-and-Requirements) that it is possible for a payment handler to determine an SRC system from a PAN.)
+* The user interacts with the SRCI for enrollment. 
 
-* The payment handler redirects the user to the corresponding SRC system to create an SRC identity and enroll the card. While the user is visiting the service, the service registers a payment handler for that SRC system. The payment handler caches the user's SRC identifier so it is available when that payment handler is launched (at subsequent transactions). The payment handler can also register an instrument with the browser (via Payment Handler API). This would allow the payment handler to respond "true" to subsequent hasEnrolledInstrument() queries. Instrument registration information can be updated at a variety of times by the service worker of that payment handler.
+* After interaction, the SRCI returns data (including data to identify the user in future transactions) to the Common payment handler.
 
-* The user consents to pay with that card; the response (e.g., tokenized payload) is returned from the SRC server to the multiplexer payment handler, which returns it to the browser via Payment Handler API.
-
-   * **Note** See below for information about [returning the payload to the payment handler](#How-does-the-DCF-return-data-to-the-multiplexing-payment-handler?).
+* The Common payment handler returns the payload to the browesr.
 
 * The browser returns the payload to the merchant via Payment Request.
 
-## User with SRC identity but no payment handlers installed
+## Returning recognized user
 
-In this scenario, the user has an SRC identity but no previously installed payment handlers.
+* The merchant uses one or more SRC payment method identifiers. 
 
-* The flow is the same as above, up to the point where the user selects the multiplexing payment handler.
+* When the user pushes the "buy" button, the browser skips the sheet and launches the Common payment handler. Note that the payment handler supports delegation of the merchant's request for shipping and other information, enabling skip the sheet.
 
-* This time, the user enters the SRC identity. Note that the multiplexing payment handler might already know the user's SRC identifier following the "new user" flow and can provide it to the user as a hint (e.g., via autofill).
+* The payment handler redirects the user to an SRCI of the merchant's choosing, according to data provided by the merchant in the call to Payment Request.
 
-* The payment handler authenticates the user for that SRC identity. The payment handler shares authentication results with each SRC system it speaks with, and gets back card metadata from each SRC system.
+* The user interacts with the SRCI for card selection. 
 
-* The multiplexing payment handler displays enrolled cards.
+* After interaction, the SRCI returns data (including data to identify the user in future transactions) to the Common payment handler.
 
-* The user selects one to pay. The remaining flow is the same as above. The SRC system needs to be able to detect that I don't yet have a payment handler for that card on this device.
+* The Common payment handler returns the payload to the browesr.
 
-## User with one payment handler installed
+* The browser returns the payload to the merchant via Payment Request.
 
 In this scenario, the user has a previously installed payment handler. This implies that the user already has an SRC identity. 
 
