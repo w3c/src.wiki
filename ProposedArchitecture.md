@@ -31,9 +31,7 @@ In this scenario, the user has no SRC identity and no previously installed payme
 
 * The user selects the Common payment handler, which redirects the user to an SRCI of the merchant's choosing, according to data provided by the merchant in the call to Payment Request.
 
-* The pa
-
-* The user interacts with the SRCI for enrollment. 
+* The SRCI authenticates the user and stores this information for future transactions. The user enrolls a card or selects a previously enrolled card to pay.
 
 * After interaction, the SRCI returns data (including data to identify the user in future transactions) to the Common payment handler.
 
@@ -49,7 +47,7 @@ In this scenario, the user has no SRC identity and no previously installed payme
 
 * The payment handler redirects the user to an SRCI of the merchant's choosing, according to data provided by the merchant in the call to Payment Request.
 
-* The user interacts with the SRCI for card selection. 
+* The SRCI recognizes the user from previous interactions and displays available cards. The user chooses one to pay.
 
 * After interaction, the SRCI returns data (including data to identify the user in future transactions) to the Common payment handler.
 
@@ -57,34 +55,9 @@ In this scenario, the user has no SRC identity and no previously installed payme
 
 * The browser returns the payload to the merchant via Payment Request.
 
-In this scenario, the user has a previously installed payment handler. This implies that the user already has an SRC identity. 
+## Returning recognized user
 
-* The merchant uses one or more SRC payment method identifier.
-
-* Browser behavior here can vary:
-  * If the user has identified the installed payment handler as the "preferred payment handler", the browser skips the sheet and jumps into the preferred payment handler. 
-  * Otherwise, the browser can display the installed payment handler and UX for the user to choose "other payment handlers," namely the just-in-time installable multiplexing payment handler(s). (This is how the Google pay payment handler works.)
-  * Otherwise the browser can display all payment handlers and the user chooses from among them. **Note:** This proposal does not require "one instrument per payment handler" but that approach can be used to further reduce scenarios where the user would have to first select a payment handler and then an instrument.
-
-* Once the payment handler has been launched, the payment handler (optionally) authenticates the user.
-
-* The payment handler displays enrolled card metadata from any SRC system it interacts with. 
-
-* The user selects a card to pay.
-
-* The payment handler fetches payment credentials and returns them to the browser via Payment Handler API.
-
-* The browser returns the payload to the merchant via Payment Request.
-
-NOTE:
-
-* Each time the user selects a payment handler, the browser can give the user the option of making it the preferred payment handler. The user can change this preference at any time in the browser's usual UX (as users do today with search engine preferences).
-
-## User with more than one payment handler installed
-
-In this scenario, the user has more than one previously installed payment handler.  This implies that the user already has an SRC identity. 
-
-The flow is the same as the previous scenario and relies on "preferred payment handler" functionality to avoid wallet selection.
+* The flow here is the same as for the first-time user, except there is no need to re-install the Common payment handler.
 
 ## Uninstalling the payment handler
 
@@ -101,22 +74,27 @@ The first approach provides a cleaner uninstallation than the second.
 
 # Obligations Implied by this Proposal
 
+## Common Payment Handler Distributor
+
+* Minting a PMI
+* Maintaining a payment method manifest including reference to a default payment handler
+
+## SRCI Distributors
+
+* Supporting requests from and responses to the Common payment handler
+* Implementing core SRC functions.
+* Possibly conforming to standardized data model (defined by EMVCo and represented in the payment method specification)
+
 ## SRC system owners
 
-* Maintaining a payment method manifest including reference to a default multiplexing payment handler
-* Providing a Web experience for SRC interactions that a multiplexing payment handler can redirect to.
-
-## Payment handler distributors
-
-* Ability to interact with one SRC system (and optionally more than one)
-* Conformance to standardized data model (defined by EMVCo and represented in the payment method specification)
+* It remains to be seen whether SRC system owners will want or need to mint their own PMIs.
 
 ## Browser makers
 
 * Just in time install (supported in Chromium). 
    * **Note** There is an expectation that the browser will not display the same payment handler twice if it is named in two different payment method manifests. The browser should only show each payment handler (for JIT installation) one time. As of Chrome M81, that is how Chrome behaves.
 * Skip the sheet (supported in Chromium). 
-* User-configurable "preferred payment handler"
+* UNDER DISCUSSION: User-configurable "preferred payment handler". In an ecosystem with a Common payment handler, there may not be a need to implement a preferred payment handler.
 
 ## Registry Maintainer
 
