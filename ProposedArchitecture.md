@@ -33,7 +33,7 @@ In this scenario, the user has no SRC identity and no previously installed payme
 
 * The user selects the Common payment handler, which redirects the user to an SRCI of the merchant's choosing, according to data provided by the merchant in the call to Payment Request.
 
-   * **Note**: The data regarding the SRCI (e.g., a URL) might be optional for some use cases, and the implementation of the payment method would choose an SRCI.
+   * **Note**: To accommodate some use cases we may want the data regarding the SRCI (e.g., a URL) to be optional, and (for example) the implementation of the payment method would choose an SRCI.
 
 * The SRCI authenticates the user and stores this information for future transactions. The user enrolls a card or selects a previously enrolled card to pay.
 
