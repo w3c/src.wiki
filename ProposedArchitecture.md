@@ -59,7 +59,7 @@ In this scenario, the user has no SRC identity and no previously installed payme
 
 * The browser returns the payload to the merchant via Payment Request.
 
-## Returning recognized user
+## Returning unrecognized user
 
 * The flow here is the same as for the first-time user, except there is no need to re-install the Common payment handler.
 
