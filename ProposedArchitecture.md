@@ -96,10 +96,6 @@ The first approach provides a cleaner uninstallation than the second.
 
 # Discussion Topics
 
-## No cross-origin just-in-time installation of payment handlers
-
-If the payment method manifest of origin A refers to a default (Common) payment handler from origin Z, Chrome will not be able to perform JIT installation because cross-origin installation of service workers is deemed a security risk. 
-
 ## Support for built-in payment handlers
 
 If a particular browser supports a payment method with a built-in payment handler, how does that interact with a payment method manifest from the owner of the payment method? Should it "just work" or should the payment method owner have some mechanism (e.g., via the payment manifest) to authorize built-in payment handler support from some or "all" browsers?
