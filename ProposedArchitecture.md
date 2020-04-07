@@ -130,6 +130,10 @@ A. For the above proposal, we would expect that a payment handler from origin A 
 
 Service workers do not have access to cookies, but they do have access to IndexDB (see [MDN documentation on IndexDB](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API/Using_IndexedDB)). All web content from the same origin can access the same IndexedDB. Therefore, if an origin registers multiple payment handlers (one per card), the data in IndexDB will need to be structured to enable each payment handler to retrieve the information relevant to it. For example, each payment handler could use the instrument ID as a key to separate the data in the IndexedDB, but there is no fundamental separation in storage (i.e. no privacy separation) between the two payment handlers from the same origin.
 
+## Will this work if a user has more than one card?
+
+A. Yes. The SRC-Is handle card enrollment and selection.
+
 ## How can user with two cards prevent a payment handler from associating them via these protocols?
 
 A. Via a user profile (e.g., browser profile or OS profile).
