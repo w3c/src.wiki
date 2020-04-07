@@ -38,11 +38,12 @@ Based on 13 November 2020 discussion, we should not assume that every SRC paymen
 
 Based on 13 November 2020 discussion, we should not assume that every SRC payment handlers will be able to display cards (for selection) from every SRC system. As an example: a payment handler may be able to display cards from the American Express SRC system but not the Discover SRC system.
 
-## No Universal SRC Common Software
+## Universal SRC Common Software
 
-There are some practical, technical, and regulatory reasons why SRC systems may not be able to publish a common payment handler. The ecosystem will thus likely include more than one payment handler.
+Initially we had understood that there were some practical, technical, and regulatory reasons why SRC systems might not be able to publish a common payment handler. 
 
-A universal Common Software would have been able to manage functionality such as storing the user's identifier(s) for accessing SRC, adding and removing cards, and displaying all enrolled cards. In addition, such a payment handler would have been easy to just-in-time install.
+However, it seems (as of March 2020) that the ecosystem might support a Common Payment Handler with limited functionality, namely redirecting the user to an SRC-I identified by the merchant in the call to Payment
+Request API.
 
 ## User Not Required to Know SRC Systems
 
