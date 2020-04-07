@@ -6,14 +6,19 @@ Note: This document does not focus on the [SRC data model](https://github.com/w3
 
 # Identification
 
-* There will be one payment method identifier for a Common Payment Handler. The payment method manifest will refer to a payment handler that is capable of being "just-in-time" installed.
-* There may also be one payment method identifier per SRC system. **Note:** If we end up without one PMI per SRC system, then we will discuss the use of something like _supportedNetworks_ in the request data.* Merchants will use PMIs for the SRC systems (card networks) they accept.
+* There will be one Payment Method Identifier per SRC system. All of these PMIs will share the same origin (domain name). 
+* The Payment Method Manifest associated with each PMI will refer to the same default payment handler, also hosted on the same origin. We refer to this as the Common Payment Handler.
+   * **Note**: For security reasons, a browser will not allow installation of cross-origin service workers. Thus, a payment method manifest from origin A cannot refer to a payment handler from origin B and expect it to be just-in-time installed. For that reason, we set an expectation here that the PMIs and Common Payment Handler share an origin.
 
-# Payment Handler functionality
+# Common Payment Handler functionality
 
-* We expect there to be a Common Payment Handler that is referenced by all SRC systems.
-* The limited functionality of the payment handler will be to redirect the user to an SRCI according to a merchant preference for that transaction.
-* Users will enroll cards, select enrolled cards, and carry out any other required functionality.
+* Having a Common Payment Handler:
+   * Facilitates just-in-time installation
+   * Eliminates the need for users to select from among multiple digital wallets, thus enabling skip-the-sheet.
+* The Common Payment Handler will have limited functionality:
+   * Redirecting the user to an SRC-I according to data provided by the merchant in the call to Payment Request.
+   * Storing information (provided by the SRC-I) to facilitate recognition of the user during future transactions.
+* SRC-Is will be responsible for other user interactions with SRC systems (enrollment of cards, authentication, etc.).
 
 There will be two "flavors" of payment handler for SRC. Either one could be third party (native or Web) or built into the browser.
 
