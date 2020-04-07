@@ -120,10 +120,6 @@ We document here some general questions we have received about the proposal.
 
 A. Yes. Data associated with all of the matching payment methods will be sent to the payment handler in the methodData array of the PaymentRequestEvent.
 
-## How does "one instrument per payment handler work"?
-
-A. Chrome's sheet displays payment handlers, not instruments. In response to the requirement to not require the user to first select a payment handler then interact with it to select an instrument, it was proposed to create each payment handler with only one instrument, and for the name and logo of that payment handler to be a nickname for the card and an appropriate card logo. An origin can register more than one payment handler with the brower, each with its own name and logo. The user perceives the sheet as a list of cards, even though it is a list of payment handlers. The name and logo can be modified programmatically via ServiceWorkerRegistration.paymentManager.instruments.set().
-
 ## How can payment handlers (as service workers) persist information?
 
 A. For the above proposal, we would expect that a payment handler from origin A would store information about the user, cards, authentication, etc. in IndexDB. 
@@ -138,9 +134,9 @@ A. Via a user profile (e.g., browser profile or OS profile).
 
 A. Yes, via the [Push API](https://www.w3.org/TR/push-api/). All push notifications must be shown to the user and the user has to opt-in. The payment handler can customize the content of the notification. For more information, see [Web Push Notifications: Timely, Relevant, and Precise](https://developers.google.com/web/fundamentals/push-notifications).
 
-## How does the DCF return data to the Common payment handler?
+## How does the SRC-I return data to the Common Payment Handler?
 
-A. POST (over HTTPS) is one option. Additional security can be added using encryption in the application layer, namely symmetric key encryption between DCF and “Add Card” payment app using a shared secret key that’s established out of band. 
+A. POST (over HTTPS) is one option. Additional security can be added using encryption in the application layer, namely symmetric key encryption between DCF and “Add Card” payment app using a shared secret key that was shared out of band. 
 
 ## Are payment handlers available in private browsing mode?
 
