@@ -18,9 +18,9 @@ Note: This document does not focus on the [SRC data model](https://github.com/w3
 * The Common Payment Handler will have limited functionality:
    * Redirecting the user to an SRC-I according to data provided by the merchant in the call to Payment Request.
    * Storing information (provided by the SRC-I) to facilitate recognition of the user during future transactions.
-* SRC-Is will be responsible for other user interactions with SRC systems (enrollment of cards, authentication, etc.).
-
-There will be two "flavors" of payment handler for SRC. Either one could be third party (native or Web) or built into the browser.
+* SRC-Is will be responsible for other user interactions with SRC systems (enrollment of cards, authentication, storage of contact and shipping addresses, etc.).
+* The Common Payment Handler is expected to support delegation of the merchant's request for shipping and contact information. 
+* The Common Payment Handler is expected to support methods such as changeShippingAddress and changeShippingOption in conjunction with the SRC-I so that the merchant can update the total based on address selection.
 
 # User Journeys
 
@@ -30,38 +30,24 @@ There will be two "flavors" of payment handler for SRC. Either one could be thir
 
 In this scenario, the user has no SRC identity and no previously installed payment handlers.
 
-* The merchant uses one or more SRC payment method identifiers. 
-
-   * **Note**: For security reasons, a browser will not allow installation of cross-origin service workers. Thus, a payment method manifest from origin A cannot refer to a payment handler from origin B and expect it to be just-in-time installed. However, the payment method manifest may refer to a payment handler from origin B and that payment handler (once installed) could be displayed to the user for that payment method.
-
-* The browser displays the Common payment handler for just-in-time installation. 
-
-* The user selects the Common payment handler, which redirects the user to an SRCI of the merchant's choosing, according to data provided by the merchant in the call to Payment Request.
-
+* The merchant (or PSP) calls Payment Request API show() with one or more SRC payment method identifiers. 
+* The browser displays the Common Payment Handler for just-in-time installation. 
+* The user selects the Common Payment Handler, which redirects the user to an SRC-I of the merchant's choosing, according to data provided by the merchant in the call to Payment Request.
    * **Note**: To accommodate some use cases we may want the data regarding the SRCI (e.g., a URL) to be optional, and (for example) the implementation of the payment method would choose an SRCI.
-
-* The SRCI authenticates the user and stores this information for future transactions. The user enrolls a card or selects a previously enrolled card to pay.
-
-* After interaction, the SRCI returns data (including data to identify the user in future transactions) to the Common payment handler.
-
-* The Common payment handler returns the payload to the browesr.
-
+* The SRC-I authenticates the user and stores this information for future transactions. The user enrolls a card or selects a previously enrolled card to pay.
+* The SRC-I returns data (including data to identify the user in future transactions) to the Common Payment Handler. The Common Payment Handler stores information in the browser to facilitate recognition in future transactions.
+* The Common Payment Handler returns the payload to the browser.
 * The browser returns the payload to the merchant via Payment Request.
 
 ## Returning recognized user
 
-* The merchant uses one or more SRC payment method identifiers. 
-
-* When the user pushes the "buy" button, the browser skips the sheet and launches the Common payment handler. Note that the payment handler supports delegation of the merchant's request for shipping and other information, enabling skip the sheet.
-
-* The payment handler redirects the user to an SRCI of the merchant's choosing, according to data provided by the merchant in the call to Payment Request.
-
-* The SRCI recognizes the user from previous interactions and displays available cards. The user chooses one to pay.
-
-* After interaction, the SRCI returns data (including data to identify the user in future transactions) to the Common payment handler.
-
-* The Common payment handler returns the payload to the browesr.
-
+* The merchant (or PSP) calls hasEnrolledInstruments to see whether the user is ready to make a payment with SRC.
+* The Common Payment Handler accesses the information it previously stored about the recognized user and returns "true".
+* The merchant (or PSP) calls Payment Request API show() with one or more SRC payment method identifiers. 
+* When the user pushes the "buy" button, the browser skips the sheet and launches the Common Payment Handler.
+* The Common Payment Handler redirects the user to an SRC-I of the merchant's choosing, according to data provided by the merchant in the call to Payment Request.
+* The SRC-I returns datato the Common Payment Handler. 
+* The Common Payment Handler returns the payload to the browser.
 * The browser returns the payload to the merchant via Payment Request.
 
 ## Returning unrecognized user
@@ -72,7 +58,7 @@ In this scenario, the user has no SRC identity and no previously installed payme
 
 There may be times when the user wishes to uninstall a payment handler from the browser. We anticipate this will be done through browser UX.
 
-There may be other times when a card becomes invalid and the SRC system (or payment handler) may wish to uninstall the payment handler.
+There may be other times when a card becomes invalid and the SRC system (or payment handler) may wish to uninstall the Common Payment Handler.
 
 There are two ways to remove a payment handler from the browser:
 
@@ -85,30 +71,28 @@ The first approach provides a cleaner uninstallation than the second.
 
 ## Common Payment Handler Distributor
 
-* Minting a PMI
-* Maintaining a payment method manifest including reference to a default payment handler
-
-## SRCI Distributors
-
-* Supporting requests from and responses to the Common payment handler
-* Implementing core SRC functions.
-* Possibly conforming to standardized data model (defined by EMVCo and represented in the payment method specification)
+* Create and maintain a common origin.
+* Maintaining a payment handler with the functionality described above.
 
 ## SRC system owners
 
-* It remains to be seen whether SRC system owners will want or need to mint their own PMIs.
+* Take responsibility for the Payment Method Identifiers and Payment Method Manifests at the common origin.
+
+## SRC-I Distributors (other than implementing SRC functionality)
+
+* Supporting requests from and responses to the Common Payment Handler
+* Supporting events on shipping address/option selection
 
 ## Browser makers
 
 * Just in time install (supported in Chromium). 
-   * **Note** There is an expectation that the browser will not display the same payment handler twice if it is named in two different payment method manifests. The browser should only show each payment handler (for JIT installation) one time. As of Chrome M81, that is how Chrome behaves.
+   * **Note** There is an expectation that the browser will show each payment handler once for just-in-time installation, even if that handler is referenced by more than one applicable payment method manifest.
 * Skip the sheet (supported in Chromium). 
 * UNDER DISCUSSION: User-configurable "preferred payment handler". In an ecosystem with a Common payment handler, there may not be a need to implement a preferred payment handler.
 
 ## Registry Maintainer
 
 * Although it is not strictly speaking necessary, it may benefit the community if an entity such as EMVCo or W3C maintains a list of payment method identifiers for SRC systems.
-   * Note: We could simplify life by extending the payment method manifest semantics to allow inclusion.
 
 # Discussion Topics
 
