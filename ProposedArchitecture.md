@@ -167,4 +167,4 @@ A. Chrome's current implementation supports this, but is moving away from this. 
 
 ## Will merchants be able to pass custom data to an SRC-I outside of the standardized EMVCo data set?
 
-A. We expect the SRC payment method definition to support that.
+A. We expect the SRC payment method definition to support that. See [issue 26](https://github.com/w3c/src/issues/26).
