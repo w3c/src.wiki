@@ -90,7 +90,7 @@ The first approach provides a cleaner uninstallation than the second.
 * Skip the sheet (supported in Chromium). 
 * UNDER DISCUSSION: User-configurable "preferred payment handler". In an ecosystem with a Common payment handler, there may not be a need to implement a preferred payment handler.
 
-## Registry Maintainer
+## Registry Maintainer (Optional)
 
 * Although it is not strictly speaking necessary, it may benefit the community if an entity such as EMVCo or W3C maintains a list of payment method identifiers for SRC systems.
 
