@@ -1,8 +1,10 @@
-This is a proposed architecture for SRC through Payment Request API based on discussion of [UX assumptions and requirements](https://github.com/w3c/src/wiki/UX-Assumptions-and-Requirements) and [SRC flows](https://www.w3.org/2018/12/src-prapi/). Questions? Ian Jacobs
+This is a proposed architecture for SRC through Payment Request API. 
+
+* It is informed by discussion of [UX assumptions and requirements](https://github.com/w3c/src/wiki/UX-Assumptions-and-Requirements)
+* See [detailed flow diagrams](https://github.com/w3c/src/wiki/SRC-Common-Payment-Handler-Concept) aligned with this architecture.
+* This document does not focus on the [SRC data model](https://github.com/w3c/src/wiki). We anticipate that any future payment method definition will nearly entirely draw on the EMVCo data model.
 
 Status: This document does not reflect consensus; it is for discussion.
-
-Note: This document does not focus on the [SRC data model](https://github.com/w3c/src/wiki).
 
 # Identification
 
