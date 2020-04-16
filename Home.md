@@ -8,6 +8,10 @@ For more details, please see [SRC information from EMVCo](https://www.emvco.com/
 
 For additional background information and relevant draft specifications, see WPWG's [previous 3-D Secure 2 (3DS) discussion](https://github.com/w3c/3ds/wiki) and [previous tokenization discussion](https://github.com/w3c/webpayments-methods-tokenization/wiki).
 
+# Meetings
+
+See [meeting logistics](https://github.com/w3c/webpayments/wiki/Meetings#logistics)
+
 # Status
 
 **This is a draft.** This document is for discussion only and does not represent consensus.
