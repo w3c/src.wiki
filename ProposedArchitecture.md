@@ -6,6 +6,10 @@ This is a proposed architecture for SRC through Payment Request API.
 
 Status: This document does not reflect consensus; it is for discussion.
 
+# Value Proposition for SRC through Payment Request
+
+
+
 # Identification
 
 * There will be one Payment Method Identifier per SRC system. All of these PMIs will share the same origin (domain name). 
