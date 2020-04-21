@@ -8,7 +8,7 @@ Status: This document does not reflect consensus; it is for discussion.
 
 # Value Proposition for SRC through Payment Request
 
-SRC implementations exist that do not use Payment Request. Here are the primary benefits of a Payment Request (and payment handler) approach.
+SRC implementations exist that do not use Payment Request. Here are the primary usability and security benefits of a Payment Request (and payment handler) approach.
 
 ## Usability
 
