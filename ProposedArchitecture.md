@@ -8,14 +8,25 @@ Status: This document does not reflect consensus; it is for discussion.
 
 # Value Proposition for SRC through Payment Request
 
-SRC implementations exist that do not use Payment Request. Here are the primary benefits of a Payment Request (and payment handler) approach:
+SRC implementations exist that do not use Payment Request. Here are the primary benefits of a Payment Request (and payment handler) approach.
 
-* Users are likely to come to trust and have an easier time using a common payment handler more than a series of user experiences that may differ across Web sites.
-* In Chromium browsers, the payment handler can open a modal window that remains close to the merchant checkout page. This makes it less disorienting than a redirect. Furthermore, the modal window approach improves security because the browser displays the payment handler origin, making phishing more difficult.
-* Payment handlers can provide a better experience than pop-up windows. If the browser opens a pop-up and the user clicks on the window or changes tabs, the browser hides the pop-up behind the window, which can confuse the user. This is especially true on a mobile device because popups open as new tabs. In addition, because it can be difficult to keep track of which tab a popup belongs to, this can be particularly confusing in a scenario where the user has opened a large number of tabs while comparison shopping. Pop-ups are also generally locked down and difficult to invoke reliably due to the measures introduced by browsers to counter their abuse. Finally, some mobile browsers limit the number of tabs that can be opened at any one time (leading to potential data loss). The payment-handler-in-a-modal approach enables the browser to eliminate confusion resulting from user interactions.
-* Browser vendors are changing behaviors around storage and access from third-party origins. We expect payment handlers to have easier access to first-party storage access than a series of JavaScript experiences on different web sites. This is likely to improve both the user experience and data available for risk assessment.
+## Usability
 
-In general, we continue to develop APIs such as Payment Request and Web Authentication so that they work effectively in combination to reduce friction and improve security. Our goal is to provide powerful browser capabilities for the payments ecosystem that are superior than what can be achieved by using other parts of the Web toolkit out of the box.
+* **Harmonized experience**. A common payment handler used across the Web is likely to foster trust and be easier to use than a series of user experiences that may differ from site to site.
+* **Preserves checkout context**. A design goal is to keep the user close to the merchant site, so that the checkout context remains visible.
+  * How it works: In Chromium browsers, the payment handler can open a modal window that remains close to the merchant checkout page. This makes it less disorienting than a redirect.
+* **Less confusing, especially on mobile**. If the browser opens a pop-up and the user clicks on the window or changes tabs, the browser hides the pop-up behind the window, which can confuse the user. This is especially true on a mobile device because popups open as new tabs. In addition, because it can be difficult to keep track of which tab a popup belongs to, this can be particularly confusing in a scenario where the user has opened a large number of tabs while comparison shopping. Pop-ups are also generally locked down and difficult to invoke reliably due to the measures introduced by browsers to counter their abuse. Finally, some mobile browsers limit the number of tabs that can be opened at any one time (leading to potential data loss). 
+  * How it works: Payment handlers, as a new capability in browsers, can provide a better experience than pop-up windows. The payment-handler-in-a-modal window approach enables the browser to eliminate confusion resulting from user interactions.
+* **Persistence**. Browser vendors are changing behaviors around storage and access from third-party origins. This will make it more difficult for developers to provide a streamlined user experience across the Web (e.g., because it will complicate session management). 
+  * How it works: We expect trusted payment handlers to have easier access to first-party storage access (with user consent). This is likely to make it easier to maintain state as the user makes payments across the Web.
+
+## Security
+
+* **Phishing-resistant**. Unlabeled windows opened by merchants or their PSPs can create phishing risks.
+  * How it works: The modal window approach improves security because the browser displays the payment handler origin, making phishing more difficult.
+* **Better risk assessment**. Backend risk engines may rely in part on information stored in the browser. Payment handlers may provide more reliable information.
+  * How it works: As mentioned above, we expect trusted payment handlers to have easier access to first-party storage access. This is likely to make it easier to maintain state as the user makes payments across the Web, and this should improve data used by risk engines.
+* **Optimizations for authentication**. we continue to develop APIs such as Payment Request and Web Authentication so that they work effectively in combination to reduce friction and improve security. Our goal is to provide powerful browser capabilities for the payments ecosystem that are superior than what can be achieved by using other parts of the Web toolkit out of the box.
 
 # Architecture 
 
