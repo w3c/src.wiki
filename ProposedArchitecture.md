@@ -13,7 +13,7 @@ SRC implementations exist that do not use Payment Request. Here are the primary 
 ## Usability
 
 * **Streamlined user experience**. Having a common payment handler enables automation to streamline transactions.
-   * How it works: A common payment handler enables the browser to "skip-the-sheet" so the user does not need to select a wallet. Instead, the user is presented with enrolled cards to quickly complete a transaction, or the ability to add a card.
+   * How it works: A common payment handler enables the browser to "skip-the-sheet" so the user does not need to select a wallet. Instead, the user is presented with enrolled cards to quickly complete a transaction, or the ability to add a card. Furthermore, the "hasEnrolledInstrument" method enables merchants to determine whether the user can support SRC payments, especially valuable in a guest checkout scenario. Merchants do not have access to this type of information through other means.
 * **Harmonized experience across sites**. A common payment handler used across the Web is likely to foster trust and be easier to use than a series of user experiences that may differ from site to site.
 * **Preserves checkout context**. A design goal is to keep the user close to the merchant site, so that the checkout context remains visible.
   * How it works: In Chromium browsers, the payment handler can open a modal window that remains close to the merchant checkout page. This makes it less disorienting than a redirect.
