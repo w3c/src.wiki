@@ -112,7 +112,6 @@ There might be multiple architectures for built-in payment method support, such 
 
 The journeys below are described in a way that is independent of architectural choice (or at least strives to be).
 
-
 #### New user journey
 In this scenario, the user has no SRC identity and no previously installed payment handlers.
 
