@@ -45,6 +45,8 @@ We focus in this proposal on two ways a payment handler might implement an SRC p
 * Web-based third-party "Common Payment Handler" using Payment Handler API
 * Built into the browser
 
+FOR DISCUSSION: If a particular browser supports a payment method with a built-in payment handler, how does that interact with a payment method manifest from the owner of the payment method? Should it "just work" or should the payment method owner have some mechanism (e.g., via the payment manifest) to authorize built-in payment handler support from some or "all" browsers?
+
 ### Third-party "Common Payment Handler"
 
 * Having a Common Payment Handler:
@@ -173,10 +175,6 @@ There may be times when the user wishes to clear payment data from the browser. 
 ## Common Payment Handler Exclusively, or could there be other SRC payment handlers?
 
 During the [31 March 2020 WPWG meeting](https://www.w3.org/2020/03/31-wpwg-minutes.html) a question arose about whether the Common Payment Handler would be the only permitted SRC payment handler or whether others could exist. Note that to be supported by the browser, each Payment Method Manifest would need to authorize any other payment handlers.
-
-## Support for built-in payment handlers
-
-If a particular browser supports a payment method with a built-in payment handler, how does that interact with a payment method manifest from the owner of the payment method? Should it "just work" or should the payment method owner have some mechanism (e.g., via the payment manifest) to authorize built-in payment handler support from some or "all" browsers?
 
 ## Payer identity in Web-based payment handlers
 
