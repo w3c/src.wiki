@@ -40,7 +40,12 @@ SRC implementations exist that do not use Payment Request. Here are the primary 
 
 ## Payment Handlers
 
-### Third-party Common Payment Handler
+We focus in this proposal on two ways a payment handler might implement an SRC payment method:
+
+* As a third-party Web-based payment handler using Payment Handler API
+* Built into the browser
+
+### Third-party "Common Payment Handler"
 
 * Having a Common Payment Handler:
    * Facilitates just-in-time installation
@@ -52,11 +57,7 @@ SRC implementations exist that do not use Payment Request. Here are the primary 
 * The Common Payment Handler is expected to support delegation of the merchant's request for shipping and contact information. 
 * The Common Payment Handler is expected to support methods such as changeShippingAddress and changeShippingOption in conjunction with the SRC-I so that the merchant can update the total based on address selection.
 
-#### User Journeys
-
-**NOTE:** These are very high-level descriptions. We plan to supplement these descriptions with detailed flow diagrams.
-
-##### New user
+#### New user journey
 
 In this scenario, the user has no SRC identity and no previously installed payment handlers.
 
@@ -69,7 +70,7 @@ In this scenario, the user has no SRC identity and no previously installed payme
 * The Common Payment Handler returns the payload to the browser.
 * The browser returns the payload to the merchant via Payment Request.
 
-##### Returning recognized user
+#### Returning recognized user journey
 
 * The merchant (or PSP) calls hasEnrolledInstruments to see whether the user is ready to make a payment with SRC.
 * The Common Payment Handler accesses the information it previously stored about the recognized user and returns "true".
@@ -80,11 +81,11 @@ In this scenario, the user has no SRC identity and no previously installed payme
 * The Common Payment Handler returns the payload to the browser.
 * The browser returns the payload to the merchant via Payment Request.
 
-##### Returning unrecognized user
+#### Returning unrecognized user journey
 
 * The flow here is the same as for the first-time user, except there is no need to re-install the Common payment handler.
 
-##### Uninstalling the payment handler
+#### Uninstalling the payment handler
 
 There may be times when the user wishes to uninstall a payment handler from the browser. We anticipate this will be done through browser UX.
 
@@ -96,6 +97,12 @@ There are two ways to remove a payment handler from the browser:
 * Clear the payment handler's instruments with ServiceWorkerRegistration.paymentManager.instruments().clear(). The service worker will remain in the browser, but can no longer be used as a payment handler.
 
 The first approach provides a cleaner uninstallation than the second.
+
+### Payment Handler Built Into the Browser
+#### New user journey
+#### Returning recognized user journey
+#### Returning unrecognized user journey
+#### Uninstalling the payment handler
 
 # Obligations Implied by this Proposal
 
