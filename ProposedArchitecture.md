@@ -38,7 +38,9 @@ SRC implementations exist that do not use Payment Request. Here are the primary 
 * The Payment Method Manifest associated with each PMI will refer to the same default payment handler, also hosted on the same origin. We refer to this as the Common Payment Handler.
    * **Note**: For security reasons, a browser will not allow installation of cross-origin service workers. Thus, a payment method manifest from origin A cannot refer to a payment handler from origin B and expect it to be just-in-time installed. For that reason, we set an expectation here that the PMIs and Common Payment Handler share an origin.
 
-## Common Payment Handler functionality
+## Payment Handlers
+
+### Third-party Common Payment Handler
 
 * Having a Common Payment Handler:
    * Facilitates just-in-time installation
@@ -50,11 +52,11 @@ SRC implementations exist that do not use Payment Request. Here are the primary 
 * The Common Payment Handler is expected to support delegation of the merchant's request for shipping and contact information. 
 * The Common Payment Handler is expected to support methods such as changeShippingAddress and changeShippingOption in conjunction with the SRC-I so that the merchant can update the total based on address selection.
 
-## User Journeys
+#### User Journeys
 
 **NOTE:** These are very high-level descriptions. We plan to supplement these descriptions with detailed flow diagrams.
 
-### New user
+##### New user
 
 In this scenario, the user has no SRC identity and no previously installed payment handlers.
 
@@ -67,7 +69,7 @@ In this scenario, the user has no SRC identity and no previously installed payme
 * The Common Payment Handler returns the payload to the browser.
 * The browser returns the payload to the merchant via Payment Request.
 
-### Returning recognized user
+##### Returning recognized user
 
 * The merchant (or PSP) calls hasEnrolledInstruments to see whether the user is ready to make a payment with SRC.
 * The Common Payment Handler accesses the information it previously stored about the recognized user and returns "true".
@@ -78,11 +80,11 @@ In this scenario, the user has no SRC identity and no previously installed payme
 * The Common Payment Handler returns the payload to the browser.
 * The browser returns the payload to the merchant via Payment Request.
 
-### Returning unrecognized user
+##### Returning unrecognized user
 
 * The flow here is the same as for the first-time user, except there is no need to re-install the Common payment handler.
 
-### Uninstalling the payment handler
+##### Uninstalling the payment handler
 
 There may be times when the user wishes to uninstall a payment handler from the browser. We anticipate this will be done through browser UX.
 
