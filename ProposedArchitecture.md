@@ -42,7 +42,7 @@ SRC implementations exist that do not use Payment Request. Here are the primary 
 
 We focus in this proposal on two ways a payment handler might implement an SRC payment method:
 
-* As a third-party Web-based payment handler using Payment Handler API
+* Web-based third-party "Common Payment Handler" using Payment Handler API
 * Built into the browser
 
 ### Third-party "Common Payment Handler"
