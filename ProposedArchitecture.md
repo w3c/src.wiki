@@ -142,7 +142,6 @@ In this scenario, the user has no SRC identity and no previously installed payme
 
 There may be times when the user wishes to clear payment data from the browser. We anticipate this will be done through browser UX.
 
-
 # Obligations Implied by this Proposal
 
 ## Common Payment Handler Distributor
@@ -171,10 +170,6 @@ There may be times when the user wishes to clear payment data from the browser. 
 * Although it is not strictly speaking necessary, it may benefit the community if an entity such as EMVCo or W3C maintains a list of payment method identifiers for SRC systems.
 
 # Discussion Topics
-
-## Common Payment Handler Exclusively, or could there be other SRC payment handlers?
-
-During the [31 March 2020 WPWG meeting](https://www.w3.org/2020/03/31-wpwg-minutes.html) a question arose about whether the Common Payment Handler would be the only permitted SRC payment handler or whether others could exist. Note that to be supported by the browser, each Payment Method Manifest would need to authorize any other payment handlers.
 
 ## Payer identity in Web-based payment handlers
 
@@ -244,3 +239,14 @@ A. We expect the SRC payment method definition to support that. See [issue 26](h
 ## Who is the token requestor in this model?
 
 A. Mostly like the SRC system (per discussion at the [15 April 2020 task force meeting](https://www.w3.org/2020/04/15-wpwg-minutes.html).
+
+## Could there be other payment handlers than those described?
+
+A. This proposal sets an expectation that a payment handler is either:
+
+* One authorized via payment manifests that live on a shared domain, or
+* Built into the browser
+
+That means this proposal does not anticipate other payment handlers.
+
+However, nothing in the Web payments architecture prevents other parties from using Payment Request in other ways to do SRC. This would involve minting different payment method identifiers for use by merchants, and distributing other payment handlers. How entities are authorized to interact with SRC systems is outside of the scope of this document (and W3C work generally).
