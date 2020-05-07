@@ -181,7 +181,7 @@ However, discussions are ongoing about other ideas (including Web Authentication
 
 ## Browser-specific manifest instructions
 
-Web App Manifest supports [platform](https://www.w3.org/TR/appmanifest/#dom-externalapplicationresource) platform information. Do we need additional information about the browser (e.g., "Firefox on MacOS")?
+Web App Manifest supports [platform](https://www.w3.org/TR/appmanifest/#dom-externalapplicationresource)  information. Do we need additional information about the browser (e.g., "Firefox on MacOS")?
 
 # FAQ
 
