@@ -61,10 +61,12 @@ We focus in this proposal on two ways a payment handler might implement an SRC p
 
 In this scenario, the user has no SRC identity and no previously installed payment handlers.
 
-* The merchant (or PSP) calls Payment Request API show() with one or more SRC payment method identifiers. 
+* The merchant (or PSP) creates a payment request with one or more SRC payment method identifiers. 
+* The merchant (or PSP) calls hasEnrolledInstruments to see whether the user is ready to make a payment with SRC. There is no installed Common Payment Handler, so the reply is "false".
+* The user pushes the "buy" button, which calls show().
 * The browser displays the Common Payment Handler for just-in-time installation. 
 * The user selects the Common Payment Handler, which redirects the user to an SRC-I of the merchant's choosing, according to data provided by the merchant in the call to Payment Request.
-   * **Note**: To accommodate some use cases we may want the data regarding the SRCI (e.g., a URL) to be optional, and (for example) the implementation of the payment method would choose an SRCI.
+   * **Note**: To accommodate some use cases we may want the data regarding the SRC-I (e.g., a URL) to be optional, and (for example) the implementation of the payment method would choose an SRC-I.
 * The SRC-I authenticates the user and stores this information for future transactions. The user enrolls a card or selects a previously enrolled card to pay.
 * The SRC-I returns data (including data to identify the user in future transactions) to the Common Payment Handler. The Common Payment Handler stores information in the browser to facilitate recognition in future transactions.
 * The Common Payment Handler returns the payload to the browser.
@@ -72,12 +74,12 @@ In this scenario, the user has no SRC identity and no previously installed payme
 
 #### Returning recognized user journey
 
-* The merchant (or PSP) calls hasEnrolledInstruments to see whether the user is ready to make a payment with SRC.
-* The Common Payment Handler accesses the information it previously stored about the recognized user and returns "true".
-* The merchant (or PSP) calls Payment Request API show() with one or more SRC payment method identifiers. 
-* When the user pushes the "buy" button, the browser skips the sheet and launches the Common Payment Handler.
+* The merchant (or PSP) creates a payment request with one or more SRC payment method identifiers. 
+* The merchant (or PSP) calls hasEnrolledInstruments to see whether the user is ready to make a payment with SRC. The Common Payment Handler accesses the information it previously stored about the recognized user and returns "true".
+* The user pushes the "buy" button, which calls show().
+* The browser skips the sheet and launches the Common Payment Handler.
 * The Common Payment Handler redirects the user to an SRC-I of the merchant's choosing, according to data provided by the merchant in the call to Payment Request.
-* The SRC-I returns datato the Common Payment Handler. 
+* The SRC-I returns data to the Common Payment Handler. 
 * The Common Payment Handler returns the payload to the browser.
 * The browser returns the payload to the merchant via Payment Request.
 
@@ -99,10 +101,45 @@ There are two ways to remove a payment handler from the browser:
 The first approach provides a cleaner uninstallation than the second.
 
 ### Payment Handler Built Into the Browser
+
+There might be multiple architectures for built-in payment method support, such as:
+
+* The browser is an SRC-I. In this case, presumably the browser would ignore any merchant-specific SRC-I.
+* The browser implements a container analogous to the Common Payment Handler
+* The browser interacts with another piece of software (e.g., built into the operating system) through a proprietary mechanism. That piece of software is a container  analogous to the Common Payment Handler.
+
+The journeys below are described in a way that is independent of architectural choice (or at least strives to be).
+
+
 #### New user journey
+In this scenario, the user has no SRC identity and no previously installed payment handlers.
+
+* The merchant (or PSP) creates a payment request with one or more SRC payment method identifiers. 
+* The merchant (or PSP) calls hasEnrolledInstruments to see whether the user is ready to make a payment with SRC. There is no registered instrument, so the reply is "false".
+* The user pushes the "buy" button, which calls show().
+* The browser displays the built-in payment handler, which loads code from the SRC-I of the merchant's choosing, according to data provided by the merchant in the call to Payment Request.
+   * **Note**: To accommodate some use cases we may want the data regarding the SRC-I (e.g., a URL) to be optional, and (for example) the implementation of the payment method would choose an SRC-I.
+* The SRC-I authenticates the user and stores this information for future transactions. The user enrolls a card or selects a previously enrolled card to pay.
+* The SRC-I returns data (including data to identify the user in future transactions) to the browser. The browser stores this information to facilitate recognition in future transactions.
+* The browser returns the payload to the merchant via Payment Request.
+
 #### Returning recognized user journey
+
+* The merchant (or PSP) creates a payment request with one or more SRC payment method identifiers. 
+* The merchant (or PSP) calls hasEnrolledInstruments to see whether the user is ready to make a payment with SRC. The browser accesses the information it previously stored about the recognized user and returns "true".
+* The user pushes the "buy" button, which calls show().
+* The browser displays the built-in payment handler, which loads code from the SRC-I of the merchant's choosing, according to data provided by the merchant in the call to Payment Request.
+* The SRC-I returns data to the browser.
+* The browser returns the payload to the merchant via Payment Request.
+
 #### Returning unrecognized user journey
+
+* The flow here is the same as for the first-time user.
+
 #### Uninstalling the payment handler
+
+There may be times when the user wishes to clear payment data from the browser. We anticipate this will be done through browser UX.
+
 
 # Obligations Implied by this Proposal
 
