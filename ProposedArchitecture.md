@@ -38,14 +38,14 @@ SRC implementations exist that do not use Payment Request. Here are the primary 
 * The Payment Method Manifest associated with each PMI will refer to the same default payment handler, also hosted on the same origin. We refer to this as the Common Payment Handler.
    * **Note**: For security reasons, a browser will not allow installation of cross-origin service workers. Thus, a payment method manifest from origin A cannot refer to a payment handler from origin B and expect it to be just-in-time installed. For that reason, we set an expectation here that the PMIs and Common Payment Handler share an origin.
 
+FOR DISCUSSION: If a particular browser supports a payment method with a built-in payment handler, how does that interact with a payment method manifest from the owner of the payment method? Should it "just work" or should the payment method owner have some mechanism (e.g., via the payment manifest) to authorize built-in payment handler support from some or "all" browsers?
+
 ## Payment Handlers
 
 We focus in this proposal on two ways a payment handler might implement an SRC payment method:
 
 * Web-based third-party "Common Payment Handler" using Payment Handler API
 * Built into the browser
-
-FOR DISCUSSION: If a particular browser supports a payment method with a built-in payment handler, how does that interact with a payment method manifest from the owner of the payment method? Should it "just work" or should the payment method owner have some mechanism (e.g., via the payment manifest) to authorize built-in payment handler support from some or "all" browsers?
 
 ### Third-party "Common Payment Handler"
 
