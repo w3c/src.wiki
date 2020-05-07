@@ -163,6 +163,7 @@ There may be times when the user wishes to clear payment data from the browser. 
    * **Note** There is an expectation that the browser will show each payment handler once for just-in-time installation, even if that handler is referenced by more than one applicable payment method manifest.
 * Skip the sheet (supported in Chromium). 
 * UNDER DISCUSSION: User-configurable "preferred payment handler". In an ecosystem with a Common payment handler, there may not be a need to implement a preferred payment handler.
+* Optional: creating a built-in payment handler
 
 ## Registry Maintainer (Optional)
 
