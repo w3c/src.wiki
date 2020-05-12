@@ -46,6 +46,7 @@ We focus in this proposal on two ways a payment handler might implement an SRC p
 
 * Web-based third-party "Common Payment Handler" using Payment Handler API
 * Built into the browser
+* Native support of payment method in the browser
 
 ### Third-party "Common Payment Handler"
 
@@ -141,6 +142,59 @@ In this scenario, the user has no SRC identity and no previously installed payme
 
 There may be times when the user wishes to clear payment data from the browser. We anticipate this will be done through browser UX.
 
+### Native Support for Payment Method Into the Browser
+
+Key benefits of this approach are:
+* Merchants or PSP can call existing Payment Request API (for SRC common payment handler approach or in combination with other payment methods).
+* PSPs do not need to do any custom work for rendering UX for browsers that support this capability. 
+   * Note: PSPs may need to develop custom JS integration with SRC Systems on browsers that do not have this OR do not have common payment handler. 
+* User Experience is reliable - given lack of reliance on any local storage - and consistent across all card brands. 
+
+Key downside of this approach: This requires browsers to create support for native payment method.
+
+Key tenets of the architecture are listed below. 
+* Merchant or their PSP invoke the payment request for SRC as a payment method identifiers
+* The browser provides native support of payment method
+   * Note: If browser does not support payment method natively, fallback approach is to rely on common payment handler.
+* Browser provides end to end user interaction, while connecting with SRC APIs to facilitate the UX and payload request.
+* SRC System provides APIs to facilitate cardholder verification as well as serving the merchant specific requests
+
+Following key user journeys need to be supported in this scenario:
+
+#### First time use of card on browser 
+
+* The merchant (or PSP) creates a payment request with one or more SRC payment method identifiers. 
+* The merchant (or PSP) calls hasEnrolledInstrument to see whether the user is ready to make a payment with SRC. 
+There is no registered instrument, so the reply is "false".
+* The user pushes the "buy" button, which calls show().
+* The browser facilitates end to end UX while integrating with SRC System(s)
+   * **Note**: UX includes card entry, possible challenge based on SRC System response, as well as confirmation UX for user to confirm (e.g. via local authentication)
+* On user confirmation of SRC transaction, browser sends the request to SRC system. SRC system sends opaque payload (checkout response) to the browser.
+* The browser returns this payload to the merchant (or PSP) via Payment Request.
+
+#### Repeat purchase user journey
+
+* The merchant (or PSP) creates a payment request with one or more SRC payment method identifiers. 
+* The merchant (or PSP) calls hasEnrolledInstrument to see whether the user is ready to make a payment with SRC. The browser accesses the information it previously stored about the recognized user and returns "true".
+* The user pushes the "buy" button, which calls show().
+* The browser facilitates end to end UX while integrating with SRC System(s)
+   * **Note**: UX includes card selection, possible challenge based on SRC System response, as well as confirmation UX for user to confirm (e.g. via local authentication)
+* On user confirmation of SRC transaction, browser sends the request to SRC system. SRC system sends opaque payload (checkout response) to the browser.
+* The browser returns this payload to the merchant (or PSP) via Payment Request.
+
+ 
+
+#### Other Considerations
+
+ 
+
+* What if browser does not implement this natively?  The fallback approach is as described in "Common Payment Handler" Approach.
+
+* What if a browser only supports subset of card brands?
+
+* What are the downsides of this approach?  This requires deeper browser integration with SRC Systems. 
+
+* What are the possible limitations compared to existing SRC UX?  SRC UX supports "get list of instruments" equivalent API that merchant can invoke.  This continues to be missing, but if enabled, browser can natively return those instruments. 
 # Obligations Implied by this Proposal
 
 ## Common Payment Handler Distributor
