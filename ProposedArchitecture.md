@@ -64,7 +64,7 @@ We focus in this proposal on two ways a payment handler might implement an SRC p
 In this scenario, the user has no SRC identity and no previously installed payment handlers.
 
 * The merchant (or PSP) creates a payment request with one or more SRC payment method identifiers. 
-* The merchant (or PSP) calls hasEnrolledInstruments to see whether the user is ready to make a payment with SRC. There is no installed Common Payment Handler, so the reply is "false".
+* The merchant (or PSP) calls hasEnrolledInstrument to see whether the user is ready to make a payment with SRC. There is no installed Common Payment Handler, so the reply is "false".
 * The user pushes the "buy" button, which calls show().
 * The browser displays the Common Payment Handler for just-in-time installation. 
 * The user selects the Common Payment Handler, which redirects the user to an SRC-I of the merchant's choosing, according to data provided by the merchant in the call to Payment Request.
@@ -77,7 +77,7 @@ In this scenario, the user has no SRC identity and no previously installed payme
 #### Returning recognized user journey
 
 * The merchant (or PSP) creates a payment request with one or more SRC payment method identifiers. 
-* The merchant (or PSP) calls hasEnrolledInstruments to see whether the user is ready to make a payment with SRC. The Common Payment Handler accesses the information it previously stored about the recognized user and returns "true".
+* The merchant (or PSP) calls hasEnrolledInstrument to see whether the user is ready to make a payment with SRC. The Common Payment Handler accesses the information it previously stored about the recognized user and returns "true".
 * The user pushes the "buy" button, which calls show().
 * The browser skips the sheet and launches the Common Payment Handler.
 * The Common Payment Handler redirects the user to an SRC-I of the merchant's choosing, according to data provided by the merchant in the call to Payment Request.
@@ -116,7 +116,7 @@ The journeys below are described in a way that is independent of architectural c
 In this scenario, the user has no SRC identity and no previously installed payment handlers.
 
 * The merchant (or PSP) creates a payment request with one or more SRC payment method identifiers. 
-* The merchant (or PSP) calls hasEnrolledInstruments to see whether the user is ready to make a payment with SRC. There is no registered instrument, so the reply is "false".
+* The merchant (or PSP) calls hasEnrolledInstrument to see whether the user is ready to make a payment with SRC. There is no registered instrument, so the reply is "false".
 * The user pushes the "buy" button, which calls show().
 * The browser displays the built-in payment handler, which loads code from the SRC-I of the merchant's choosing, according to data provided by the merchant in the call to Payment Request.
    * **Note**: To accommodate some use cases we may want the data regarding the SRC-I (e.g., a URL) to be optional, and (for example) the implementation of the payment method would choose an SRC-I.
@@ -127,7 +127,7 @@ In this scenario, the user has no SRC identity and no previously installed payme
 #### Returning recognized user journey
 
 * The merchant (or PSP) creates a payment request with one or more SRC payment method identifiers. 
-* The merchant (or PSP) calls hasEnrolledInstruments to see whether the user is ready to make a payment with SRC. The browser accesses the information it previously stored about the recognized user and returns "true".
+* The merchant (or PSP) calls hasEnrolledInstrument to see whether the user is ready to make a payment with SRC. The browser accesses the information it previously stored about the recognized user and returns "true".
 * The user pushes the "buy" button, which calls show().
 * The browser displays the built-in payment handler, which loads code from the SRC-I of the merchant's choosing, according to data provided by the merchant in the call to Payment Request.
 * The SRC-I returns data to the browser.
@@ -224,9 +224,9 @@ A. Yes. Note however, that:
 
 A. JIT installation happens after the user selects the payment handler in the browser interface. If skip-the-sheet flow is triggered, then JIT installation happens upon show(). See, however, the [JIT proposal from March 2020](https://docs.google.com/document/d/1bzhh14E1DuJGYrueFhg87decGwvpPQz7D9mLzW8Yif4/edit?usp=sharing).
 
-## What does hasEnrolledInstruments() return before the user has installed a payment handler?
+## What does hasEnrolledInstrument() return before the user has installed a payment handler?
 
-A. If the payment handler is not yet installed, then hasEnrolledInstruments() will return "false". That's because hasEnrolledInstruments() relies on querying the payment handler through "canmakepayment" event, which is only possible after the payment handler has been installed. See, however, the [Payment Handler Availability Clarified Proposal](https://docs.google.com/document/d/1C_xH-6sJb9UedrvifsvqS_2k_We0IlPSfWFo8Kg54ps/edit) from March 2020.
+A. If the payment handler is not yet installed, then hasEnrolledInstrument() will return "false". That's because hasEnrolledInstrument() relies on querying the payment handler through "canmakepayment" event, which is only possible after the payment handler has been installed. See, however, the [Payment Handler Availability Clarified Proposal](https://docs.google.com/document/d/1C_xH-6sJb9UedrvifsvqS_2k_We0IlPSfWFo8Kg54ps/edit) from March 2020.
 
 ## Can a payment handler store information and use it across different merchant origins?
 
