@@ -241,11 +241,7 @@ We have discussed three requirements related to persistence of information, no e
 
 At the current time, we expect implementations to use indexDB for persistent storage (because cookies are not available to service workers). 
 
-However, discussions are ongoing about other ideas (including Web Authentication, or browser-generated key pairs).
-
-## Browser-specific manifest instructions
-
-Web App Manifest supports [platform](https://www.w3.org/TR/appmanifest/#dom-externalapplicationresource)  information. Do we need additional information about the browser (e.g., "Firefox on MacOS")?
+However, discussions are ongoing about other ideas (including Web Authentication).
 
 # FAQ
 
