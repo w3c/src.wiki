@@ -30,6 +30,13 @@ SRC implementations exist that do not use Payment Request. Here are the primary 
   * How it works: As mentioned above, we expect trusted payment handlers to have easier access to first-party storage access. This is likely to make it easier to maintain state as the user makes payments across the Web, and this should improve data used by risk engines.
 * **Optimizations for authentication**. we continue to develop APIs such as Payment Request and Web Authentication so that they work effectively in combination to reduce friction and improve security. Our goal is to provide powerful browser capabilities for the payments ecosystem that are superior than what can be achieved by using other parts of the Web toolkit out of the box.
 
+# Terminology
+
+* Please see the [EMV® Secure Remote Commerce Specification](https://www.emvco.com/emv-technologies/src/) for full definitions of SRC terms.
+* In this document we mention in particular these SRC Roles:
+** SRC Initiator (SRC-I)
+
+
 # Architecture 
 
 ## Identification
