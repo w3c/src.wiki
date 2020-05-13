@@ -32,10 +32,13 @@ SRC implementations exist that do not use Payment Request. Here are the primary 
 
 # Terminology
 
-* Please see the [EMV® Secure Remote Commerce Specification](https://www.emvco.com/emv-technologies/src/) for full definitions of SRC terms.
-* In this document we mention in particular these SRC Roles:
-** SRC Initiator (SRC-I)
+* For authoritative explanations of SRC terms, please see the [EMV® Secure Remote Commerce Specification](https://www.emvco.com/emv-technologies/src/).
+* In this document we mention in particular these SRC Roles (borrowing descriptions from the SRC specification):
+** SRC System: A technical platform that securely facilitates remote card payments between Consumers, Digital Payment Applications, SRC Initiators, SRC Participating Issuers and Digital Card Facilitators on behalf of one or more SRC Programmes. A Digital Payment Application is any payment-enabled application that facilitates a payment between the acceptance environment and a Customer using a Card within an SRC ecosystem.
+** SRC Initiator (SRC-I): A role that supports Checkout and/or the secure retrieval of Payment Data from the SRC System on behalf of a Digital Payment Application.
+** Digital Card Facilitator (DCF): A role within the SRC ecosystem that provides a Consumer with access to one or more Digital Cards and facilitates the checkout experience.
 
+These roles might be mapped in a variety of ways to the roles of the Payment Request ecosystem: merchant, user agent, and payment app.
 
 # Architecture 
 
