@@ -117,7 +117,9 @@ The first approach provides a cleaner uninstallation than the second.
 
 There might be multiple architectures for built-in payment method support, such as:
 
-* The browser is an SRC-I. In this case, presumably the browser would ignore any merchant-specific SRC-I.
+* The browser is an SRC-I. In this case, presumably the browser would ignore any merchant-specific SRC-I. This approach has several advantages:
+   * The UX is built into the browser, reducing the burden on PSPs
+   * Where user identity is known to the browser, it may be possible to create longer lasting sessions.
 * The browser implements a container analogous to the Common Payment Handler
 * The browser interacts with another piece of software (e.g., built into the operating system) through a proprietary mechanism. That piece of software is a container  analogous to the Common Payment Handler.
 
