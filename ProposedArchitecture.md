@@ -123,7 +123,11 @@ There might be multiple architectures for built-in payment method support, such 
 * The browser implements a container analogous to the Common Payment Handler
 * The browser interacts with another piece of software (e.g., built into the operating system) through a proprietary mechanism. That piece of software is a container  analogous to the Common Payment Handler.
 
-The journeys below are described in a way that is independent of architectural choice (or at least strives to be).
+The journeys below are described in a way that is independent of architectural choice (or at least strives to be). The browser is acting in multiple roles:
+
+* Implementation of payment request
+* Payment handler for SRC
+* Possibly other roles (e.g., SRC-I).
 
 #### New user journey
 In this scenario, the user has no SRC identity and no previously installed payment handlers.
@@ -131,10 +135,10 @@ In this scenario, the user has no SRC identity and no previously installed payme
 * The merchant (or PSP) creates a payment request with one or more SRC payment method identifiers. 
 * The merchant (or PSP) calls hasEnrolledInstrument to see whether the user is ready to make a payment with SRC. There is no registered instrument, so the reply is "false".
 * The user pushes the "buy" button, which calls show().
-* The browser displays the built-in payment handler, which loads code from the SRC-I of the merchant's choosing, according to data provided by the merchant in the call to Payment Request.
-   * **Note**: To accommodate some use cases we may want the data regarding the SRC-I (e.g., a URL) to be optional, and (for example) the implementation of the payment method would choose an SRC-I.
-* The SRC-I authenticates the user and stores this information for future transactions. The user enrolls a card or selects a previously enrolled card to pay.
-* The SRC-I returns data (including data to identify the user in future transactions) to the browser. The browser stores this information to facilitate recognition in future transactions.
+* The browser displays the (built-in) payment handler, which invokes the SRC-I.
+* The SRC-I authenticates the user. The user enrolls a card or selects a previously enrolled card to pay.
+* The SRC-I returns data (including data to identify the user in future transactions) to the payment handler. The payment handler stores this information to facilitate recognition in future transactions.
+* Functionally, the (built-in) payment handler returns the payload to the browser.
 * The browser returns the payload to the merchant via Payment Request.
 
 #### Returning recognized user journey
@@ -142,8 +146,10 @@ In this scenario, the user has no SRC identity and no previously installed payme
 * The merchant (or PSP) creates a payment request with one or more SRC payment method identifiers. 
 * The merchant (or PSP) calls hasEnrolledInstrument to see whether the user is ready to make a payment with SRC. The browser accesses the information it previously stored about the recognized user and returns "true".
 * The user pushes the "buy" button, which calls show().
-* The browser displays the built-in payment handler, which loads code from the SRC-I of the merchant's choosing, according to data provided by the merchant in the call to Payment Request.
-* The SRC-I returns data to the browser.
+* The browser displays the (built-in) payment handler, which invokes the SRC-I.
+* The user chooses a card from the SRC-I.
+* The SRC-I returns data to the (built-in) payment handler.
+* Functionally, the (built-in) payment handler returns the payload to the browser.
 * The browser returns the payload to the merchant via Payment Request.
 
 #### Returning unrecognized user journey
