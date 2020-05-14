@@ -318,7 +318,7 @@ A. We expect the SRC payment method definition to support that. See [issue 26](h
 
 ## Who is the token requestor in this model?
 
-A. Mostly like the SRC system (per discussion at the [15 April 2020 task force meeting](https://www.w3.org/2020/04/15-wpwg-minutes.html).
+A. Most likely the SRC system (per discussion at the [15 April 2020 task force meeting](https://www.w3.org/2020/04/15-wpwg-minutes.html).
 
 ## Could there be other payment handlers than those described?
 
