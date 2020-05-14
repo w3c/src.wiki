@@ -32,13 +32,24 @@ SRC implementations exist that do not use Payment Request. Here are the primary 
 
 # Terminology
 
+## SRC 
 * For authoritative explanations of SRC terms, please see the [EMV® Secure Remote Commerce Specification](https://www.emvco.com/emv-technologies/src/).
 * In this document we mention in particular these SRC Roles (borrowing descriptions from the SRC specification):
    * SRC System: A technical platform that securely facilitates remote card payments between Consumers, Digital Payment Applications, SRC Initiators, SRC Participating Issuers and Digital Card Facilitators on behalf of one or more SRC Programmes. A Digital Payment Application is any payment-enabled application that facilitates a payment between the acceptance environment and a Customer using a Card within an SRC ecosystem.
    * SRC Initiator (SRC-I): A role that supports Checkout and/or the secure retrieval of Payment Data from the SRC System on behalf of a Digital Payment Application.
    * Digital Card Facilitator (DCF): A role within the SRC ecosystem that provides a Consumer with access to one or more Digital Cards and facilitates the checkout experience.
 
-These roles might be mapped in a variety of ways to the roles of the Payment Request ecosystem: merchant, user agent, and payment app.
+## Web Payments
+
+* A payment method is a data model. A payment method specification describes the input and output data (and some other things) to enable a payment to happen.
+* A payment app is a piece of software that implements a payment method (or more than one).
+* There are three ways to implement a payment app: built into the browser, native mobile, and Web-based. The Payment Handler API describes how Web-based payment apps communicate with the browser. Thus, we also use the phrase "payment handler" to refer to a Web-based payment app.
+
+Note that a browser can play multiple roles in this ecosystem:
+
+* It implements Payment Request API. It has certain jobs in that role such as figuring out which payment apps can be used for the transaction.
+* It implements Payment Handler API to support Web-based payment apps.
+* It could also act as a payment app itself for some select payment methods.
 
 # Architecture 
 
@@ -117,11 +128,12 @@ The first approach provides a cleaner uninstallation than the second.
 
 There might be multiple architectures for built-in payment method support, such as:
 
-* The browser is an SRC-I. In this case, presumably the browser would ignore any merchant-specific SRC-I. This approach has several advantages:
+* The browser acts as common payment handler as well as DCF and removing the necessity for SRCIs to render the card list
+The browser is an SRC-I. In this case, presumably the browser would ignore any merchant-specific SRC-I. This approach has several advantages:
    * The UX is built into the browser, reducing the burden on PSPs
    * Where user identity is known to the browser, it may be possible to create longer lasting sessions.
 * The browser implements a container analogous to the Common Payment Handler
-* The browser interacts with another piece of software (e.g., built into the operating system) through a proprietary mechanism. That piece of software is a container  analogous to the Common Payment Handler.
+* The browser interacts with another piece of software (e.g., built into the operating system) through a proprietary mechanism. That piece of software is a container analogous to the Common Payment Handler.
 
 The journeys below are described in a way that is independent of architectural choice (or at least strives to be). The browser is acting in multiple roles:
 
