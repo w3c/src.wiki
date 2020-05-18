@@ -1,3 +1,5 @@
+# Proposed Architecture for SRC through Payment Request API 
+
 This is a proposed architecture for SRC through Payment Request API. 
 
 * It is informed by discussion of [UX assumptions and requirements](https://github.com/w3c/src/wiki/UX-Assumptions-and-Requirements)
